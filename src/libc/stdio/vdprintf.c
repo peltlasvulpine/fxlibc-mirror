@@ -2,8 +2,7 @@
 #include <fxlibc/unistd.h>
 
 // internal depency
-// TODO: update path detection
-#include "../src/stdio/internal/printf.h"
+#include "internal/printf.h"
 
 // FIXME:
 // if the writte syscall do not return the same

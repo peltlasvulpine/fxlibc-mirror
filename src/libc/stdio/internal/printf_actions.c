@@ -1,8 +1,7 @@
 #include <fxlibc/stdio.h>
 
 // internal depency
-// TODO: update path detection
-#include "../src/stdio/internal/printf.h"
+#include "printf.h"
 
 // Define all actions
 static void action_str(struct printf_opt *op, char n);
