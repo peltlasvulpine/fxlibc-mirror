@@ -1,5 +1,5 @@
-#ifndef __LIB_SIGNAL_H__
-# define __LIB_SIGNAL_H__
+#ifndef __SIGNAL_H__
+# define __SIGNAL_H__
 
 #include <stddef.h>
 #include <stdint.h>
@@ -37,4 +37,4 @@ extern int kill(pid_t pid, int sig);
 */
 extern void (*signal(int signum, void (*handler)(int)))(int);
 
-#endif /*__LIB_SIGNAL_H__*/
+#endif /*__SIGNAL_H__*/

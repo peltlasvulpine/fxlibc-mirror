@@ -1,5 +1,5 @@
-#ifndef __LIB_UNISTD_H__
-# define __LIB_UNISTD_H__
+#ifndef __UNISTD_H__
+# define __UNISTD_H__
 
 #include <stddef.h>
 #include <stdint.h>
@@ -88,4 +88,4 @@ extern int close(int __fd);
 /* Get the value of the system variable NAME. */
 extern long int sysconf(int __name);
 
-#endif /*__LIB_UNISTD_H__*/
+#endif /*__UNISTD_H__*/

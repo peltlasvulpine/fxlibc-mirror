@@ -1,5 +1,5 @@
-#ifndef __LIB_BITS_WAITSTATUS_H__
-# define __LIB_BITS_WAITSTATUS_H__
+#ifndef __BITS_WAITSTATUS_H__
+# define __BITS_WAITSTATUS_H__
 
 /* If WIFEXITED(STATUS), the low-order 8 bits of the status. */
 #define	__WEXITSTATUS(status)	(((status) & 0xff00) >> 8)
@@ -32,4 +32,4 @@
 #define __W_CONTINUED		0xffff
 #define	__WCOREFLAG		0x80
 
-#endif /*__LIB_BITS_WAITSTATUS_H__*/
+#endif /*__BITS_WAITSTATUS_H__*/

@@ -1,5 +1,5 @@
-#ifndef __FILE_H__
-# define __FILE_H__
+#ifndef __BITS_TYPES_STRUCT_FILE_H__
+# define __BITS_TYPES_STRUCT_FILE_H__
 
 #include <stdint.h>
 #include <stddef.h>
@@ -23,4 +23,4 @@ struct _IO_FILE
     void *private;
 };
 
-#endif /*__FILE_H__*/
+#endif /*__BITS_TYPES_STRUCT_FILE_H__*/

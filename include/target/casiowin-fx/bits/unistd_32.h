@@ -1,5 +1,5 @@
-#ifndef __ASM_UNISTD32_FX9860G_H__
-# define __ASM_UNISTD32_FX9860G_H__
+#ifndef __BITS_UNISTD_32_H__
+# define __BITS_UNISTD_32_H__
 
 // File manipulation
 #define __NR_Bfile_CreateFile	0x00000434
@@ -54,4 +54,4 @@
 // power management
 #define __NR_PowerOff		0x000003f4
 
-#endif /*__ASM_UNISTD32_FX9860G_H__*/
+#endif /*__BITS_UNISTD_32__*/

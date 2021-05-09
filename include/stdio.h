@@ -1,5 +1,5 @@
-#ifndef __LIB_STDIO_H__
-# define __LIB_STDIO_H__
+#ifndef __STDIO_H__
+# define __STDIO_H__
 
 #include <stddef.h>
 #include <stdint.h>
@@ -18,4 +18,4 @@ extern int vsnprintf(char *restrict str, size_t size, const char *restrict forma
 extern int putchar(int c);
 extern int puts(const char *s);
 
-#endif /*__LIB_STDIO_H__*/
+#endif /*__STDIO_H__*/

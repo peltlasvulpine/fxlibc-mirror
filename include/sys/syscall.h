@@ -1,5 +1,5 @@
-#ifndef __SYSCALL_H__
-# define __SYSCALL_H__
+#ifndef __SYS_SYSCALL_H__
+# define __SYS_SYSCALL_H__
 
 /*
 ** This file should list the numbers of the system calls the system knows.
@@ -15,4 +15,4 @@
 */
 #include <bits/syscall.h>
 
-#endif
+#endif /*__SYS_SYSCALL_H__*/

@@ -1,5 +1,5 @@
-#ifndef __KERNEL_FS_STAT_H__
-# define __KERNEL_FS_STAT_H__
+#ifndef __SYS_STAT_H__
+# define __SYS_STAT_H__
 
 /* File types.  */
 #define	__S_IFMT	0170000	/* These bits determine file type.  */
@@ -37,4 +37,4 @@
 /* Read, write, and execute by others.  */
 #define	S_IRWXO	(S_IRWXG >> 3)
 
-#endif /*__KERNEL_FS_STAT_H__*/
+#endif /*__SYS_STAT_H__*/

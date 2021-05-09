@@ -1,5 +1,5 @@
-#ifndef __TYPES_H__
-# define __TYPES_H__
+#ifndef __SYS_TYPES_H__
+# define __SYS_TYPES_H__
 
 #include <stddef.h>
 #include <stdint.h>
@@ -23,4 +23,4 @@ typedef int16_t mode_t;
 typedef uint16_t dev_t;
 typedef uint16_t umode_t;
 
-#endif /*__TYPES_H__*/
+#endif /*__SYS_TYPES_H__*/

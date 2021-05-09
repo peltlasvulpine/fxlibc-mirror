@@ -1,5 +1,5 @@
-#ifndef __LIB_PTHREAD_H__
-# define __LIB_PTHREAD_H__
+#ifndef __THREADS_H__
+# define __THREADS_H__
 
 #include <stddef.h>
 #include <stdint.h>
@@ -74,4 +74,4 @@ extern uint32_t __thread_atomic_start(void);
 */
 extern uint32_t __thread_atomic_stop(void);
 
-#endif /*__LIB_PTHREAD_H__*/
+#endif /*__THREADS_H__*/

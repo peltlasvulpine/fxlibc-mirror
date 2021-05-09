@@ -1,5 +1,5 @@
-#ifndef __LIB_SYS_WAIT_H__
-# define __LIB_SYS_WAIT_H__
+#ifndef __SYS_WAIT_H__
+# define __SYS_WAIT_H__
 
 #include <stddef.h>
 #include <stdint.h>
@@ -46,4 +46,4 @@ extern pid_t waitpid(pid_t pid, int *wstatus, int options);
 */
 extern pid_t wait(int *wstatus);
 
-#endif /*__LIB_SYS_WAIT_H__*/
+#endif /*__SYS_WAIT_H__*/

@@ -1,5 +1,5 @@
-#ifndef __LIB_FCNTL_H__
-# define __LIB_FCNTL_H__
+#ifndef __FCNTL_H__
+# define __FCNTL_H__
 
 #include <stddef.h>
 #include <stdint.h>
@@ -17,4 +17,4 @@
 */
 extern int open(const char *pathname, int flags, ...);
 
-#endif /*__LIB_FCNTL_H__*/
+#endif /*__FCNTL_H__*/

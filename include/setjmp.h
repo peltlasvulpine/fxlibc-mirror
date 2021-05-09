@@ -1,5 +1,5 @@
-#ifndef __LIB_SETJMP_H__
-# define __LIB_SETJMP_H__
+#ifndef __SETJMP_H__
+# define __SETJMP_H__
 
 #include <stddef.h>
 #include <stdint.h>
@@ -23,4 +23,4 @@ extern int setjmp(jmp_buf env);
 */
 extern void longjmp(jmp_buf env, int val);
 
-#endif /*__LIB_SETJMP_H__*/
+#endif /*__SETJMP_H__*/

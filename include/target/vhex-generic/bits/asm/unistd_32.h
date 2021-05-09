@@ -1,5 +1,5 @@
-#ifndef __ASM_UNISTD32_VHEX_H__
-# define __ASM_UNISTD32_VHEX_H__
+#ifndef __BITS_ASM_UNISTD_32_H__
+# define __BITS_ASM_UNISTD_32_H__
 
 // Define the number of syscall
 #define __NR_MAX		21
@@ -42,4 +42,4 @@
 #define __NR_proc_heap_free	26 // (custom)
 #define __NR_proc_heap_realloc	27 // (custom)
 
-#endif /*__ASM_UNISTD32_VHEX_H__*/
+#endif /*__BITS_ASM_UNISTD_32_H__*/

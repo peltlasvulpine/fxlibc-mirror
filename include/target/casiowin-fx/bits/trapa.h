@@ -1,5 +1,5 @@
-#ifndef __FXLIBC_TARGET_CASIOWIN_FX_TRAPA_H__
-# define __FXLIBC_TARGET_CASIOWIN_FX_TRAPA_H__
+#ifndef __BITS_TRAPA_H__
+# define __BITS_TRAPA_H__
 
 /*
 ** Normally the SH3/SH4 processor provide a "trapa" instruction which allow
@@ -19,4 +19,4 @@
 syscall_table:	.long 0x80010070	;\
 syscall_id:	.long id
 
-#endif /*__FXLIBC_TARGET_CASIOWIN_FX_TRAPA_H__*/
+#endif /*__BITS_TRAPA_H__*/

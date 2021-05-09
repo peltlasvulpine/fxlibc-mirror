@@ -1,5 +1,5 @@
-#ifndef __LIB_BITS_SIGNUM_H__
-# define __LIB_BITS_SIGNUM_H__
+#ifndef __BITS_SIGNUM_H__
+# define __BITS_SIGNUM_H__
 
 // Define the number of signals
 #define NSIG		32
@@ -47,4 +47,4 @@
 #define	SIGUSR1		30	/* User-defined signal 1.  */
 #define	SIGUSR2		31	/* User-defined signal 2.  */
 
-#endif /*__LIB_BITS_SIGNUM_H__*/
+#endif /*__BITS_SIGNUM_H__*/

@@ -1,5 +1,5 @@
-#ifndef __ASM_UNISTD32_FXCG50_H__
-# define __ASM_UNISTD32_FXCG50_H__
+#ifndef __BITS_UNISTD_32_H__
+# define __BITS_UNISTD_32_H__
 
 // File manipulation
 #define __NR_BFile_Remove	0x00001db4
@@ -31,4 +31,4 @@
 #define __NR_Timer_Start	0x000008db
 #define __NR_Timer_Stop		0x000008dc
 
-#endif /*__ASM_UNISTD32_FXCG50_H__*/
+#endif /*__BITS_UNISTD_32_H__*/

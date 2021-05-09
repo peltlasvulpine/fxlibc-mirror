@@ -1,5 +1,5 @@
-#ifndef __LIB_SYS_MMAN_H__
-# define __LIB_SYS_MMAN_H__
+#ifndef __SYS_MMAN_H__
+# define __SYS_MMAN_H__
 
 #include <stddef.h>
 #include <stdint.h>
@@ -55,4 +55,4 @@ extern void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t 
 */
 extern int munmap(void *addr, size_t length);
 
-#endif /*__LIB_SYS_MMAN_H__*/
+#endif /*__SYS_MMAN_H__*/

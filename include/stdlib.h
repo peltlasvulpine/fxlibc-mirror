@@ -1,5 +1,5 @@
-#ifndef __LIB_STDLIB_H__
-# define __LIB_STDLIB_H__
+#ifndef __STDLIB_H__
+# define __STDLIB_H__
 
 #include <stddef.h>
 #include <stdint.h>
@@ -28,4 +28,4 @@ extern void *reallocarray(void *ptr, size_t nmemb, size_t size);
 /* Free a block allocated by `malloc', `realloc' or `calloc'. */
 extern void free(void *ptr);
 
-#endif /*__LIB_STDLIB_H__*/
+#endif /*__STDLIB_H__*/
