@@ -1,4 +1,5 @@
 /build*/
+/script
+/prefix
 *.txt
 !CMakeLists.txt
-script
