@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <fxlibc/bits/signum.h>
+#include <bits/signum.h>
 
 /* Type of signal set */
 typedef uint32_t sigset_t;
@@ -21,7 +21,8 @@ typedef __sighandler_t sighandler_t;
 #include <bits/sigaction.h>
 
 /* Get and/or change the set of blocked signals.  */
-extern int sigprocmask (int how, const sigset_t *restrict set, sigset_t *restrict oldset);
+extern int sigprocmask (int how, const sigset_t *restrict set,
+						sigset_t *restrict oldset);
 
 /*
 ** Send signal SIG to process number PID.  If PID is zero, send SIG to all

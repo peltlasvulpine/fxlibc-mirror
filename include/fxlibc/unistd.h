@@ -4,7 +4,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#include <fxlibc/sys/types.h>
+#include <sys/types.h>
 
 //---
 // Process part
@@ -24,10 +24,6 @@ extern pid_t getppid(void);
 ** If PGID is zero, the process ID of the process is used.
 */
 extern int setpgid(pid_t __pid, pid_t __pgid);
-
-// CUSTOM syscall for Vhex (fork() + exeve()) !
-//TODO: move me !!
-extern pid_t fork_execve(const char *pathname, char **argv, char **envp);
 
 //---
 // File part
@@ -87,7 +83,7 @@ extern int close(int __fd);
 ** the `_SC_*' symbols for the NAME argument to `sysconf'; and the `_CS_*'
 ** symbols for the NAME argument to `confstr'.
 */
-#include <fxlibc/bits/confname.h>
+#include <bits/confname.h>
 
 /* Get the value of the system variable NAME. */
 extern long int sysconf(int __name);

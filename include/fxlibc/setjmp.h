@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 /* Get '__jmp_buf' */
-#include <fxlibc/bits/setjmp.h>
+#include <bits/setjmp.h>
 
 /* User jmp_buf alias */
 typedef struct __jmp_buf jmp_buf[1];

@@ -1,7 +1,6 @@
 #ifndef __STRING_H__
 # define __STRING_H__
 
-#include <stdint.h>
 #include <stddef.h>
 
 /* memset() - fill memory with a constant byte. */

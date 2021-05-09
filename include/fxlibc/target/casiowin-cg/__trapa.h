@@ -10,17 +10,6 @@
 ** The convention whant that the user jump into the syscall trampoline code
 ** located at 0x80010070 for fx9860g and 0x80020070 for fxcg20/50.
 */
-#ifdef __SUPPORT_CASIO_ABI_FX9860G
-# define casio_trapa(id)		\
-	mov.l	syscall_table, r2	;\
-	mov.l	syscall_id, r0		;\
-	jmp	@r2			;\
-	nop				;\
-.align 4				;\
-syscall_table:	.long 0x80010070	;\
-syscall_id:	.long id
-#endif
-
 #ifdef __SUPPORT_CASIO_ABI_FXCG50
 # define casio_trapa(id)		\
 	mov.l	syscall_table, r2	;\

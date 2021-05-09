@@ -18,12 +18,11 @@ enum {
 // Define mutex structure
 // @note: This is a custom implementation
 #define MTX_WATERMARK	(0xdeadbeef)
-struct __mtx_s
-{
+struct __mtx_s {
 	uint32_t __watermark;
 	uint16_t lock;
 	uint8_t type;
-} __attribute__((packed, aligned(4)));
+};
 typedef struct __mtx_s mtx_t;
 
 
