@@ -9,10 +9,10 @@
 ** This will define the `W*' macros for the flag bits to `waitpid', `wait3',
 ** and `wait4'.
 */
-#include <fxlibc/bits/waitflags.h>
+#include <bits/waitflags.h>
 
 /* This will define all the `__W*' macros.*/
-#include <fxlibc/bits/waitstatus.h>
+#include <bits/waitstatus.h>
 
 /* Macros for the `waitpid`'s wstatus argument. */
 #define WEXITSTATUS(status)	__WEXITSTATUS(status)

@@ -1,4 +1,4 @@
-#include <fxlibc/stdio.h>
+#include <stdio.h>
 
 // internal depency
 #include "printf.h"

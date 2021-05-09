@@ -1,6 +1,6 @@
 #ifdef __SUPPORT_CASIO_ABI_FX9860G
-#include <fxlibc/asm/unistd_32.h>
-#include <fxlibc/asm-casio/__trapa.h>
+#include <bits/unistd_32.h>
+#include <bits/__trapa.h>
 .text
 .global	_close
 .type	_close, @function

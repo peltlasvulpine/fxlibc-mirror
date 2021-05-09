@@ -1,4 +1,4 @@
-#include <fxlibc/string.h>
+#include <string.h>
 
 /*
 ** The  strlen() function calculates the length of the string pointed to by s,

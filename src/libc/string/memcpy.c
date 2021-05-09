@@ -1,4 +1,5 @@
-#include <fxlibc/string.h>
+#include <string.h>
+#include <stdint.h>
 
 /*
 ** The memcpy() function copies n bytes from memory area src to memory area dest.

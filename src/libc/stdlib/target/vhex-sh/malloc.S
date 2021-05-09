@@ -1,5 +1,5 @@
 #ifdef __SUPPORT_VHEX_KERNEL
-#include <fxlibc/asm/unistd_32.h>
+#include <bits/asm/unistd_32.h>
 .text
 .global	_malloc
 .type	_malloc, @function

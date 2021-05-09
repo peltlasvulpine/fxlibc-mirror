@@ -1,5 +1,5 @@
 #ifdef __SUPPORT_VHEX_KERNEL
-#include <fxlibc/asm/unistd.h>
+#include <bits/asm/unistd_32.h>
 .text
 .global	_close
 .type	_close, @function

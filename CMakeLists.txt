@@ -122,6 +122,9 @@ endif()
 
 add_library(fxlibc ${SOURCES})
 target_include_directories(fxlibc PRIVATE include/)
+foreach(FOLDER IN LISTS TARGET_FOLDERS)
+  target_include_directories(fxlibc PRIVATE include/target/${FOLDER}/)
+endforeach()
 
 set_target_properties(fxlibc PROPERTIES
   OUTPUT_NAME "c") # libc.a
@@ -132,5 +135,7 @@ install(TARGETS fxlibc DESTINATION lib/)
 install(DIRECTORY include/ DESTINATION include/ PATTERN "target" EXCLUDE)
 
 foreach(FOLDER IN LISTS TARGET_FOLDERS)
-  install(DIRECTORY include/target/${FOLDER}/ DESTINATION include/)
+  if(EXISTS include/target/${FOLDER}/)
+    install(DIRECTORY include/target/${FOLDER}/ DESTINATION include/)
+  endif()
 endforeach()

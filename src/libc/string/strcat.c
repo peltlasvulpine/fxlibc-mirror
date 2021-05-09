@@ -1,4 +1,4 @@
-#include <fxlibc/string.h>
+#include <string.h>
 
 /*
 ** The  strcat()  function  appends  the src string to the dest string,

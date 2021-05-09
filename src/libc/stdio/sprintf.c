@@ -1,4 +1,4 @@
-#include <fxlibc/stdio.h>
+#include <stdio.h>
 
 /*
 ** sprintf(),  snprintf(), vsprintf() and vsnprintf() write the output under the

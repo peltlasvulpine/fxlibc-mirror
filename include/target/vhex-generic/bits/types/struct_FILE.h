@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-#include <fxlibc/sys/types.h>
+#include <sys/types.h>
 
 //---
 // TODO: VFS abstraction ? or ABI-spesific abstraction ?

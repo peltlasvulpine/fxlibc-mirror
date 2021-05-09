@@ -1,4 +1,4 @@
-#include <fxlibc/string.h>
+#include <string.h>
 
 /*
 ** The strcmp() function compares the two strings s1 and s2. The locale is not

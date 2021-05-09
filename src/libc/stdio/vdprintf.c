@@ -1,5 +1,5 @@
-#include <fxlibc/stdio.h>
-#include <fxlibc/unistd.h>
+#include <stdio.h>
+#include <unistd.h>
 
 // internal depency
 #include "internal/printf.h"

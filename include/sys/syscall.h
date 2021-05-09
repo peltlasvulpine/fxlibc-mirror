@@ -6,13 +6,13 @@
 ** But instead of duplicating this we use the information available
 ** from the kernel sources.
 */
-#include <fxlibc/asm/unistd.h>
+#include <bits/unistd.h>
 
 /*
 ** The Linux kernel header file defines macros __NR_*, but some
 ** programs expect the traditional form SYS_*.  <bits/syscall.h>
 ** defines SYS_* macros for __NR_* macros of known names.
 */
-#include <fxlibc/bits/syscall.h>
+#include <bits/syscall.h>
 
 #endif

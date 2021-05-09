@@ -1,4 +1,4 @@
-#include <fxlibc/stdio.h>
+#include <stdio.h>
 
 /*
 ** The functions vsprintf() are equivalent to the sprintf() except that  they

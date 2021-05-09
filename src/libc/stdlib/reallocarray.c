@@ -1,4 +1,4 @@
-#include <fxlibc/stdlib.h>
+#include <stdlib.h>
 
 /*
 ** The reallocarray() function changes the size of the memory block pointed to

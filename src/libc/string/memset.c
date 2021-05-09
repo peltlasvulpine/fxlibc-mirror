@@ -1,4 +1,5 @@
-#include <fxlibc/string.h>
+#include <string.h>
+#include <stdint.h>
 
 /*
 ** The  memset()  function fills the first n bytes of the memory area pointed to

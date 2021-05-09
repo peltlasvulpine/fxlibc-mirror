@@ -1,4 +1,4 @@
-#include <fxlibc/string.h>
+#include <string.h>
 
 /*
 ** The  strcpy() function copies the string pointed to by src, including the
