@@ -1,4 +1,3 @@
-#ifdef __SUPPORT_VHEX_KERNEL
 #include <bits/asm/unistd_32.h>
 .text
 .global	_realloc
@@ -40,4 +39,3 @@ call_realloc:
 	rts
 	nop
 .end
-#endif

@@ -1,6 +1,5 @@
-#ifdef __SUPPORT_CASIO_ABI_FX9860G
 #include <bits/unistd_32.h>
-#include <bits/__trapa.h>
+#include <bits/trapa.h>
 .text
 .global	_close
 .type	_close, @function
@@ -17,4 +16,3 @@ _close:
 	rts
 	nop
 .end
-#endif

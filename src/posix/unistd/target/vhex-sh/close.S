@@ -1,4 +1,3 @@
-#ifdef __SUPPORT_VHEX_KERNEL
 #include <bits/asm/unistd_32.h>
 .text
 .global	_close
@@ -16,4 +15,3 @@ _close:
 	rts
 	nop
 .end
-#endif

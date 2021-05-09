@@ -1,5 +1,5 @@
-#ifndef __ASM_CASIO_TRAPA_H__
-# define __ASM_CASIO_TRAPA_H__
+#ifndef __FXLIBC_TARGET_CASIOWIN_CG_TRAPA_H__
+# define __FXLIBC_TARGET_CASIOWIN_CG_TRAPA_H__
 
 /*
 ** Normally the SH3/SH4 processor provide a "trapa" instruction which allow
@@ -10,7 +10,6 @@
 ** The convention whant that the user jump into the syscall trampoline code
 ** located at 0x80010070 for fx9860g and 0x80020070 for fxcg20/50.
 */
-#ifdef __SUPPORT_CASIO_ABI_FXCG50
 # define casio_trapa(id)		\
 	mov.l	syscall_table, r2	;\
 	mov.l	syscall_id, r0		;\
@@ -19,6 +18,5 @@
 .align 4				;\
 syscall_table:	.long 0x80020070	;\
 syscall_id:	.long id
-#endif
 
-#endif /*__ASM__CASIO_TRAPA_H__*/
+#endif /*__FXLIBC_TARGET_CASIOWIN_CG_TRAPA_H__*/

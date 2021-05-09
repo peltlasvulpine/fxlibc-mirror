@@ -1,4 +1,3 @@
-#ifdef __SUPPORT_VHEX_KERNEL
 #include <bits/asm/unistd_32.h>
 .text
 .global	_waitpid
@@ -26,4 +25,3 @@ _waitpid:
 	rts
 	nop
 .end
-#endif

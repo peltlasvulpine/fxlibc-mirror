@@ -1,4 +1,3 @@
-#ifdef __SUPPORT_VHEX_KERNEL
 #include <bits/asm/unistd_32.h>
 .text
 .global	_getppid
@@ -15,4 +14,3 @@ _getppid:
 	rts
 	nop
 .end
-#endif
