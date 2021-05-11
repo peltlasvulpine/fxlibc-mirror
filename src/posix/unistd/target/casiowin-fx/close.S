@@ -1,4 +1,4 @@
-#include <bits/unistd_32.h>
+#include <bits/asm/unistd_32.h>
 #include <bits/trapa.h>
 .text
 .global	_close
