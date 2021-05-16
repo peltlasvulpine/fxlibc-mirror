@@ -59,6 +59,8 @@ endif()
 
 set(SOURCES
   src/libc/assert/assert.c
+  src/libc/locale/setlocale.c
+  src/libc/locale/localeconv.c
   src/libc/stdio/vsnprintf.c
   src/libc/stdio/sprintf.c
   src/libc/stdio/dprintf.c
