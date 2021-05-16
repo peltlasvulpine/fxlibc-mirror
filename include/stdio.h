@@ -2,8 +2,16 @@
 # define __STDIO_H__
 
 #include <stddef.h>
-#include <stdint.h>
 #include <stdarg.h>
+#include <bits/types/FILE.h>
+
+extern FILE *stdin;
+extern FILE *stdout;
+extern FILE *stderr;
+/* Make them macros (7.19.1§3) */
+#define stdin stdin
+#define stdout stdout
+#define stderr stderr
 
 /* *printf() familly - formatted output conversion. */
 extern int printf(const char *restrict format, ...);
