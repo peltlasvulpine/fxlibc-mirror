@@ -73,6 +73,7 @@ set(SOURCES
   src/libc/ctype/isxdigit.c
   src/libc/ctype/tolower.c
   src/libc/ctype/toupper.c
+  src/libc/errno/errno.c
   src/libc/locale/setlocale.c
   src/libc/locale/localeconv.c
   src/libc/stdio/vsnprintf.c
