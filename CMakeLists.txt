@@ -58,6 +58,7 @@ endif()
 # Building
 
 set(SOURCES
+  src/libc/assert/assert.c
   src/libc/stdio/vsnprintf.c
   src/libc/stdio/sprintf.c
   src/libc/stdio/dprintf.c
