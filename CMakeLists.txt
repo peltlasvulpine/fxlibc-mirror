@@ -59,6 +59,20 @@ endif()
 
 set(SOURCES
   src/libc/assert/assert.c
+  src/libc/ctype/isalnum.c
+  src/libc/ctype/isalpha.c
+  src/libc/ctype/isblank.c
+  src/libc/ctype/iscntrl.c
+  src/libc/ctype/isdigit.c
+  src/libc/ctype/isgraph.c
+  src/libc/ctype/islower.c
+  src/libc/ctype/isprint.c
+  src/libc/ctype/ispunct.c
+  src/libc/ctype/isspace.c
+  src/libc/ctype/isupper.c
+  src/libc/ctype/isxdigit.c
+  src/libc/ctype/tolower.c
+  src/libc/ctype/toupper.c
   src/libc/locale/setlocale.c
   src/libc/locale/localeconv.c
   src/libc/stdio/vsnprintf.c
