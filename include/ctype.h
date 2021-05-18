@@ -94,13 +94,13 @@ extern int toupper(int c);
 })
 
 #define tolower(c) ({ \
-	int __c = (c); \
-	isupper(__c) ? (__c | 0x20) : __c; \
+	int __c0 = (c); \
+	isupper(__c0) ? (__c0 | 0x20) : __c0; \
 })
 
 #define toupper(c) ({ \
-	int __c = (c); \
-	islower(__c) ? (__c & 0xdf) : __c; \
+	int __c0 = (c); \
+	islower(__c0) ? (__c0 & 0xdf) : __c0; \
 })
 
 #endif /*__CTYPE_H__*/
