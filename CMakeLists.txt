@@ -58,7 +58,9 @@ endif()
 # Building
 
 set(SOURCES
+  # assert
   src/libc/assert/assert.c
+  # ctype
   src/libc/ctype/isalnum.c
   src/libc/ctype/isalpha.c
   src/libc/ctype/isblank.c
@@ -73,9 +75,12 @@ set(SOURCES
   src/libc/ctype/isxdigit.c
   src/libc/ctype/tolower.c
   src/libc/ctype/toupper.c
+  # errno
   src/libc/errno/errno.c
+  # locale
   src/libc/locale/setlocale.c
   src/libc/locale/localeconv.c
+  # stdio
   src/libc/stdio/vsnprintf.c
   src/libc/stdio/sprintf.c
   src/libc/stdio/dprintf.c
@@ -89,8 +94,16 @@ set(SOURCES
   src/libc/stdio/internal/printf.h
   src/libc/stdio/vdprintf.c
   src/libc/stdio/printf.c
+  # stdlib
+  src/libc/stdlib/abs.c
   src/libc/stdlib/calloc.c
+  src/libc/stdlib/div.c
+  src/libc/stdlib/labs.c
+  src/libc/stdlib/ldiv.c
+  src/libc/stdlib/llabs.c
+  src/libc/stdlib/lldiv.c
   src/libc/stdlib/reallocarray.c
+  # string
   src/libc/string/strchr.c
   src/libc/string/strcpy.c
   src/libc/string/memcpy.c
