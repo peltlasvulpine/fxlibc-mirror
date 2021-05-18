@@ -77,6 +77,9 @@ set(SOURCES
   src/libc/ctype/toupper.c
   # errno
   src/libc/errno/errno.c
+  # inttypes
+  src/libc/inttypes/imaxabs.c
+  src/libc/inttypes/imaxdiv.c
   # locale
   src/libc/locale/setlocale.c
   src/libc/locale/localeconv.c

@@ -2,6 +2,7 @@
 # define __INTTYPES_H__
 
 #include <stdint.h>
+#include <stdlib.h>
 
 /* Hide by default in C++ (7.8.1§1.181) */
 #if !defined __cplusplus || defined __STDC_FORMAT_MACROS
@@ -230,5 +231,16 @@
 #define SCNXPTR        "X"
 
 #endif /* !defined __cplusplus || defined __STDC_FORMAT_MACROS */
+
+/* Return type of imaxdiv. */
+typedef lldiv_t imaxdiv_t;
+
+/* Absolue value of an intmax_t. */
+extern intmax_t imaxabs(intmax_t __j);
+#define imaxabs llabs
+
+/* Integer division of intmax_t. */
+extern imaxdiv_t imaxdiv(intmax_t __num, intmax_t __denom);
+#define imaxdiv lldiv
 
 #endif /*__INTTYPES_H__*/
