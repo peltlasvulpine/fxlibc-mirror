@@ -31,7 +31,7 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
     TODO: Check standard compliance
 
 7.4 <ctype.h>
-    7.4.1 is*: TEST
+    7.4.1 is*: DONE
     7.4.2 to*: TEST
 
 7.5 <errno.h>
