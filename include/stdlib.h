@@ -63,4 +63,45 @@ div_t div(int __num, int __denom);
 ldiv_t ldiv(long int __num, long int __denom);
 lldiv_t lldiv(long long int __num, long long int __denom);
 
+/* Numeric conversion functions. */
+
+/* Parse a long int from a string. */
+extern long int strtol(
+	char const * restrict __ptr,
+	char ** restrict __endptr,
+	int __base);
+
+/* Parse a long unsigned int from a string. */
+extern unsigned long int strtoul(
+	char const * restrict __ptr,
+	char ** restrict __endptr,
+	int __base);
+
+/* Parse a long long int from a string. */
+extern long long int strtoll(
+	char const * restrict __ptr,
+	char ** restrict __endptr,
+	int __base);
+
+/* Parse a long long unsigned int from a string. */
+extern unsigned long long int strtoull(
+	char const * restrict __ptr,
+	char ** restrict __endptr,
+	int __base);
+
+/* Parse a double from a string. */
+extern double strtod(
+	char const * restrict __ptr,
+	char ** restrict __endptr);
+
+/* Parse a float from a string. */
+extern float strtof(
+	char const * restrict __ptr,
+	char ** restrict __endptr);
+
+/* Parse a long double from a string. */
+extern long double strtold(
+	char const * restrict __ptr,
+	char ** restrict __endptr);
+
 #endif /*__STDLIB_H__*/

@@ -67,6 +67,8 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
         files in /usr/share/i18n/locales
      -> Implement setlocale() and localeconv() properly (not hard)
      -> Probably support nl_langinfo(), which is much better than localeconv()
+     -> Fix the "TODO: locale: ..." messages wherever assumptions on the locale
+        are made in the code
 
 7.12 <math.h>
      Provided by Lephenixnoir's port of OpenLibm.
@@ -95,7 +97,11 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
      TODO (will give the full list later on)
 
 7.20 <stdlib.h>
-     7.20.1  Numeric conversion functions: TODO
+     7.20.1.1  atof: TODO
+     7.20.1.2  atoi, atol, atoll: TODO
+     7.20.1.3  strtod, strtof, strtold: TODO
+     7.20.1.4  strtol, strtoul, strtoll: TODO
+               strtoull: DONE
      7.20.2  Pseudo-random sequence generation functions: TODO
      7.20.3  Memory management functions: TODO (check existing code first)
      7.20.4  Communication with the environment: TODO
