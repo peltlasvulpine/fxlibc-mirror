@@ -47,7 +47,7 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
     7.8.1   SCN* macros: LDEPS(*scanf)
     7.8.2.1 imaxabs: DONE
     7.8.2.2 imaxdiv: DONE
-    7.8.2.3 strotimax strtoumax: TODO
+    7.8.2.3 strtoimax strtoumax: DONE
     7.8.2.4 wcstoimax wcstoumax: TODO
 
 7.9 <iso646.h>

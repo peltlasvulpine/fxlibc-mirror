@@ -243,4 +243,16 @@ extern intmax_t imaxabs(intmax_t __j);
 extern imaxdiv_t imaxdiv(intmax_t __num, intmax_t __denom);
 #define imaxdiv lldiv
 
+/* Parse an intmax_t from string. */
+extern intmax_t strtoimax(
+	char const * restrict __ptr,
+	char ** restrict __endptr,
+	int __base);
+
+/* Parse an uintmax_t from string. */
+extern uintmax_t strtoumax(
+	char const * restrict __ptr,
+	char ** restrict __endptr,
+	int __base);
+
 #endif /*__INTTYPES_H__*/

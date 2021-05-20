@@ -88,6 +88,8 @@ set(SOURCES
   # inttypes
   src/libc/inttypes/imaxabs.c
   src/libc/inttypes/imaxdiv.c
+  src/libc/inttypes/strtoimax.c
+  src/libc/inttypes/strtoumax.c
   # locale
   src/libc/locale/setlocale.c
   src/libc/locale/localeconv.c
