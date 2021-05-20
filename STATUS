@@ -28,7 +28,6 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
 
 7.3 <complex.h>
     Provided by Lephenixnoir's port of OpenLibm.
-    TODO: Check standard compliance
 
 7.4 <ctype.h>
     7.4.1 is*: DONE
@@ -39,7 +38,6 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
 
 7.6 <fenv.h>
     Provided by Lephenixnoir's port of OpenLibm.
-    TODO: Check standard compliance
 
 7.7 <float.h>
     Provided by GCC.
@@ -72,7 +70,6 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
 
 7.12 <math.h>
      Provided by Lephenixnoir's port of OpenLibm.
-     TODO: Check standard compliance
 
 7.13 <setjmp.h>
      7.13.1 setjmp: TEST

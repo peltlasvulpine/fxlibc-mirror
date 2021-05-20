@@ -174,6 +174,10 @@ endif()
 
 add_library(fxlibc ${SOURCES})
 target_include_directories(fxlibc PRIVATE include/)
+if(sh-generic IN_LIST TARGET_FOLDERS)
+  target_include_directories(fxlibc PRIVATE "${FXSDK_COMPILER_INSTALL}/include/openlibm")
+endif()
+
 foreach(FOLDER IN LISTS TARGET_FOLDERS)
   target_include_directories(fxlibc PRIVATE include/target/${FOLDER}/)
 endforeach()
