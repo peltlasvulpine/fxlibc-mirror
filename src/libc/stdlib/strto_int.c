@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <ctype.h>
 #include <errno.h>
+#include <limits.h>
 
 /* Parse an integer from a string. Base function for strtol, strtoul, strtoll,
    and strtoull. This function:
@@ -55,12 +56,6 @@ int strto_int(char const * restrict ptr, char ** restrict endptr, int base,
 		valid = true;
 
 		/* (x = base*x + v) but with overflow checks */
-
-		/*
-		** TODO FIXME: There is a bug with overflows if the unsigned
-		** value cannot be represented but the signed value can (which
-		** is the case only for LONG_MIN and LLONG_MIN)
-		*/
 		if(outl) {
 			if(__builtin_umull_overflow(xl, base, &xl))
 				errno_value = ERANGE;
@@ -77,7 +72,7 @@ int strto_int(char const * restrict ptr, char ** restrict endptr, int base,
 		ptr++;
 	}
 
-	/* Handle the sign */
+	/* Handle sign and range */
 	if(negative) {
 		/* Only -0 can be represented as unsigned */
 		if(outl && use_unsigned && xl != 0)
@@ -85,8 +80,20 @@ int strto_int(char const * restrict ptr, char ** restrict endptr, int base,
 		if(outll && use_unsigned && xll != 0)
 			errno_value = ERANGE;
 
+		/* Handle signed range. Don't use -[L]LONG_MIN, it overflows */
+		if(outl && !use_unsigned && xl > LONG_MAX * 1ul + 1)
+			errno_value = ERANGE;
+		if(outll && !use_unsigned && xll > LLONG_MAX * 1ull + 1)
+			errno_value = ERANGE;
+
 		xl = -xl;
 		xll = -xll;
+	}
+	else {
+		if(outl && !use_unsigned && xl > LONG_MAX * 1ul)
+			errno_value = ERANGE;
+		if(outll && !use_unsigned && xll > LLONG_MAX * 1ull)
+			errno_value = ERANGE;
 	}
 
 	if(outl) *outl = xl;

@@ -107,6 +107,9 @@ set(SOURCES
   src/libc/stdlib/lldiv.c
   src/libc/stdlib/reallocarray.c
   src/libc/stdlib/strto_int.c
+  src/libc/stdlib/strtol.c
+  src/libc/stdlib/strtoll.c
+  src/libc/stdlib/strtoul.c
   src/libc/stdlib/strtoull.c
   # string
   src/libc/string/strchr.c

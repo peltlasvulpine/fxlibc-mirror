@@ -1,7 +1,7 @@
 #ifndef __STDLIB_P_H__
 # define __STDLIB_P_H__
 
-#include <stddef.h>
+#include <stdlib.h>
 #include <stdbool.h>
 
 /* Parse an integer from a string. This is the base function for strtol,
