@@ -15,7 +15,7 @@
    (depending on use_unsigned). Signedness only affects the range of values
    that are considered to be ERANGE, and both results are stored in *outl.
    Similarly, if outll is non-NULL, strto_int produces a long long or unsigned
-   long long result.
+   long long result. Only one pointer should be non-NULL.
 
    On platforms where long is 32-bit, 64-bit operations are performed only if
    outll is non-NULL. This is because multiplications with overflow can be

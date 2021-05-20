@@ -96,6 +96,16 @@ int strto_int(char const * restrict ptr, char ** restrict endptr, int base,
 			errno_value = ERANGE;
 	}
 
+	/* Handle overflows */
+	if(outl && errno_value == ERANGE) {
+		if(use_unsigned) xl = ULONG_MAX;
+		else xl = negative ? LONG_MIN : LONG_MAX;
+	}
+	if(outll && errno_value == ERANGE) {
+		if(use_unsigned) xll = ULLONG_MAX;
+		else xll = negative ? LLONG_MIN : LLONG_MAX;
+	}
+
 	if(outl) *outl = xl;
 	if(outll) *outll = xll;
 	if(endptr && valid) *endptr = (char *)ptr;
