@@ -99,6 +99,9 @@ set(SOURCES
   src/libc/stdio/printf.c
   # stdlib
   src/libc/stdlib/abs.c
+  src/libc/stdlib/atoi.c
+  src/libc/stdlib/atol.c
+  src/libc/stdlib/atoll.c
   src/libc/stdlib/calloc.c
   src/libc/stdlib/div.c
   src/libc/stdlib/labs.c

@@ -63,6 +63,17 @@ div_t div(int __num, int __denom);
 ldiv_t ldiv(long int __num, long int __denom);
 lldiv_t lldiv(long long int __num, long long int __denom);
 
+/* Simplified numeric conversion functions. */
+
+/* ASCII to int. */
+extern int atoi(char const *__ptr);
+
+/* ASCII to long int. */
+extern long int atol(char const *__ptr);
+
+/* ASCII to long long int. */
+extern long long int atoll(char const *__ptr);
+
 /* Numeric conversion functions. */
 
 /* Parse a long int from a string. */
