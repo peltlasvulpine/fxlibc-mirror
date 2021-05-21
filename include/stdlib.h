@@ -76,6 +76,9 @@ extern long long int atoll(char const *__ptr);
 
 /* Numeric conversion functions. */
 
+/* ASCII to floating-point. */
+extern double atof(char const *__ptr);
+
 /* Parse a long int from a string. */
 extern long int strtol(
 	char const * restrict __ptr,

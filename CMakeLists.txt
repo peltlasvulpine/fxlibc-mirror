@@ -109,6 +109,7 @@ set(SOURCES
   src/libc/stdio/printf.c
   # stdlib
   src/libc/stdlib/abs.c
+  src/libc/stdlib/atof.c
   src/libc/stdlib/atoi.c
   src/libc/stdlib/atol.c
   src/libc/stdlib/atoll.c
@@ -119,7 +120,10 @@ set(SOURCES
   src/libc/stdlib/llabs.c
   src/libc/stdlib/lldiv.c
   src/libc/stdlib/reallocarray.c
+  src/libc/stdlib/strto_fp.c
   src/libc/stdlib/strto_int.c
+  src/libc/stdlib/strtod.c
+  src/libc/stdlib/strtof.c
   src/libc/stdlib/strtol.c
   src/libc/stdlib/strtold.c
   src/libc/stdlib/strtoll.c

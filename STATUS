@@ -87,10 +87,9 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
 !    7.19.10 Error-handling functions: TODO
 
 7.20 <stdlib.h>
-!    7.20.1.1  atof: TODO
+     7.20.1.1  atof: DONE
      7.20.1.2  atoi, atol, atoll: DONE
-!    7.20.1.3  strtod, strtof: TODO
-               strtold: DONE
+     7.20.1.3  strtod, strtof, strtold: DONE
      7.20.1.4  strtol, strtoul, strtoll, strtoull: DONE
 !    7.20.2  Pseudo-random sequence generation functions: TODO
 !    7.20.3  Memory management functions: TODO (check existing code first)

@@ -28,4 +28,17 @@ int strto_int(
 	long long *__outll,
 	bool __use_unsigned);
 
+/* Parse a floating-point value from a string. This is the base function for
+   strtod, strtof, and strtold.
+
+   This function is similar to strto_int(). If returns the error code to set in
+   errno, and can produce one of three outputs depending on which of out, outf
+   and outl is set. */
+int strto_fp(
+   char const * restrict __ptr,
+   char ** restrict __endptr,
+   double *out,
+   float *outf,
+   long double *outl);
+
 #endif /*__STDLIB_P_H__*/
