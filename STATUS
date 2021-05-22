@@ -107,7 +107,7 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
 !    7.21.2.4  strncpy: TODO
 !    7.21.3.1  strcat: TODO
 !    7.21.3.2  strncat: TODO
-!    7.21.4.1  memcmp: TEST
+     7.21.4.1  memcmp: DONE
 !    7.21.4.2  strcmp: TODO
 !    7.21.4.3  strcoll: TODO
 !    7.21.4.4  strncmp: TODO
