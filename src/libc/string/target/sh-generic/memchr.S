@@ -119,5 +119,7 @@ _memchr:
 	rts
 	add	#-1, r0
 
+.align 4
+
 .___cpucap:
 	.long	___cpucap
