@@ -130,7 +130,7 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
 !    7.21.5.8  strtok: TODO
      7.21.6.1  memset: DONE
 !    7.21.6.2  strerror: TODO
-!    7.21.6.3  strlen: TODO
+     7.21.6.3  strlen: DONE
      Extensions:
      - strnlen: TODO
      - strchrnul: TODO

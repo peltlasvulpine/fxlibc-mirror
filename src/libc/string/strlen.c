@@ -1,37 +1,12 @@
 #include <string.h>
 
-/*
-** The  strlen() function calculates the length of the string pointed to by s,
-** excluding the termi‐nating null byte ('\0').
-**
-** TODO: use quad-word access !
-*/
-size_t strlen(char const *str)
-{
-	size_t i;
+#ifndef __SUPPORT_ARCH_SH
 
-	if (str == NULL)
-		return (0);
-	i = -1;
-	while (str[++i] != '\0') ;
-	return (i);
+size_t strlen(char const *s)
+{
+	size_t i = 0;
+	while(s[i]) i++;
+	return i;
 }
 
-/*
-** The strnlen() function returns the number of bytes in the string pointed to
-** by s, excluding the terminating null byte ('\0'), but at most maxlen.
-** In doing this, strnlen() looks  only  at  the first maxlen characters in the
-** string pointed to by s and never beyond s+maxlen.
-**
-** TODO: use quad-word access !
-*/
-size_t strnlen(char const *str, size_t maxlen)
-{
-	size_t i;
-
-	if (str == NULL)
-		return (0);
-	i = -1;
-	while (str[++i] != '\0' && (size_t)i < maxlen) ;
-	return (i);
-}
+#endif /*__SUPPORT_ARCH_SH*/

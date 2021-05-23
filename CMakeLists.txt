@@ -137,7 +137,8 @@ set(SOURCES
   src/libc/string/memset.c
   src/libc/string/strcmp.c
   src/libc/string/strdup.c
-  src/libc/string/strlen.c)
+  src/libc/string/strlen.c
+  src/libc/string/strnlen.c)
 
 if(vhex-generic IN_LIST TARGET_FOLDERS)
   # TODO
@@ -169,6 +170,7 @@ if(sh-generic IN_LIST TARGET_FOLDERS)
     src/libc/setjmp/target/sh-generic/setjmp.S
     src/libc/setjmp/target/sh-generic/longjmp.S
     src/libc/string/target/sh-generic/memchr.S
+    src/libc/string/target/sh-generic/strlen.S
     src/target/sh-generic/cpucap.c)
 endif()
 
