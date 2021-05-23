@@ -130,15 +130,17 @@ set(SOURCES
   src/libc/stdlib/strtoul.c
   src/libc/stdlib/strtoull.c
   # string
-  src/libc/string/strchr.c
-  src/libc/string/strcpy.c
   src/libc/string/memcpy.c
-  src/libc/string/strcat.c
   src/libc/string/memset.c
+  src/libc/string/strcat.c
+  src/libc/string/strchr.c
+  src/libc/string/strchrnul.c
   src/libc/string/strcmp.c
+  src/libc/string/strcpy.c
   src/libc/string/strdup.c
   src/libc/string/strlen.c
-  src/libc/string/strnlen.c)
+  src/libc/string/strnlen.c
+  src/libc/string/strrchr.c)
 
 if(vhex-generic IN_LIST TARGET_FOLDERS)
   # TODO

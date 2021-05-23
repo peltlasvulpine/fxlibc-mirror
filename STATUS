@@ -121,10 +121,10 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
 !    7.21.4.4  strncmp: TODO
 !    7.21.4.5  strxfrm: TODO
      7.21.5.1  memchr: DONE
-!    7.21.5.2  strchr: TODO
+!    7.21.5.2  strchr: TEST
 !    7.21.5.3  strcspn: TODO
 !    7.21.5.4  strpbrk: TODO
-!    7.21.5.5  strrchr: TODO
+!    7.21.5.5  strrchr: TEST
 !    7.21.5.6  strspn: TODO
 !    7.21.5.7  strstr: TODO
 !    7.21.5.8  strtok: TODO
@@ -132,12 +132,12 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
 !    7.21.6.2  strerror: TODO
      7.21.6.3  strlen: DONE
      Extensions:
-     - strnlen: TODO
-     - strchrnul: TODO
-     - strcasecmp: TODO
-     - strncasecmp: TODO
-     - strdup: TODO
-     - strndup: TODO
+!    - strnlen: TODO
+!    - strchrnul: TEST
+!    - strcasecmp: TODO
+!    - strncasecmp: TODO
+!    - strdup: TODO
+!    - strndup: TODO
 
 7.22 <tgmath.h> => GCC
 
