@@ -167,7 +167,8 @@ endif()
 if(sh-generic IN_LIST TARGET_FOLDERS)
   list(APPEND SOURCES
     src/libc/setjmp/target/sh-generic/setjmp.S
-    src/libc/setjmp/target/sh-generic/longjmp.S)
+    src/libc/setjmp/target/sh-generic/longjmp.S
+    src/libc/string/target/sh-generic/memchr.S)
 endif()
 
 if(casiowin-fx IN_LIST TARGET_FOLDERS)

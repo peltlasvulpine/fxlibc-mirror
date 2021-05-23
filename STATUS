@@ -14,6 +14,14 @@ taken from the C99 standard (ISO/IEC 9899:1999), section 7 ("Library").
   address of the function can be taken; don't rely on the macro being defined,
   as the user can remove it except in some special cases
 
+String functions (mainly in <string.h>) can use 4-byte accesses, and in doing
+so read up to 3 bytes after the end of the string if it is not padded (which
+malloc'd strings and literal strings both are, leaving only stack-allocated and
+statically-allocated ones). This allows important speed optimizations. The
+extra access cannot trigger memory protection because there is no valid memory
+less than 4 bytes before the end of any protection region. The extra access
+might trigger the UBC in very specific scenarios, but we don't really care.
+
 # Status
 
 In this file, every definition is classified in one of several implementation
@@ -102,7 +110,7 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
 
 7.21 <string.h>
      7.21.2.1  memcpy: DONE
-     7.21.2.2  memmove: DONE
+     7.21.2.2  memmove: DONE    (Unoptimized: byte-by-byte)
 !    7.21.2.3  strcpy: TODO
 !    7.21.2.4  strncpy: TODO
 !    7.21.3.1  strcat: TODO
@@ -112,7 +120,7 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
 !    7.21.4.3  strcoll: TODO
 !    7.21.4.4  strncmp: TODO
 !    7.21.4.5  strxfrm: TODO
-!    7.21.5.1  memchr: TODO
+     7.21.5.1  memchr: DONE
 !    7.21.5.2  strchr: TODO
 !    7.21.5.3  strcspn: TODO
 !    7.21.5.4  strpbrk: TODO
@@ -123,6 +131,13 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
      7.21.6.1  memset: DONE
 !    7.21.6.2  strerror: TODO
 !    7.21.6.3  strlen: TODO
+     Extensions:
+     - strnlen: TODO
+     - strchrnul: TODO
+     - strcasecmp: TODO
+     - strncasecmp: TODO
+     - strdup: TODO
+     - strndup: TODO
 
 7.22 <tgmath.h> => GCC
 
