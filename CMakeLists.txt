@@ -143,6 +143,7 @@ set(SOURCES
   src/libc/string/strdup.c
   src/libc/string/strlen.c
   src/libc/string/strncmp.c
+  src/libc/string/strncpy.c
   src/libc/string/strnlen.c
   src/libc/string/strrchr.c)
 
