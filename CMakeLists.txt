@@ -199,7 +199,7 @@ install(TARGETS fxlibc DESTINATION lib/)
 install(DIRECTORY include/ DESTINATION include PATTERN "target" EXCLUDE)
 
 foreach(FOLDER IN LISTS TARGET_FOLDERS)
-  if(EXISTS include/target/${FOLDER}/)
+  if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/include/target/${FOLDER}")
     install(DIRECTORY include/target/${FOLDER}/ DESTINATION include)
   endif()
 endforeach()
