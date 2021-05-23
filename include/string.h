@@ -54,7 +54,7 @@ extern void *memchr(void const *__s, int __c, size_t __n);
 extern char *strchr(char const *__s, int __c);
 
 /* Count initial characters of __s that are not in __exclude. */
-extern char *strcspn(char const *__s, char const *__exclude);
+extern size_t strcspn(char const *__s, char const *__exclude);
 
 /* Find the first character of __s that is also in __include. */
 extern char *strpbrk(char const *__s, char const *__include);
@@ -63,7 +63,7 @@ extern char *strpbrk(char const *__s, char const *__include);
 extern char *strrchr(char const *__s, int __c);
 
 /* Count initial characters of __s that are in __include. */
-extern char *strspn(char const *__s, char const *__include);
+extern size_t strspn(char const *__s, char const *__include);
 
 /* Find the first occurrence of __s2 as a substring of __s1. */
 extern char *strstr(char const *__s1, char const *__s2);
