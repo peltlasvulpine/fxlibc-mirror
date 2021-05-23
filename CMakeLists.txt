@@ -130,7 +130,10 @@ set(SOURCES
   src/libc/stdlib/strtoul.c
   src/libc/stdlib/strtoull.c
   # string
+  src/libc/string/memchr.c
+  src/libc/string/memcmp.c
   src/libc/string/memcpy.c
+  src/libc/string/memmove.c
   src/libc/string/memset.c
   src/libc/string/strcat.c
   src/libc/string/strchr.c
