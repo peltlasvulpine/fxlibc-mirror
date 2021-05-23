@@ -117,9 +117,9 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
      7.21.3.2  strncat: DONE
      7.21.4.1  memcmp: DONE
      7.21.4.2  strcmp: DONE
-!    7.21.4.3  strcoll: TODO
+!    7.21.4.3  strcoll: TEST
      7.21.4.4  strncmp: DONE
-!    7.21.4.5  strxfrm: TODO
+!    7.21.4.5  strxfrm: TEST
      7.21.5.1  memchr: DONE
      7.21.5.2  strchr: DONE
      7.21.5.3  strcspn: DONE

@@ -139,6 +139,7 @@ set(SOURCES
   src/libc/string/strchr.c
   src/libc/string/strchrnul.c
   src/libc/string/strcmp.c
+  src/libc/string/strcoll.c
   src/libc/string/strcpy.c
   src/libc/string/strcspn.c
   src/libc/string/strdup.c
@@ -150,7 +151,8 @@ set(SOURCES
   src/libc/string/strndup.c
   src/libc/string/strnlen.c
   src/libc/string/strrchr.c
-  src/libc/string/strspn.c)
+  src/libc/string/strspn.c
+  src/libc/string/strxfrm.c)
 
 if(vhex-generic IN_LIST TARGET_FOLDERS)
   # TODO
