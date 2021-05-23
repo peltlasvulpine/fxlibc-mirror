@@ -136,8 +136,8 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
      - strchrnul: DONE
 !    - strcasecmp: TODO
 !    - strncasecmp: TODO
-!    - strdup: TODO
-!    - strndup: TODO
+     - strdup: DONE
+     - strndup: DONE
 
 7.22 <tgmath.h> => GCC
 
