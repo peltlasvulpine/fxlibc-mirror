@@ -150,6 +150,7 @@ set(SOURCES
   src/libc/string/strncpy.c
   src/libc/string/strndup.c
   src/libc/string/strnlen.c
+  src/libc/string/strpbrk.c
   src/libc/string/strrchr.c
   src/libc/string/strspn.c
   src/libc/string/strxfrm.c)
