@@ -158,6 +158,7 @@ set(SOURCES
   src/libc/string/strspn.c
   src/libc/string/strstr.c
   src/libc/string/strstr_base.c
+  src/libc/string/strtok.c
   src/libc/string/strxfrm.c)
 
 if(vhex-generic IN_LIST TARGET_FOLDERS)

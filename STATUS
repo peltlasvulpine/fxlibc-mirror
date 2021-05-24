@@ -127,7 +127,7 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
      7.21.5.5  strrchr: DONE
      7.21.5.6  strspn: DONE
      7.21.5.7  strstr: DONE
-!    7.21.5.8  strtok: TODO
+     7.21.5.8  strtok: DONE
      7.21.6.1  memset: DONE
      7.21.6.2  strerror: DONE
      7.21.6.3  strlen: DONE
