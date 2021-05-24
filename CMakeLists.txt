@@ -135,6 +135,8 @@ set(SOURCES
   src/libc/string/memcpy.c
   src/libc/string/memmove.c
   src/libc/string/memset.c
+  src/libc/string/strcasecmp.c
+  src/libc/string/strcasestr.c
   src/libc/string/strcat.c
   src/libc/string/strchr.c
   src/libc/string/strchrnul.c
@@ -145,6 +147,7 @@ set(SOURCES
   src/libc/string/strdup.c
   src/libc/string/strerror.c
   src/libc/string/strlen.c
+  src/libc/string/strncasecmp.c
   src/libc/string/strncat.c
   src/libc/string/strncmp.c
   src/libc/string/strncpy.c
@@ -153,6 +156,8 @@ set(SOURCES
   src/libc/string/strpbrk.c
   src/libc/string/strrchr.c
   src/libc/string/strspn.c
+  src/libc/string/strstr.c
+  src/libc/string/strstr_base.c
   src/libc/string/strxfrm.c)
 
 if(vhex-generic IN_LIST TARGET_FOLDERS)

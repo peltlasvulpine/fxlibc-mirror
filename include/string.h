@@ -100,6 +100,9 @@ extern int strcasecmp(char const *__s1, char const *__s2);
 /* Compare at most __n characters of __s1 and __s2 case-insensitively. */
 extern int strncasecmp(char const *__s1, char const *__s2, size_t __n);
 
+/* Find __needle in __haystack, ignoring case. */
+extern char *strcasestr(char const *__haystack, char const *__needle);
+
 /* Duplicate __s with malloc. */
 extern char *strdup(char const *__s);
 
