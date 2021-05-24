@@ -4,7 +4,7 @@
 double strtod(char const * restrict ptr, char ** restrict endptr)
 {
 	double d = 0;
-	int err = strto_fp(ptr, endptr, &d, NULL, NULL);
+	int err = __strto_fp(ptr, endptr, &d, NULL, NULL);
 	if(err != 0) errno = err;
 	return d;
 }

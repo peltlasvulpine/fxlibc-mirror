@@ -4,14 +4,7 @@
 #include <errno.h>
 #include <limits.h>
 
-/* Parse an integer from a string. Base function for strtol, strtoul, strtoll,
-   and strtoull. This function:
-   -> Does not set errno, and instead return the potential error code. Setting
-      errno would prevent these functions from calling each other as they all
-      have different ranges, resulting in undue ERANGE.
-   -> Can parse into both long and long long, depending on what pointer is
-      non-NULL. */
-int strto_int(char const * restrict ptr, char ** restrict endptr, int base,
+int __strto_int(char const * restrict ptr, char ** restrict endptr, int base,
 	long *outl, long long *outll, bool use_unsigned)
 {
 	/* Save the value of ptr in endptr now in case the format is invalid */

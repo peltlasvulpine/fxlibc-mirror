@@ -27,16 +27,6 @@
 # error long double larger than 128 bits is not supported
 #endif
 
-/* Basically strncasecmp. */
-static int ncasecmp(char const *left, char const *right, size_t n)
-{
-	for(size_t i = 0; i < n; i++) {
-		int diff = tolower(left[i]) - tolower(right[i]);
-		if(diff) return diff;
-	}
-	return 0;
-}
-
 /*
 ** Parse digits and exponent into integers, in decimal or hexadecimal notation.
 **
@@ -122,7 +112,7 @@ static void parse_digits(char const * restrict *ptr0, bool *valid,
 	*valid = true;
 }
 
-int strto_fp(char const * restrict ptr, char ** restrict endptr, double *out,
+int __strto_fp(char const * restrict ptr, char ** restrict endptr, double *out,
 	float *outf, long double *outl)
 {
 	/* Save the value of ptr in endptr, in case format is invalid */
@@ -145,7 +135,7 @@ int strto_fp(char const * restrict ptr, char ** restrict endptr, double *out,
 	if(outl) *outl = 0.0l;
 
 	/* NaN possibly with an argument */
-	if(!ncasecmp(ptr, "nan", 3)) {
+	if(!strncasecmp(ptr, "nan", 3)) {
 		char const *arg = "";
 		ptr += 3;
 		if(ptr[0] == '(') {
@@ -159,13 +149,13 @@ int strto_fp(char const * restrict ptr, char ** restrict endptr, double *out,
 		if(outl) *outl = __builtin_nanl(arg);
 	}
 	/* Infinity */
-	else if(!ncasecmp(ptr, "infinity", 8)) {
+	else if(!strncasecmp(ptr, "infinity", 8)) {
 		if(out)  *out  = __builtin_inf();
 		if(outf) *outf = __builtin_inff();
 		if(outl) *outl = __builtin_infl();
 		ptr += 8;
 	}
-	else if(!ncasecmp(ptr, "inf", 3)) {
+	else if(!strncasecmp(ptr, "inf", 3)) {
 		if(out)  *out  = __builtin_inf();
 		if(outf) *outf = __builtin_inff();
 		if(outl) *outl = __builtin_infl();
