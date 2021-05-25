@@ -3,3 +3,7 @@
 /prefix
 *.txt
 !CMakeLists.txt
+
+# GiteaPC config files
+giteapc-config.make
+giteapc-config-*.make
