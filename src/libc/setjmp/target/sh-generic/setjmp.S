@@ -5,18 +5,12 @@
 .align 2
 /*
 ** int setjmp(jmp_buf env)
-** Store the calling environment in ENV, also saving the signal mask.
+** Store the calling environment in ENV.
 ** Return 0.
 */
 _setjmp:
 	! block interrupt
-	stc	sr, r1
-	mov	r1, r3
-	mov	#0x10, r2
-	shll8	r2
-	shll16	r2
-	or	r2, r1
-	ldc 	r1, sr
+	stc	sr, r3
 
 	! save current context
 	! @note: r3 is the saved SR regsiter
@@ -34,9 +28,6 @@ _setjmp:
 	mov.l	r9, @-r4
 	mov.l	r8, @-r4
 	mov.l	r3, @-r4
-
-	! restore sr
-	ldc	r3, sr
 
 	! return
 	rts

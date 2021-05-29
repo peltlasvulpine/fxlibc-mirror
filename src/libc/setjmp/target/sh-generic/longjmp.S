@@ -18,15 +18,6 @@ _longjmp:
 	movt	r9
 	add	r5, r9
 
-	! block interrupt
-int_block:
-	stc	sr, r1
-	mov	#0x10, r2
-	shll8	r2
-	shll16	r2
-	or	r2, r1
-	ldc 	r1, sr
-
 context_switch:
 	! load the old SR register first to force register bank switch
 	! (if needed) then move the context and the returned value into
