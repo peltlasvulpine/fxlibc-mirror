@@ -30,6 +30,9 @@ extern void free(void *__ptr);
 
 /* Communication with the environment. */
 
+/* Abort execution; raises SIGABRT and leaves quickly with _Exit(). */
+void abort(void);
+
 /* Exit; calls handlers, flushes and closes streams and temporary files. */
 void exit(int __status);
 

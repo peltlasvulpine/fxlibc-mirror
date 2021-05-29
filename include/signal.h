@@ -3,38 +3,49 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <stdatomic.h>
+
+/* C99 API. */
+
+typedef volatile atomic_int sig_atomic_t;
+
+/* Type of a signal handler.*/
+typedef void (*__sighandler_t)(int);
 
 #include <bits/signum.h>
+
+/* Set the handler for __signum. */
+extern __sighandler_t signal(int __signum, __sighandler_t __handler);
+
+/* Raise signal __signum. */
+extern int raise(int __signum);
+
+/* POSIX API (Vhex only). */
+
+#ifdef _POSIX_C_SOURCE
 
 /* Type of signal set */
 typedef uint32_t sigset_t;
 typedef uint32_t kernel_sigset_t;
-
-/* Type of a signal handler.*/
-typedef void (*__sighandler_t)(int);
-typedef __sighandler_t sighandler_t;
 
 /*
 ** Get the system-specific definitions of `struct sigaction' and the `SA_*'
 ** and `SIG_*'. constants.
 */
 #include <bits/sigaction.h>
+#include <sys/types.h>
 
 /* Get and/or change the set of blocked signals.  */
-extern int sigprocmask (int how, const sigset_t *restrict set,
-						sigset_t *restrict oldset);
+extern int sigprocmask (int __how, const sigset_t *restrict __set,
+						sigset_t *restrict __oldset);
 
 /*
 ** Send signal SIG to process number PID.  If PID is zero, send SIG to all
 ** processes in the current process's process group. If PID is < -1, send SIG to
 ** all processes in process group - PID.
 */
-extern int kill(pid_t pid, int sig);
+extern int kill(pid_t __pid, int __sig);
 
-/*
-** Set the handler for the signal SIG to HANDLER, returning the old handler, or
-** SIG_ERR on error. By default `signal' has the BSD semantic.
-*/
-extern void (*signal(int signum, void (*handler)(int)))(int);
+#endif /*_POSIX_C_SOURCE*/
 
 #endif /*__SIGNAL_H__*/

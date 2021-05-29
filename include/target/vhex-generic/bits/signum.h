@@ -2,7 +2,7 @@
 # define __BITS_SIGNUM_H__
 
 // Define the number of signals
-#define NSIG		32
+#define _NSIG		32
 
 // Vhex kernel internal define used to indicate
 // if the signal is implemented or not

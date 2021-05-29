@@ -34,7 +34,7 @@ TEST:       Function/symbol/macro needs to be tested
 DONE:       Function/symbol/macro is defined, builds, links, and is tested
 
 7.2 <assert.h>
-!   7.2.1 assert: LDEPS(fprintf,stderr,abort)
+!   7.2.1 assert: LDEPS(fprintf,stderr)
 
 7.3 <complex.h> => OpenLibm
 
@@ -72,9 +72,10 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
      7.13.2 longjmp: DONE
 
 7.14 <signal.h>
-!    7.14.1    Macros and stuff: TODO
-!    7.14.1.1  signal: TODO
-!    7.14.1.2  raise: TODO
+     7.14      sig_atomic_t SIG_DFL SIG_ERR SIG_IGN: DONE
+     7.14      SIGABRT SIGFPE SIGILL SIGINT SIGSEGV SIGTERM: DONE
+     7.14.1.1  signal: DONE
+     7.14.1.2  raise: DONE
 
 7.15 <stdarg.h> => GCC
 
@@ -102,7 +103,7 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
      7.20.1.4  strtol, strtoul, strtoll, strtoull: DONE
 !    7.20.2  Pseudo-random sequence generation functions: TODO
 !    7.20.3  Memory management functions: TODO (check existing code first)
-!    7.20.4.1  abort: BDEPS(raise)
+     7.20.4.1  abort: DONE
 !    7.20.4.2  atexit: TODO
      7.20.4.3  exit: DONE       (missing stream flushing/closing/etc)
      7.20.4.4  _Exit: DONE      (gint only)

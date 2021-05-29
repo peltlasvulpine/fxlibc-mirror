@@ -106,6 +106,9 @@ set(SOURCES
   # locale
   src/libc/locale/setlocale.c
   src/libc/locale/localeconv.c
+  # signal
+  src/libc/signal/signal.c
+  src/libc/signal/raise.c
   # stdio
   src/libc/stdio/vsnprintf.c
   src/libc/stdio/sprintf.c
@@ -121,6 +124,7 @@ set(SOURCES
   src/libc/stdio/vdprintf.c
   src/libc/stdio/printf.c
   # stdlib
+  src/libc/stdlib/abort.c
   src/libc/stdlib/abs.c
   src/libc/stdlib/atof.c
   src/libc/stdlib/atoi.c
