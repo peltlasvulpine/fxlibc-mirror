@@ -3,27 +3,18 @@
 
 #include <stddef.h>
 #include <stdint.h>
-
-/* Get '__jmp_buf' */
 #include <bits/setjmp.h>
 
-/* User jmp_buf alias */
+/* Make jmp_buf an array type. (7.13§2) */
 typedef struct __jmp_buf jmp_buf[1];
 
-
-/*
-** Store the calling environment in ENV, also saving the signal mask.
-** Return 0.
-*/
-extern int setjmp(jmp_buf env);
+/* Save the calling environment in __env (not the signal mask), return 0. */
+extern int setjmp(jmp_buf __env);
 
 /* Standard requires setjmp to be a macro (7.13§1) */
 #define setjmp setjmp
 
-/*
-** Store the calling environment in ENV, not saving the signal mask.
-** Return 0.
-*/
-extern void longjmp(jmp_buf env, int val);
+/* Restore the calling environment from __env, return __val to setjmp. */
+extern void longjmp(jmp_buf __env, int __val);
 
 #endif /*__SETJMP_H__*/

@@ -28,7 +28,7 @@ int_block:
 	ldc 	r1, sr
 
 context_switch:
-	! load the old SR regsiter first to force register bank switch
+	! load the old SR register first to force register bank switch
 	! (if needed) then move the context and the returned value into
 	! non-saved (by the setjmp context) registers.
 	ldc.l	@r8+, sr
