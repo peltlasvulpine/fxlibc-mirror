@@ -3,6 +3,7 @@
 
 #include <stddef.h>
 #include <stdint.h>
+#include <bits/exit.h>
 
 /* Dynamic memory management. */
 
@@ -26,6 +27,14 @@ extern void *reallocarray(void *__ptr, size_t __nmemb, size_t __size);
 
 /* Free a block allocated by `malloc', `realloc' or `calloc'. */
 extern void free(void *__ptr);
+
+/* Communication with the environment. */
+
+/* Exit; calls handlers, flushes and closes streams and temporary files. */
+void exit(int __status);
+
+/* Exit immediately, bypassing exit handlers or signal handlers. */
+void _Exit(int __status);
 
 /* Integer arithmetic functions. */
 

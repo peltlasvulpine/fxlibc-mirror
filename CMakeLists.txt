@@ -125,6 +125,7 @@ set(SOURCES
   src/libc/stdlib/atoll.c
   src/libc/stdlib/calloc.c
   src/libc/stdlib/div.c
+  src/libc/stdlib/exit.c
   src/libc/stdlib/labs.c
   src/libc/stdlib/ldiv.c
   src/libc/stdlib/llabs.c
