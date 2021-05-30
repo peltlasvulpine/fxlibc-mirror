@@ -18,7 +18,7 @@ void __assert_fail(char const *__file, int __line, char const *__function,
 #else
 # define assert(expression) \
 	((expression) \
-	? (void)0 : \
+	? (void)0 \
 	: __assert_fail(__FILE__, __LINE__, __PRETTY_FUNCTION__, #expression))
 #endif
 
