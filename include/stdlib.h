@@ -31,12 +31,15 @@ extern void free(void *__ptr);
 /* Communication with the environment. */
 
 /* Abort execution; raises SIGABRT and leaves quickly with _Exit(). */
+__attribute__((noreturn))
 void abort(void);
 
 /* Exit; calls handlers, flushes and closes streams and temporary files. */
+__attribute__((noreturn))
 void exit(int __status);
 
 /* Exit immediately, bypassing exit handlers or signal handlers. */
+__attribute__((noreturn))
 void _Exit(int __status);
 
 /* Integer arithmetic functions. */
