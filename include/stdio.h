@@ -81,4 +81,11 @@ extern int dprintf(int __fd, char const * restrict __format, ...);
 /* Formatted print to file descriptor (variable argument list). */
 extern int vdprintf(int __fd, char const * restrict __format, va_list __args);
 
+/* Allocating sprintf(). */
+extern int asprintf(char ** restrict __str,char const * restrict __format,...);
+
+/* Allocating vsprintf(). */
+extern int vasprintf(char ** restrict __str, char const * restrict __format,
+	va_list __args);
+
 #endif /*__STDIO_H__*/

@@ -114,6 +114,7 @@ set(SOURCES
   src/libc/signal/signal.c
   src/libc/signal/raise.c
   # stdio
+  src/libc/stdio/asprintf.c
   src/libc/stdio/dprintf.c
   src/libc/stdio/fprintf.c
   src/libc/stdio/printf.c
@@ -124,6 +125,7 @@ set(SOURCES
   src/libc/stdio/puts.c
   src/libc/stdio/snprintf.c
   src/libc/stdio/sprintf.c
+  src/libc/stdio/vasprintf.c
   src/libc/stdio/vdprintf.c
   src/libc/stdio/vfprintf.c
   src/libc/stdio/vprintf.c
