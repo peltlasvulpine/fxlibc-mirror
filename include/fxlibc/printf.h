@@ -31,7 +31,7 @@ struct __printf_output {
 };
 
 /* Generic formatted printing. */
-int __printf(
+extern int __printf(
 	struct __printf_output * restrict __out,
 	char const * restrict __format,
 	va_list *__args);
@@ -46,7 +46,7 @@ int __printf(
 ** code from the fxlibc library and registers formatters for all 6
 ** floating-point formats.
 */
-void __printf_enable_fp(void);
+extern void __printf_enable_fp(void);
 
 /* Format extension API. */
 
@@ -219,7 +219,7 @@ struct __printf_geometry
 ** 5. Turn remaining padding into spaces at the left (if opt->alignment == NUL)
 **    or right (if opt->alignment == '-').
 */
-void __printf_compute_geometry(
+extern void __printf_compute_geometry(
 	struct __printf_format *__opt,
 	struct __printf_geometry *__geometry);
 

@@ -83,6 +83,8 @@ endif()
 set(SOURCES
   # 3rdparty
   3rdparty/grisu2b_59_56/grisu2b_59_56.c
+  3rdparty/tinymt32/rand.c
+  3rdparty/tinymt32/tinymt32.c
   # assert
   src/libc/assert/assert.c
   # ctype
@@ -227,6 +229,13 @@ if(sh-generic IN_LIST TARGET_FOLDERS)
     src/libc/string/target/sh-generic/memset.S
     src/libc/string/target/sh-generic/strlen.S
     src/target/sh-generic/cpucap.c)
+endif()
+
+if(gint IN_LIST TARGET_FOLDERS)
+  list(APPEND SOURCES
+    src/libc/stdlib/target/gint/free.c
+    src/libc/stdlib/target/gint/malloc.c
+    src/libc/stdlib/target/gint/realloc.c)
 endif()
 
 if(casiowin-fx IN_LIST TARGET_FOLDERS)

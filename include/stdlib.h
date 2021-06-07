@@ -32,15 +32,15 @@ extern void free(void *__ptr);
 
 /* Abort execution; raises SIGABRT and leaves quickly with _Exit(). */
 __attribute__((noreturn))
-void abort(void);
+extern void abort(void);
 
 /* Exit; calls handlers, flushes and closes streams and temporary files. */
 __attribute__((noreturn))
-void exit(int __status);
+extern void exit(int __status);
 
 /* Exit immediately, bypassing exit handlers or signal handlers. */
 __attribute__((noreturn))
-void _Exit(int __status);
+extern void _Exit(int __status);
 
 /* Integer arithmetic functions. */
 
@@ -74,9 +74,9 @@ typedef struct {
 	long long int quot, rem;
 } lldiv_t;
 
-div_t div(int __num, int __denom);
-ldiv_t ldiv(long int __num, long int __denom);
-lldiv_t lldiv(long long int __num, long long int __denom);
+extern div_t div(int __num, int __denom);
+extern ldiv_t ldiv(long int __num, long int __denom);
+extern lldiv_t lldiv(long long int __num, long long int __denom);
 
 /* Simplified numeric conversion functions. */
 
@@ -132,5 +132,15 @@ extern float strtof(
 extern long double strtold(
 	char const * restrict __ptr,
 	char ** restrict __endptr);
+
+/* Pseudo-random sequence generation functions. */
+
+#define RAND_MAX 0x7fffffff
+
+/* Seed the PRNG. */
+extern void srand(unsigned int seed);
+
+/* Generate a pseudo-random number between 0 and RAND_MAX. */
+extern int rand(void);
 
 #endif /*__STDLIB_H__*/
