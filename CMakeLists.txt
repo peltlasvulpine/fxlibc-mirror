@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.15)
 project(FxLibc VERSION 1.0.0 LANGUAGES C ASM)
 
+set(CMAKE_INSTALL_MESSAGE LAZY)
+
 # Options
 
 # * -DFXLIBC_TARGET=<vhex-sh, vhex-x86, casiowin-fx, casiowin-cg, gint>
@@ -79,6 +81,8 @@ endif()
 # Building
 
 set(SOURCES
+  # 3rdparty
+  3rdparty/grisu2b_59_56/grisu2b_59_56.c
   # assert
   src/libc/assert/assert.c
   # ctype
@@ -110,19 +114,21 @@ set(SOURCES
   src/libc/signal/signal.c
   src/libc/signal/raise.c
   # stdio
-  src/libc/stdio/vsnprintf.c
-  src/libc/stdio/sprintf.c
   src/libc/stdio/dprintf.c
-  src/libc/stdio/snprintf.c
-  src/libc/stdio/puts.c
-  src/libc/stdio/vsprintf.c
-  src/libc/stdio/putc.c
-  src/libc/stdio/internal/printf_actions.c
-  src/libc/stdio/internal/printf_options.c
-  src/libc/stdio/internal/printf_common.c
-  src/libc/stdio/internal/printf.h
-  src/libc/stdio/vdprintf.c
+  src/libc/stdio/fprintf.c
   src/libc/stdio/printf.c
+  src/libc/stdio/printf/format_fp.c
+  src/libc/stdio/printf/format_usual.c
+  src/libc/stdio/printf/print.c
+  src/libc/stdio/putc.c
+  src/libc/stdio/puts.c
+  src/libc/stdio/snprintf.c
+  src/libc/stdio/sprintf.c
+  src/libc/stdio/vdprintf.c
+  src/libc/stdio/vfprintf.c
+  src/libc/stdio/vprintf.c
+  src/libc/stdio/vsnprintf.c
+  src/libc/stdio/vsprintf.c
   # stdlib
   src/libc/stdlib/abort.c
   src/libc/stdlib/abs.c
@@ -178,6 +184,10 @@ set(SOURCES
   src/libc/string/strstr_base.c
   src/libc/string/strtok.c
   src/libc/string/strxfrm.c)
+
+# Silence extended warnings on Grisu2b code
+set_source_files_properties(3rdparty/grisu2b_59_56/grisu2b_59_56.c PROPERTIES
+  COMPILE_OPTIONS "-Wno-all;-Wno-extra")
 
 if(vhex-generic IN_LIST TARGET_FOLDERS)
   # TODO

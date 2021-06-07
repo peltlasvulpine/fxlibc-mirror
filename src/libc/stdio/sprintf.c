@@ -1,18 +1,19 @@
 #include <stdio.h>
+#include <fxlibc/printf.h>
 
-/*
-** sprintf(),  snprintf(), vsprintf() and vsnprintf() write the output under the
-** control of a format string that specifies how subsequent arguments (or
-** arguments accessed via the variable-length argument facilities of stdarg(3))
-** are converted for output then write to the character string str.
-*/
-int sprintf(char *restrict str, const char *restrict format, ...)
+int sprintf(char * restrict str, char const * restrict fmt, ...)
 {
-	va_list ap;
-	int size;
+	/* This is valid even if str=NULL. */
+	struct __printf_output out = {
+		.str = str,
+		.size = 65536,
+	};
 
-	va_start(ap, format);
-	size = vsnprintf(str, 65535, format, ap);
-	va_end(ap);
-	return (size);
+	va_list args;
+	va_start(args, fmt);
+
+	int count = __printf(&out, fmt, &args);
+
+	va_end(args);
+	return count;
 }

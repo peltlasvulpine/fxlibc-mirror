@@ -1,16 +1,20 @@
 #include <stdio.h>
+#include <fxlibc/printf.h>
 
-/*
-** The function dprintf() is the same as fprintf() except that it outputs to a
-** file descriptor, fd, instead of to a stdio stream.
-*/
-int dprintf(int fd, const char *restrict format, ...)
+int dprintf(int fd, char const * restrict fmt, ...)
 {
-	va_list ap;
-	int ret;
+	if(fd < 0) return -1;
 
-	va_start(ap, format);
-	ret = vdprintf(fd, format, ap);
-	va_end(ap);
-	return (ret);
+	struct __printf_output out = {
+		.fd = fd,
+		.size = 65536,
+	};
+
+	va_list args;
+	va_start(args, fmt);
+
+	int count = __printf(&out, fmt, &args);
+
+	va_end(args);
+	return count;
 }

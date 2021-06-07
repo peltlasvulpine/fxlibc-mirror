@@ -1,19 +1,18 @@
 #include <stdio.h>
-#include <unistd.h>
+#include <fxlibc/printf.h>
 
-/*
-** printf() write the output under the control of a format string that specifies
-** how subsequent arguments (or arguments accessed via the variable-length
-** argument facilities of stdarg(3)) are converted for output then write to
-** the STDOUT.
-*/
-int printf(const char *restrict format, ...)
+int printf(char const * restrict fmt, ...)
 {
-	va_list ap;
-	int ret;
+	struct __printf_output out = {
+		.fp = stdout,
+		.size = 65536,
+	};
 
-	va_start(ap, format);
-	ret = vdprintf(STDOUT_FILENO, format, ap);
-	va_end(ap);
-	return (ret);
+	va_list args;
+	va_start(args, fmt);
+
+	int count = __printf(&out, fmt, &args);
+
+	va_end(args);
+	return count;
 }

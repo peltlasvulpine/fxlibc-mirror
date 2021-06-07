@@ -1,12 +1,13 @@
 #include <stdio.h>
+#include <fxlibc/printf.h>
 
-/*
-** The functions vsprintf() are equivalent to the sprintf() except that  they
-** are called with a va_list instead of a variable number of arguments. These
-** functions do not call the va_end macro. Because they invoke the va_arg macro,
-** the value of ap is undefined after the call.
-*/
-int vsprintf(char *restrict str, const char *restrict format, va_list ap)
+int vsprintf(char * restrict str, char const * restrict fmt, va_list args)
 {
-	return (vsnprintf(str, 65535, format, ap));
+	/* This is valid even if str=NULL. */
+	struct __printf_output out = {
+		.str = str,
+		.size = 65536,
+	};
+
+	return __printf(&out, fmt, &args);
 }
