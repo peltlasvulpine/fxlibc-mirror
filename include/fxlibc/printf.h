@@ -1,11 +1,45 @@
 #ifndef __FXLIBC_PRINTF_H__
 #define __FXLIBC_PRINTF_H__
 
-/* This headers covers fxlibc-specific extensions to the *printf API. */
+/*
+** This headers covers fxlibc-specific extensions to the *printf API. fxlibc
+** provides an interface to define new converters, and a number of helpers to
+** parse options, lay out strings, and generate output.
+*/
 
 #include <bits/types/FILE.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdarg.h>
+
+/* Predefined formatters. */
+
+/*
+** Enable floating-point formatters %e, %E, %f, %F, %g, and %G. The formats are
+** disabled by default because the representation algorithm has tables of
+** powers of 10 and quite a bit of code, resulting in 10-15 kiB of additional
+** size in every binary.
+**
+** Calling this functions pulls object files with floating-point representation
+** code from the fxlibc library and registers formatters for all 6
+** floating-point formats.
+*/
+extern void __printf_enable_fp(void);
+
+/*
+** Enable the fixed-point formatter %D. This format is a nonstandard extension
+** for decimal fixed-point. It works like %d, except that the precision field
+** represents a number of decimals.
+**
+** For instance, "%.3D" will print value 12345 as "12.345". This is simply
+** integer display with a decimal dot inserted, and useful for applications
+** that want some degree of decimal freedom without full-blown floating-point.
+*/
+extern void __printf_enable_fixed(void);
+
+
+
+/* Base function for all formatted printing functions. */
 
 /*
 ** Output specification; only one of the targets may be non-trivial.
@@ -36,21 +70,10 @@ extern int __printf(
 	char const * restrict __format,
 	va_list *__args);
 
-/*
-** Enable floating-point formatters %e, %E, %f, %F, %g, and %G. The formats are
-** disabled by default because the representation algorithm has tables of
-** powers of 10 and quite a bit of code, resulting in 10-15 kiB of additional
-** size in every binary.
-**
-** Calling this functions pulls object files with floating-point representation
-** code from the fxlibc library and registers formatters for all 6
-** floating-point formats.
-*/
-extern void __printf_enable_fp(void);
+
 
 /* Format extension API. */
 
-/* Standard format. */
 struct __printf_format {
 	/* Minimal length of formatted string (padding can be added). */
 	uint16_t length;
@@ -138,10 +161,12 @@ typedef void __printf_formatter_t(
 */
 void __printf_register(int __spec, __printf_formatter_t *__format);
 
+
+
 /* Functions for formatters to output characters. */
 
 /* Flush the buffer. (Don't call this directly.) */
-void __printf_flush(struct __printf_output *__out);
+extern void __printf_flush(struct __printf_output *__out);
 
 /* Output a single character in the buffer (and possibly flush it). */
 static inline void __printf_out(struct __printf_output *__out,
@@ -164,6 +189,8 @@ static inline void __printf_outstr(struct __printf_output *__out,
 {
 	for(int i = 0; i < __n; i++) __printf_out(__out, __str[i]);
 }
+
+
 
 /* Helper functions for formatters. */
 
@@ -222,5 +249,23 @@ struct __printf_geometry
 extern void __printf_compute_geometry(
 	struct __printf_format *__opt,
 	struct __printf_geometry *__geometry);
+
+/* Load a signed integer (__size is specified in __opt->size). */
+extern int64_t __printf_load_i(int size, va_list *args);
+
+/* Load an unsigned integer. */
+extern uint64_t __printf_load_u(int size, va_list *args);
+
+/*
+** Generate the digits of __n in base 10, starting from the least significant
+** digit. Returns number of digits. No NUL terminator is added.
+*/
+extern int __printf_digits10(char *__str, uint64_t __n);
+
+/* Same in base 16. */
+extern int __printf_digits16(char *__str, int uppercase, uint64_t __n);
+
+/* Same in base 8. */
+extern int __printf_digits8(char *__str, uint64_t __n);
 
 #endif /* __FXLIBC_PRINTF_H__ */

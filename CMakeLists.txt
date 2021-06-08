@@ -120,9 +120,11 @@ set(SOURCES
   src/libc/stdio/dprintf.c
   src/libc/stdio/fprintf.c
   src/libc/stdio/printf.c
+  src/libc/stdio/printf/format_fixed.c
   src/libc/stdio/printf/format_fp.c
   src/libc/stdio/printf/format_usual.c
   src/libc/stdio/printf/print.c
+  src/libc/stdio/printf/util.c
   src/libc/stdio/putc.c
   src/libc/stdio/puts.c
   src/libc/stdio/snprintf.c

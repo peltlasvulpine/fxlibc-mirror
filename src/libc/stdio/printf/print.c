@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <ctype.h>
+#include <stdint.h>
+#include <string.h>
 #include <fxlibc/printf.h>
 
 /* Internal buffer, used when no buffer is specified for output */
@@ -123,7 +125,7 @@ void __printf_flush(struct __printf_output *out)
 static struct __printf_format parse_fmt(char const * restrict *options_ptr)
 {
 	/* No options enabled by default, set the size to int */
-	struct __printf_format opt = { .size = 2, .precision = -1 };
+	struct __printf_format opt = { .size = sizeof(int), .precision = -1 };
 
 	/* This function acts as a deterministic finite automaton */
 	enum {
@@ -134,11 +136,16 @@ static struct __printf_format parse_fmt(char const * restrict *options_ptr)
 
 	char const *options = *options_ptr;
 
+	/* Previous size letter (used to keep track of hh and ll) */
+	int size_letter = 0;
+
 	for(int c; (c = *options); options++)
 	{
-		int c_low = c | 0x20;
-		if(c_low >= 'a' && c_low <= 'z' && c != 'h' && c != 'l' &&
-			c != 'L') break;
+		int index = -1;
+		if(isupper(c)) index = c - 'A';
+		if(islower(c)) index = c - 'a' + 26;
+		if(index >= 0 && __printf_formatters[index] != _PRINTF_USED)
+			break;
 
 		if(c == '.')
 		{
@@ -171,10 +178,27 @@ static struct __printf_format parse_fmt(char const * restrict *options_ptr)
 		}
 
 		/* Data size */
-		if(c == 'h') opt.size--;
-		if(c == 'l') opt.size++;
-		if(c == 'z') opt.size = 3;
-		if(c == 'L') {}
+		if(strchr("hlzjtL", c))
+		{
+			if(c == 'h' && size_letter == 'h')
+				opt.size = sizeof(char);
+			else if(c == 'h')
+				opt.size = sizeof(short);
+			else if(c == 'l' && size_letter == 'l')
+				opt.size = sizeof(long long);
+			else if(c == 'l')
+				opt.size = sizeof(long);
+			else if(c == 'z')
+				opt.size = sizeof(size_t);
+			else if(c == 'j')
+				opt.size = sizeof(intmax_t);
+			else if(c == 't')
+				opt.size = sizeof(ptrdiff_t);
+			else if(c == 'L')
+				opt.size = sizeof(long double);
+
+			size_letter = c;
+		}
 
 		if(c >= '1' && c <= '9') state = length, options--;
 	}
@@ -242,51 +266,4 @@ int __printf(
 
 	__printf_flush(out);
 	return (int)out->count;
-}
-
-void __printf_compute_geometry(
-	struct __printf_format *opt,
-	struct __printf_geometry *g)
-{
-	int integral = (g->style == _PRINTF_INTEGER);
-	int numerical = (g->style == _PRINTF_NUMERIC) || integral;
-	int padding;
-
-	/* Sign character (no discussion required for negative values) */
-	if(numerical && g->sign == '+')
-	{
-		g->sign = 0;
-		if(opt->blank_sign) g->sign = ' ';
-		if(opt->force_sign) g->sign = '+';
-	}
-
-	g->zeros = 0;
-
-	padding = opt->length - (g->sign != 0) - g->prefix
-		- (g->content > opt->precision ? g->content : opt->precision);
-	if(padding < 0) padding = 0;
-
-	/* In integral modes, precision forces zeros */
-	if(integral && opt->precision >= 0)
-	{
-		if(opt->alignment == '0') opt->alignment = 0;
-
-		int zeros = opt->precision - g->content;
-		if(zeros > 0) g->zeros = zeros;
-	}
-
-	if(opt->alignment == '0')
-	{
-		/* Zeros are only allowed in numerical modes */
-		if(numerical) g->zeros = padding;
-		else g->left_spaces = padding;
-	}
-	else if(opt->alignment == '-')
-	{
-		g->right_spaces = padding;
-	}
-	else
-	{
-		g->left_spaces = padding;
-	}
 }

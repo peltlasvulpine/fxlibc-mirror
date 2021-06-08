@@ -22,22 +22,22 @@ extern FILE *stderr;
 ** - Character, string and pointer formats (%c, %s, %p)
 ** - Character count and strerror() shorthand formats (%n, %m)
 ** - Format options (0, #, -, (space), length, precision)
-** - Parameter length (hh, h, l, ll, z)
+** - Parameter length (hh, h, l, ll, L, z, j, t) (L: if long double is 64-bit)
 ** - Limiting the size of the output and still returning the whole length
 ** - If __printf_enable_fp() from <fxlibc/printf.h> is called: floating-point
 **   formats (%e, %E, %f, %F, %g, %G) (disabled by default to save space)
 **
-** They do not support:
+** They do not (yet?) support:
 ** - Hexadecimal floating-point (%a, %A)
-** - Some size modifiers: long double (L), intmax_t (j), ptrdiff_t (t), and the
-**   nonstandard synonyms q (ll) and Z (z)
+** - Printing long double values when long double is more than 64-bit
 ** - Dynamic length field (*)
+** - Parameter reordering ($m)
 ** - Thousands separators (') and locale-aware digits (I)
-** - Nonstandard synonyms %C (%lc) and %S (%ls)
+** - Nonstandard/old synonyms %C (%lc), %S (%ls), q (ll), and Z (z)
 **
 ** There are extensions, namely to allow for custom conversions to be added.
 ** One custom conversion can be enabled with __printf_enable_fixed() from
-** <fxlibc/printf.h>: a decimal fixed-point format %k which is like %d but
+** <fxlibc/printf.h>: a decimal fixed-point format %D which is like %d but
 ** with a decimal point. See <fxlibc/printf.h> for details.
 */
 
