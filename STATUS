@@ -86,7 +86,8 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
 7.18 <stdint.h> => GCC
 
 7.19 <stdio.h>
-!    7.19.1  Introduction: TODO
+     7.19.1  Introduction: TEST
+             TODO: Handle wide-oriented streams? (see notes)
 !    7.19.4  Operations on files: TODO
 !    7.19.5  File access functions: TODO
 !    7.19.6  Formatted input/output functions: TODO
@@ -182,3 +183,14 @@ What if we wanted to support more locales?
 -> Fix the "TODO: locale: ..." messages wherever assumptions on the locale are
    made in the code
 -> Properly implement strcoll() and strxfrm()
+
+# Supporting text and binary files (newline translation)
+
+Because of 7.19.2%1,223 we don't need to support newline translation.
+
+# Support wide-oriented streams
+
+This requires all the wide-char functions but also updating fpos_t to be a
+structure with at least some mbstate_t member (7.19.2§6).
+
+I really don't want to do that. Use multi-byte functions with UTF-8.

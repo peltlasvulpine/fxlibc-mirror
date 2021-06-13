@@ -3,7 +3,44 @@
 
 #include <stddef.h>
 #include <stdarg.h>
+
+/* Type of FILE handlers. */
 #include <bits/types/FILE.h>
+
+/* Type of positions within files. */
+typedef size_t fpos_t;
+
+/* Buffering modes. */
+#define _IOFBF 0
+#define _IOLBF 1
+#define _IONBF 2
+
+/* Some buffer size for file buffering. */
+/* TODO: We might want a larger BUFSIZ than 256 on fx-CG 50. */
+#define BUFSIZ 256
+
+/* End-of-file marker. */
+#define EOF ((int)(-1))
+
+/* Number of files guaranteed can be opened simultaneously. */
+/* TODO: FOPEN_MAX is BFile-specific, Vhex might have much larger limits. */
+#define FOPEN_MAX 4
+
+/* Recommended length of a filename. */
+/* TODO: FILENAME_MAX = 128 is quite BFile-centric, Vhex might be different. */
+#define FILENAME_MAX 128
+
+/* Length a filename for tmpnam. */
+#define L_tmpnam FILENAME_MAX
+
+/* Seeking positions. */
+#define SEEK_CUR 0
+#define SEEK_END 1
+#define SEEK_SET 2
+
+/* Maximum number of unique filenames that tmpnam can generate. */
+/* TODO: Set a useful value in TMP_MAX other than 16*16*16 */
+#define TMP_MAX (16*16*16)
 
 /* Standard input, output and error streams. */
 extern FILE *stdin;

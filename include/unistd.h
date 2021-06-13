@@ -59,11 +59,6 @@ extern ssize_t pread (int __fd, void *__buf, size_t __nbytes, off_t __offset);
 */
 extern ssize_t pwrite (int __fd, const void *__buf, size_t __n, off_t __offset);
 
-/* Values for the WHENCE argument to lseek.  */
-#define SEEK_SET       0       /* Seek from beginning of file.  */
-#define SEEK_CUR       1       /* Seek from current position.  */
-#define SEEK_END       2       /* Seek from end of file.  */
-
 /*
 ** Move FD's file position to OFFSET bytes from the beginning of the file
 ** (if WHENCE is SEEK_SET), the current position (if WHENCE is SEEK_CUR),
