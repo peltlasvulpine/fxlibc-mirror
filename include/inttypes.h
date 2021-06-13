@@ -245,14 +245,14 @@ extern imaxdiv_t imaxdiv(intmax_t __num, intmax_t __denom);
 
 /* Parse an intmax_t from string. */
 extern intmax_t strtoimax(
-	char const * restrict __ptr,
-	char ** restrict __endptr,
+	char const * __restrict__ __ptr,
+	char ** __restrict__ __endptr,
 	int __base);
 
 /* Parse an uintmax_t from string. */
 extern uintmax_t strtoumax(
-	char const * restrict __ptr,
-	char ** restrict __endptr,
+	char const * __restrict__ __ptr,
+	char ** __restrict__ __endptr,
 	int __base);
 
 #endif /*__INTTYPES_H__*/

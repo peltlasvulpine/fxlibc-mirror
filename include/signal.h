@@ -36,8 +36,8 @@ typedef uint32_t kernel_sigset_t;
 #include <sys/types.h>
 
 /* Get and/or change the set of blocked signals.  */
-extern int sigprocmask (int __how, const sigset_t *restrict __set,
-						sigset_t *restrict __oldset);
+extern int sigprocmask (int __how, const sigset_t * __restrict__ __set,
+						sigset_t * __restrict__ __oldset);
 
 /*
 ** Send signal SIG to process number PID.  If PID is zero, send SIG to all

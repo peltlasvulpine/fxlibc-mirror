@@ -8,9 +8,9 @@
    {len}  Minimal number of characters to print
    {pre}  Number of digits after the decimal dot */
 void __printf_format_D(
-	struct __printf_output * restrict out,
-	struct __printf_format * restrict opt,
-	va_list * restrict args)
+	struct __printf_output *out,
+	struct __printf_format *opt,
+	va_list *args)
 {
 	int64_t n = __printf_load_i(opt->size, args);
 

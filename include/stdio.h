@@ -42,32 +42,36 @@ extern FILE *stderr;
 */
 
 /* Formatted print to file. */
-extern int fprintf(FILE * restrict __fp, char const * restrict __format, ...);
+extern int fprintf(FILE * __restrict__ __fp,
+	char const * __restrict__ __format, ...);
 
 /* Formatted print to stdout. */
-extern int printf(char const * restrict __format, ...);
+extern int printf(
+	char const * __restrict__ __format, ...);
 
 /* Formatted print to string (with limited size). */
-extern int snprintf(char * restrict __str, size_t __size,
-	char const * restrict __format, ...);
+extern int snprintf(char * __restrict__ __str, size_t __size,
+	char const * __restrict__ __format, ...);
 
 /* Formatted print to string (with unlimited size!). */
-extern int sprintf(char * restrict __str, char const * restrict __format, ...);
+extern int sprintf(char * __restrict__ __str,
+	char const * __restrict__ __format, ...);
 
 /* Formatted print to file (variable argument list). */
-extern int vfprintf(FILE * restrict __fp, char const * restrict __format,
-	va_list __args);
+extern int vfprintf(FILE * __restrict__ __fp,
+	char const * __restrict__ __format, va_list __args);
 
 /* Formatted print to stdout (variable argument list). */
-extern int vprintf(char const * restrict __format, va_list __args);
+extern int vprintf(
+	char const * __restrict__ __format, va_list __args);
 
 /* Formatted print to string (limited size, variable argument list). */
-extern int vsnprintf(char * restrict __str, size_t __size,
-	char const * restrict __format, va_list __args);
+extern int vsnprintf(char * __restrict__ __str, size_t __size,
+	char const * __restrict__ __format, va_list __args);
 
 /* Formatted print to string (unlimited size!, variable argument list). */
-extern int vsprintf(char * restrict __str, char const * restrict __format,
-	va_list __args);
+extern int vsprintf(char * __restrict__ __str,
+	char const * __restrict__ __format, va_list __args);
 
 /* putx() - display char / string */
 extern int putchar(int c);
@@ -76,16 +80,19 @@ extern int puts(const char *s);
 /* Extensions. */
 
 /* Formatted print to file descriptor. */
-extern int dprintf(int __fd, char const * restrict __format, ...);
+extern int dprintf(int __fd,
+	char const * __restrict__ __format, ...);
 
 /* Formatted print to file descriptor (variable argument list). */
-extern int vdprintf(int __fd, char const * restrict __format, va_list __args);
+extern int vdprintf(int __fd,
+	char const * __restrict__ __format, va_list __args);
 
 /* Allocating sprintf(). */
-extern int asprintf(char ** restrict __str,char const * restrict __format,...);
+extern int asprintf(char ** __restrict__ __str,
+	char const * __restrict__ __format, ...);
 
 /* Allocating vsprintf(). */
-extern int vasprintf(char ** restrict __str, char const * restrict __format,
-	va_list __args);
+extern int vasprintf(char ** __restrict__ __str,
+	char const * __restrict__ __format, va_list __args);
 
 #endif /*__STDIO_H__*/

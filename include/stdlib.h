@@ -96,42 +96,42 @@ extern double atof(char const *__ptr);
 
 /* Parse a long int from a string. */
 extern long int strtol(
-	char const * restrict __ptr,
-	char ** restrict __endptr,
+	char const * __restrict__ __ptr,
+	char ** __restrict__ __endptr,
 	int __base);
 
 /* Parse a long unsigned int from a string. */
 extern unsigned long int strtoul(
-	char const * restrict __ptr,
-	char ** restrict __endptr,
+	char const * __restrict__ __ptr,
+	char ** __restrict__ __endptr,
 	int __base);
 
 /* Parse a long long int from a string. */
 extern long long int strtoll(
-	char const * restrict __ptr,
-	char ** restrict __endptr,
+	char const * __restrict__ __ptr,
+	char ** __restrict__ __endptr,
 	int __base);
 
 /* Parse a long long unsigned int from a string. */
 extern unsigned long long int strtoull(
-	char const * restrict __ptr,
-	char ** restrict __endptr,
+	char const * __restrict__ __ptr,
+	char ** __restrict__ __endptr,
 	int __base);
 
 /* Parse a double from a string. */
 extern double strtod(
-	char const * restrict __ptr,
-	char ** restrict __endptr);
+	char const * __restrict__ __ptr,
+	char ** __restrict__ __endptr);
 
 /* Parse a float from a string. */
 extern float strtof(
-	char const * restrict __ptr,
-	char ** restrict __endptr);
+	char const * __restrict__ __ptr,
+	char ** __restrict__ __endptr);
 
 /* Parse a long double from a string. */
 extern long double strtold(
-	char const * restrict __ptr,
-	char ** restrict __endptr);
+	char const * __restrict__ __ptr,
+	char ** __restrict__ __endptr);
 
 /* Pseudo-random sequence generation functions. */
 

@@ -7,9 +7,9 @@
     (-)   Move spaces to the right
    {len}  Specifies numbers of (whitespace-padded) characters to print */
 void __printf_format_c(
-	struct __printf_output * restrict out,
-	struct __printf_format * restrict opt,
-	va_list * restrict args)
+	struct __printf_output *out,
+	struct __printf_format *opt,
+	va_list *args)
 {
 	int c = va_arg(*args, int);
 
@@ -28,9 +28,9 @@ void __printf_format_c(
    {len}  Minimal numbers of characters to output
    {pre}  Maximal numbers of bytes to read from argument */
 void __printf_format_s(
-	struct __printf_output * restrict out,
-	struct __printf_format * restrict opt,
-	va_list * restrict args)
+	struct __printf_output *out,
+	struct __printf_format *opt,
+	va_list *args)
 {
 	char const *s = va_arg(*args, char const *);
 
@@ -58,9 +58,9 @@ void __printf_format_s(
    {len}  Minimal number of characters to print
    {pre}  Forces a minimal number of digits, creating 0s (overrides '0') */
 void __printf_format_di(
-	struct __printf_output * restrict out,
-	struct __printf_format * restrict opt,
-	va_list * restrict args)
+	struct __printf_output *out,
+	struct __printf_format *opt,
+	va_list *args)
 {
 	int64_t n = __printf_load_i(opt->size, args);
 
@@ -101,9 +101,9 @@ void __printf_format_di(
    {len}  Minimal number of characters to print
    {pre}  Forces a minimal number of digits, creating 0s (overrides '0') */
 void __printf_format_ouxX(
-	struct __printf_output * restrict out,
-	struct __printf_format * restrict opt,
-	va_list * restrict args)
+	struct __printf_output *out,
+	struct __printf_format *opt,
+	va_list *args)
 {
 	uint64_t n = __printf_load_u(opt->size, args);
 
@@ -144,9 +144,9 @@ void __printf_format_ouxX(
 
 /* Pointer formatter (%p) */
 void __printf_format_p(
-	struct __printf_output * restrict out,
-	struct __printf_format * restrict opt,
-	va_list * restrict args)
+	struct __printf_output *out,
+	struct __printf_format *opt,
+	va_list *args)
 {
 	(void)opt;
 	void *p = va_arg(*args, void *);
@@ -161,9 +161,9 @@ void __printf_format_p(
 
 /* errno message formatter (%m) */
 void __printf_format_m(
-	struct __printf_output * restrict out,
-	struct __printf_format * restrict opt,
-	va_list * restrict args)
+	struct __printf_output *out,
+	struct __printf_format *opt,
+	va_list *args)
 {
 	(void)opt;
 	(void)args;
@@ -174,9 +174,9 @@ void __printf_format_m(
 
 /* Number of characters written so far (%n) */
 void __printf_format_n(
-	struct __printf_output * restrict out,
-	struct __printf_format * restrict opt,
-	va_list * restrict args)
+	struct __printf_output *out,
+	struct __printf_format *opt,
+	va_list *args)
 {
 	void *p = va_arg(*args, void *);
 

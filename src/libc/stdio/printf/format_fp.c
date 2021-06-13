@@ -198,9 +198,9 @@ static void exponent_notation(
 //---
 
 static void __printf_format_eEfFgG(
-	struct __printf_output * restrict out,
-	struct __printf_format * restrict opt,
-	va_list * restrict args)
+	struct __printf_output *out,
+	struct __printf_format *opt,
+	va_list *args)
 {
 	double v = va_arg(*args, double);
 	digit_buffer[0] = '0';

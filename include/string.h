@@ -12,20 +12,20 @@ extern void *memcpy(void *__dest, void const *__src, size_t __n);
 extern void *memmove(void *__dest, void const *__src, size_t __n);
 
 /* Copy string __src into __dest. */
-extern char *strcpy(char * restrict __dest, char const * restrict __src);
+extern char *strcpy(char *__restrict__ __dest, char const *__restrict__ __src);
 
 /* Copy at most __n characters of __src into __dest. */
-extern char *strncpy(char * restrict __dest, char const * restrict __src,
-	size_t __n);
+extern char *strncpy(char * __restrict__ __dest,
+	char const * __restrict__ __src, size_t __n);
 
 /* Concatenation functions. */
 
 /* Copy __src at the end of __dest. */
-extern char *strcat(char * restrict __dest, char const * restrict __src);
+extern char *strcat(char *__restrict__ __dest, char const *__restrict__ __src);
 
 /* Copy at most __n characters of __src into __dest. */
-extern char *strncat(char * restrict __dest, char const * restrict __src,
-	size_t __n);
+extern char *strncat(char * __restrict__ __dest,
+	char const * __restrict__ __src, size_t __n);
 
 /* Comparison functions. */
 
@@ -42,8 +42,8 @@ extern int strcoll(char const *__s1, char const *__s2);
 extern int strncmp(char const *__s1, char const *__s2, size_t __n);
 
 /* Transform __src into __dest in a way that morphs strcoll into strcmp. */
-extern size_t strxfrm(char * restrict __dest, char const * restrict __src,
-	size_t __n);
+extern size_t strxfrm(char * __restrict__ __dest,
+	char const * __restrict__ __src, size_t __n);
 
 /* Search functions. */
 
@@ -69,7 +69,7 @@ extern size_t strspn(char const *__s, char const *__include);
 extern char *strstr(char const *__s1, char const *__s2);
 
 /* Break __s into tokens delimited by characters from __separators. */
-extern char *strtok(char * restrict __s, char const * restrict __separators);
+extern char *strtok(char * __restrict__ __s, char const * __restrict__ __seps);
 
 /* Miscellaneous functions. */
 

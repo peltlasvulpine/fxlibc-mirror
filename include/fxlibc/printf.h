@@ -50,7 +50,7 @@ extern void __printf_enable_fixed(void);
 */
 struct __printf_output {
 	/* Final output, after buffering */
-	char * restrict str;
+	char * __restrict__ str;
 	FILE *fp;
 	int fd;
 	/* Size of the final output */
@@ -66,8 +66,8 @@ struct __printf_output {
 
 /* Generic formatted printing. */
 extern int __printf(
-	struct __printf_output * restrict __out,
-	char const * restrict __format,
+	struct __printf_output * __restrict__ __out,
+	char const * __restrict__ __format,
 	va_list *__args);
 
 
@@ -116,9 +116,9 @@ struct __printf_format {
 ** -> __args is a pointer to the variable list of arguments to read from
 */
 typedef void __printf_formatter_t(
-	struct __printf_output * restrict __out,
-	struct __printf_format * restrict __opts,
-	va_list * restrict __args
+	struct __printf_output *__out,
+	struct __printf_format *__opts,
+	va_list *__args
 );
 
 /*
