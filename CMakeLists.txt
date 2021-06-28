@@ -149,6 +149,7 @@ set(SOURCES
   src/libc/stdlib/ldiv.c
   src/libc/stdlib/llabs.c
   src/libc/stdlib/lldiv.c
+  src/libc/stdlib/qsort.c
   src/libc/stdlib/reallocarray.c
   src/libc/stdlib/strto_fp.c
   src/libc/stdlib/strto_int.c

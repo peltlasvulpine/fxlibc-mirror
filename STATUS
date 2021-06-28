@@ -115,7 +115,8 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
      7.20.4.4  _Exit: DONE      (gint only)
 !    7.20.4.5  getenv: TODO
 !    7.20.4.6  system: TODO
-!    7.20.5  Searching and sorting utilities: TODO
+!    7.20.5.1  bsearch: TODO
+!    7.20.5.2  qsort: TEST
      7.20.6.1  abs, labs, llabs: DONE
      7.20.6.2  div, ldiv, lldiv: DONE
 !    7.20.7  Multibyte/wide character conversion functions: TODO
