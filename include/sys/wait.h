@@ -1,6 +1,10 @@
 #ifndef __SYS_WAIT_H__
 # define __SYS_WAIT_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stddef.h>
 #include <stdint.h>
 #include <sys/types.h>
@@ -45,5 +49,9 @@ extern pid_t waitpid(pid_t pid, int *wstatus, int options);
 ** and return its process ID.  For errors, return (pid_t) -1.
 */
 extern pid_t wait(int *wstatus);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__SYS_WAIT_H__*/

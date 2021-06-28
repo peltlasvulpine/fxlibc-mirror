@@ -1,6 +1,10 @@
 #ifndef __SYS_MMAN_H__
 # define __SYS_MMAN_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stddef.h>
 #include <stdint.h>
 
@@ -54,5 +58,9 @@ extern void *mmap(void *addr, size_t length, int prot, int flags, int fd, off_t 
 ** Returns 0 if successful, -1 for errors (and sets errno).
 */
 extern int munmap(void *addr, size_t length);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__SYS_MMAN_H__*/

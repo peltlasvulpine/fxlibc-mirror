@@ -1,6 +1,10 @@
 #ifndef __FCNTL_H__
 # define __FCNTL_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stddef.h>
 #include <stdint.h>
 
@@ -16,5 +20,9 @@
 ** created file.
 */
 extern int open(const char *pathname, int flags, ...);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__FCNTL_H__*/

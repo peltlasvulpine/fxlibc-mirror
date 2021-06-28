@@ -1,6 +1,10 @@
 #ifndef __STRING_H__
 # define __STRING_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stddef.h>
 
 /* Copying functions. */
@@ -108,5 +112,9 @@ extern char *strdup(char const *__s);
 
 /* Duplicate at most __n characters of __s with malloc. */
 extern char *strndup(char const *__s, size_t __n);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__STRING_H__*/

@@ -1,6 +1,10 @@
 #ifndef __STDLIB_H__
 # define __STDLIB_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stddef.h>
 #include <stdint.h>
 #include <bits/exit.h>
@@ -142,5 +146,14 @@ extern void srand(unsigned int seed);
 
 /* Generate a pseudo-random number between 0 and RAND_MAX. */
 extern int rand(void);
+
+/* Searching and sorting utilities. */
+
+void qsort(void *base, size_t nmemb, size_t size,
+	int (*compare)(void const *left, void const *right));
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__STDLIB_H__*/

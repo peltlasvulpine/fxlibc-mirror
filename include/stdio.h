@@ -1,6 +1,10 @@
 #ifndef __STDIO_H__
 # define __STDIO_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stddef.h>
 #include <stdarg.h>
 
@@ -131,5 +135,9 @@ extern int asprintf(char ** __restrict__ __str,
 /* Allocating vsprintf(). */
 extern int vasprintf(char ** __restrict__ __str,
 	char const * __restrict__ __format, va_list __args);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__STDIO_H__*/

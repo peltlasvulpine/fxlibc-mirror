@@ -1,6 +1,10 @@
 #ifndef __SYS_SYSCALL_H__
 # define __SYS_SYSCALL_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /*
 ** This file should list the numbers of the system calls the system knows.
 ** But instead of duplicating this we use the information available
@@ -14,5 +18,9 @@
 ** defines SYS_* macros for __NR_* macros of known names.
 */
 #include <bits/syscall.h>
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__SYS_SYSCALL_H__*/

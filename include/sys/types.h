@@ -1,6 +1,10 @@
 #ifndef __SYS_TYPES_H__
 # define __SYS_TYPES_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stddef.h>
 #include <stdint.h>
 
@@ -22,5 +26,9 @@ typedef int32_t pid_t;
 typedef int16_t mode_t;
 typedef uint16_t dev_t;
 typedef uint16_t umode_t;
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__SYS_TYPES_H__*/

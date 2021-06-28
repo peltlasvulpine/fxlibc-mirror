@@ -1,6 +1,10 @@
 #ifndef __LOCALE_H__
 # define __LOCALE_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stddef.h>
 
 struct lconv {
@@ -39,5 +43,9 @@ struct lconv {
 
 extern char *setlocale(int __category, char const *__locale);
 extern struct lconv *localeconv(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__LOCALE_H__*/

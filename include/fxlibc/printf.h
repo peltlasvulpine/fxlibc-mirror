@@ -1,5 +1,9 @@
 #ifndef __FXLIBC_PRINTF_H__
-#define __FXLIBC_PRINTF_H__
+# define __FXLIBC_PRINTF_H__
+
+#ifdef __cplusplus
+extern "C" {
+#endif
 
 /*
 ** This headers covers fxlibc-specific extensions to the *printf API. fxlibc
@@ -268,4 +272,8 @@ extern int __printf_digits16(char *__str, int uppercase, uint64_t __n);
 /* Same in base 8. */
 extern int __printf_digits8(char *__str, uint64_t __n);
 
-#endif /* __FXLIBC_PRINTF_H__ */
+#ifdef __cplusplus
+}
+#endif
+
+#endif /*__FXLIBC_PRINTF_H__*/

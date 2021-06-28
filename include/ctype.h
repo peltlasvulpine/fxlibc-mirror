@@ -1,6 +1,10 @@
 #ifndef __CTYPE_H__
 # define __CTYPE_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /*
 ** Character classification functions. These are all implemented as sets of
 ** comparisons. There is an approach with a 128-byte table, but it takes more
@@ -102,5 +106,9 @@ extern int toupper(int c);
 	int __c0 = (c); \
 	islower(__c0) ? (__c0 & 0xdf) : __c0; \
 })
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__CTYPE_H__*/

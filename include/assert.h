@@ -9,6 +9,10 @@
 
 #define __ASSERT_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Internal function that prints error message and aborts */
 void __assert_fail(char const *__file, int __line, char const *__function,
 	char const *__expression);
@@ -24,4 +28,8 @@ void __assert_fail(char const *__file, int __line, char const *__function,
 
 #ifndef __cplusplus
 # define static_assert _Static_assert
+#endif
+
+#ifdef __cplusplus
+}
 #endif

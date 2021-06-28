@@ -1,6 +1,10 @@
 #ifndef __SYS_STAT_H__
 # define __SYS_STAT_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* File types.  */
 #define	__S_IFMT	0170000	/* These bits determine file type.  */
 #define	__S_IFDIR	0040000	/* Directory.  */
@@ -36,5 +40,9 @@
 #define	S_IXOTH	(S_IXGRP >> 3)	/* Execute by others.  */
 /* Read, write, and execute by others.  */
 #define	S_IRWXO	(S_IRWXG >> 3)
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__SYS_STAT_H__*/

@@ -1,6 +1,10 @@
 #ifndef __SIGNAL_H__
 # define __SIGNAL_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stddef.h>
 #include <stdint.h>
 #include <stdatomic.h>
@@ -47,5 +51,9 @@ extern int sigprocmask (int __how, const sigset_t * __restrict__ __set,
 extern int kill(pid_t __pid, int __sig);
 
 #endif /*_POSIX_C_SOURCE*/
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__SIGNAL_H__*/

@@ -1,6 +1,10 @@
 #ifndef __THREADS_H__
 # define __THREADS_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stddef.h>
 #include <stdint.h>
 
@@ -73,5 +77,9 @@ extern uint32_t __thread_atomic_start(void);
 ** @note: return the restored SR register or -1 otherwise.
 */
 extern uint32_t __thread_atomic_stop(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__THREADS_H__*/

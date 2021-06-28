@@ -1,6 +1,10 @@
 #ifndef __INTTYPES_H__
 # define __INTTYPES_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stdint.h>
 #include <stdlib.h>
 
@@ -254,5 +258,9 @@ extern uintmax_t strtoumax(
 	char const * __restrict__ __ptr,
 	char ** __restrict__ __endptr,
 	int __base);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__INTTYPES_H__*/

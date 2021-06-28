@@ -1,6 +1,10 @@
 #ifndef __TIME_H__
 # define __TIME_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 /* Number of ticks per second in a clock_t value. */
 #define CLOCKS_PER_SEC 1000000
 
@@ -22,5 +26,9 @@ struct tm {
 	int tm_yday;
 	int tm_isdst;
 };
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__TIME_H__*/

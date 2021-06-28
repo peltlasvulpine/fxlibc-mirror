@@ -1,6 +1,10 @@
 #ifndef __SETJMP_H__
 # define __SETJMP_H__
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 #include <stddef.h>
 #include <stdint.h>
 #include <bits/setjmp.h>
@@ -18,5 +22,9 @@ extern int setjmp(jmp_buf __env);
 /* Restore the calling environment from __env, return __val to setjmp. */
 __attribute__((noreturn))
 extern void longjmp(jmp_buf __env, int __val);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif /*__SETJMP_H__*/
