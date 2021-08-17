@@ -12,7 +12,7 @@ char *strtok(char * restrict new_s, char const * restrict separators)
 	/* Skip non-delimiters */
 	char *token = s;
 	s += strcspn(s, separators);
-	*s++ = 0;
+	if(*s) *s++ = 0;
 
 	return token;
 }
