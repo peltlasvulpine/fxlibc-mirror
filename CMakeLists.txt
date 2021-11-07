@@ -20,14 +20,14 @@ if(FXLIBC_TARGET STREQUAL vhex-sh)
   list(APPEND TARGET_FOLDERS vhex-generic sh-generic)
   set(FXLIBC_ARCH sh)
   add_definitions(-D__SUPPORT_VHEX_KERNEL)
-  set(FXLIBC_SHARED ON)
+  # set(FXLIBC_SHARED ON)
 endif()
 
 if(FXLIBC_TARGET STREQUAL vhex-x86)
   list(APPEND TARGET_FOLDERS vhex-generic x86-generic)
   set(FXLIBC_ARCH x86)
   add_definitions(-D__SUPPORT_VHEX_KERNEL)
-  set(FXLIBC_SHARED ON)
+  # set(FXLIBC_SHARED ON)
   # TODO: Maybe add -nostdinc (but that removes compiler-provided headers like
   # <stddef.h>), or use another compiler than the system one?
 endif()
@@ -206,6 +206,7 @@ if(vhex-sh IN_LIST TARGET_FOLDERS)
   list(APPEND SOURCES
     src/libc/signal/target/vhex-sh/kill.S
     src/libc/signal/target/vhex-sh/signal.S
+    src/libc/stdlib/target/vhex-sh/_Exit.S
     src/libc/stdlib/target/vhex-sh/free.S
     src/libc/stdlib/target/vhex-sh/malloc.S
     src/libc/stdlib/target/vhex-sh/realloc.S

@@ -3,8 +3,6 @@
 #include <stdlib.h>
 #include "signal_p.h"
 
-#ifndef __SUPPORT_VHEX_KERNEL
-
 int raise(int sig)
 {
 	if(sig < 0 || sig >= _NSIG)
@@ -31,5 +29,3 @@ int raise(int sig)
 	signal(sig, handler);
 	return 0;
 }
-
-#endif /*! __SUPPORT_VHEX_KERNEL*/
