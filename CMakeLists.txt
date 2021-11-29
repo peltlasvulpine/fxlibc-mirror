@@ -192,7 +192,15 @@ set(SOURCES
   src/libc/string/strstr.c
   src/libc/string/strstr_base.c
   src/libc/string/strtok.c
-  src/libc/string/strxfrm.c)
+  src/libc/string/strxfrm.c
+  # time
+  src/libc/time/asctime.c
+  src/libc/time/ctime.c
+  src/libc/time/difftime.c
+  src/libc/time/gmtime.c
+  src/libc/time/localtime.c
+  src/libc/time/mktime.c
+  src/libc/time/strftime.c)
 
 # Silence extended warnings on Grisu2b code
 set_source_files_properties(3rdparty/grisu2b_59_56/grisu2b_59_56.c PROPERTIES
@@ -239,9 +247,13 @@ endif()
 
 if(gint IN_LIST TARGET_FOLDERS)
   list(APPEND SOURCES
+    # stdlib
     src/libc/stdlib/target/gint/free.c
     src/libc/stdlib/target/gint/malloc.c
-    src/libc/stdlib/target/gint/realloc.c)
+    src/libc/stdlib/target/gint/realloc.c
+    # time
+    src/libc/time/target/gint/clock.c
+    src/libc/time/target/gint/time.c)
 endif()
 
 if(casiowin-fx IN_LIST TARGET_FOLDERS)

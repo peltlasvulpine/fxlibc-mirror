@@ -157,16 +157,16 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
 7.22 <tgmath.h> => GCC
 
 7.23 <time.h>
-!    7.23.1    Components of time: TODO
-!    7.23.2.1  clock: TODO
-!    7.23.2.2  difftime: TODO
-!    7.23.2.3  mktime: TODO
-!    7.23.2.4  time: TODO
-!    7.23.3.1  asctime: TODO
-!    7.23.3.2  ctime: TODO
-!    7.23.3.3  gmtime: TODO
-!    7.23.3.4  localtime: TODO
-!    7.23.3.5  strftime: TODO
+     7.23.1    Components of time: DONE
+     7.23.2.1  clock: DONE
+     7.23.2.2  difftime: DONE
+     7.23.2.3  mktime: DONE     (DST flag ignored)
+     7.23.2.4  time: DONE
+     7.23.3.1  asctime: DONE
+     7.23.3.2  ctime: DONE
+     7.23.3.3  gmtime: DONE
+     7.23.3.4  localtime: DONE  (No timezones; same as gmtime)
+     7.23.3.5  strftime: DONE   (No %g/%G/%U/%V/%W; timezones %z/%Z empty)
 
 7.24 <wchar.h>
      TODO (not a priority)
@@ -184,6 +184,7 @@ What if we wanted to support more locales?
 -> Fix the "TODO: locale: ..." messages wherever assumptions on the locale are
    made in the code
 -> Properly implement strcoll() and strxfrm()
+-> Add support in strftime()
 
 # Supporting text and binary files (newline translation)
 
@@ -195,3 +196,8 @@ This requires all the wide-char functions but also updating fpos_t to be a
 structure with at least some mbstate_t member (7.19.2§6).
 
 I really don't want to do that. Use multi-byte functions with UTF-8.
+
+# Supporting timezones
+
+-> Update localtime()
+-> Add some timezone API
