@@ -10,7 +10,7 @@ extern "C" {
 
 // Define properly off_t type.
 # ifndef __off_t_defined
-typedef uint32_t off_t;
+typedef int32_t off_t;
 #  define __off_t_defined
 # endif
 
@@ -21,7 +21,6 @@ typedef int32_t ssize_t;
 #endif
 
 // Define alias
-//FIXME: potential conflict with the real glibc(?)
 typedef int32_t pid_t;
 typedef int16_t mode_t;
 typedef uint16_t dev_t;

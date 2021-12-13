@@ -5,21 +5,29 @@
 extern "C" {
 #endif
 
-#include <stddef.h>
+#include <stdio.h>
 #include <stdint.h>
+#include <sys/types.h>
 
-/* also defined in <stdio.h> */
-#define SEEK_SET	0	/* Seek from beginning of file.  */
-#define SEEK_CUR	1	/* Seek from current position.  */
-#define SEEK_END	2	/* Seek from end of file.  */
+/* Access mode. */
+#define O_RDONLY       0x0000
+#define O_WRONLY       0x0001
+#define O_RDWR         0x0002
+/* Create file if nonexistent. */
+#define O_CREAT        0x0004
+/* Fail if not a directory. */
+#define O_DIRECTORY    0x0008
+/* Append and truncate modes. */
+#define O_APPEND       0x0010
+#define O_TRUNC        0x0020
+/* Exclusive open requiring creation. */
+#define O_EXCL         0x0040
 
-/*
-** Open FILE and return a new file descriptor for it, or -1 on error.
-** OFLAG determines the type of access used.  If O_CREAT or O_TMPFILE is set
-** in OFLAG, the third argument is taken as a `mode_t', the mode of the
-** created file.
-*/
-extern int open(const char *pathname, int flags, ...);
+/* Create, truncate and open a file. */
+extern int creat(char const *__path, mode_t __mode);
+
+/* Open file and return a file descriptor, -1 on error. */
+extern int open(char const *__path, int __flags, ... /* mode_t __mode */);
 
 #ifdef __cplusplus
 }

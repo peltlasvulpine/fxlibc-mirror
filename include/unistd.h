@@ -5,10 +5,40 @@
 extern "C" {
 #endif
 
-#include <stddef.h>
+#include <stdio.h>
 #include <stdint.h>
-
 #include <sys/types.h>
+
+/* Standard file descriptors. */
+#define STDIN_FILENO    0
+#define STDOUT_FILENO   1
+#define STDERR_FILENO   2
+
+/* Write data to a file descriptor; returns number of bytes written or -1. */
+extern ssize_t write(int __fd, const void *__buf, size_t __nbytes);
+
+/* Read data from a file descriptor; returns number of bytes read or -1. */
+extern ssize_t read(int __fd, void *__buf, size_t __nbytes);
+
+/* Read at a specific position from a file descriptor. */
+extern ssize_t pread(int __fd, void *__buf, size_t __nbytes, off_t __offset);
+
+/* Write at a specific position to a file descriptor. */
+extern ssize_t pwrite(int __fd, const void *__buf, size_t __n, off_t __offset);
+
+/* Seek at an offset from SEEK_SET/SEEK_CUR/SEEK_END; returns new position. */
+extern off_t lseek(int __fd, off_t __offset, int __whence);
+
+/* Close a file descriptor. */
+extern int close(int __fd);
+
+/* Remove a file. */
+extern int unlink(const char *__path);
+
+
+/* Kernel-style functions supported only by Vhex. */
+
+#ifdef __SUPPORT_VHEX_KERNEL
 
 //---
 // Process part
@@ -30,51 +60,6 @@ extern pid_t getppid(void);
 extern int setpgid(pid_t __pid, pid_t __pgid);
 
 //---
-// File part
-//---
-/* Standard file descriptors. */
-#define STDIN_FILENO	0	/* Standard input. */
-#define STDOUT_FILENO	1	/* Standard output. */
-#define STDERR_FILENO	2	/* Standard error output. */
-
-/*
-** Write N bytes of BUF to FD.
-** Return the number written, or -1.
-*/
-extern ssize_t write(int __fd, const void *__buf, size_t __nbytes);
-
-/*
-** Read NBYTES into BUF from FD.
-** Return the number read, -1 for errors or 0 for EOF.
-*/
-extern ssize_t read(int __fd, void *__buf, size_t __nbytes);
-
-/*
-** Read NBYTES into BUF from FD at the given position OFFSET without
-** changing the file pointer.
-** Return the number read, -1 for errors or 0 for EOF.
-*/
-extern ssize_t pread (int __fd, void *__buf, size_t __nbytes, off_t __offset);
-
-/*
-** Write N bytes of BUF to FD at the given position OFFSET without
-** changing the file pointer.
-** Return the number written, or -1.
-*/
-extern ssize_t pwrite (int __fd, const void *__buf, size_t __n, off_t __offset);
-
-/*
-** Move FD's file position to OFFSET bytes from the beginning of the file
-** (if WHENCE is SEEK_SET), the current position (if WHENCE is SEEK_CUR),
-** or the end of the file (if WHENCE is SEEK_END).
-** Return the new file position.
-*/
-extern off_t lseek (int __fd, off_t __offset, int __whence);
-
-/* Close the file descriptor FD */
-extern int close(int __fd);
-
-//---
 // System part
 //---
 /*
@@ -86,6 +71,8 @@ extern int close(int __fd);
 
 /* Get the value of the system variable NAME. */
 extern long int sysconf(int __name);
+
+#endif /*__SUPPORT_VHEX_KERNEL*/
 
 #ifdef __cplusplus
 }
