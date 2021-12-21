@@ -35,6 +35,12 @@ extern int close(int __fd);
 /* Remove a file. */
 extern int unlink(const char *__path);
 
+/* Create a directory. */
+extern int mkdir(const char *__path, mode_t __mode);
+
+/* Remove an empty directory. */
+extern int rmdir(const char *__path);
+
 
 /* Kernel-style functions supported only by Vhex. */
 

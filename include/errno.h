@@ -23,6 +23,8 @@ extern int errno;
 #define ENOTSUP   12   /* Operation not supported. */
 #define EBADF     13   /* Invalid file descriptor. */
 #define ESPIPE    14   /* File descriptor is unable to seek. */
+#define EISDIR    15   /* File descriptor is a directory. */
+#define ENOTDIR   16   /* File descriptor is not a directory. */
 
 #ifdef __cplusplus
 }

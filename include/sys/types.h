@@ -25,6 +25,7 @@ typedef int32_t pid_t;
 typedef int16_t mode_t;
 typedef uint16_t dev_t;
 typedef uint16_t umode_t;
+typedef uint32_t ino_t;
 
 #ifdef __cplusplus
 }

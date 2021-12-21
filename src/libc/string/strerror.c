@@ -17,6 +17,8 @@ static char *errno_strings [] = {
 	[ENOTSUP]  = "Operation not supported",
 	[EBADF]    = "Bad file descriptor",
 	[ESPIPE]   = "Illegal seek",
+	[EISDIR]   = "Is a directory",
+	[ENOTDIR]  = "Not a directory",
 };
 
 char *strerror(int e)
