@@ -9,8 +9,13 @@ extern "C" {
 #include <sys/types.h>
 
 #define DT_UNKNOWN   0  /* Unknown type */
-#define DT_REG       1  /* Regular file */
-#define DT_DIR       2  /* Directory */
+#define DT_BLK       1  /* Block device */
+#define DT_CHR       2  /* Character device */
+#define DT_DIR       3  /* Directory */
+#define DT_FIFO      4  /* FIFO */
+#define DT_LNK       5  /* Symbolic link */
+#define DT_REG       6  /* Regular file */
+#define DT_SOCK      7  /* Socket */
 
 /* In gint d_ino is unused; but it's required by POSIX.1. */
 struct dirent {
