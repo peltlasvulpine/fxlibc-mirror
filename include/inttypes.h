@@ -8,7 +8,7 @@ extern "C" {
 #include <stdint.h>
 #include <stdlib.h>
 
-/* Hide by default in C++ (7.8.1§1.181) */
+/* Hide by default in C++ (7.8.1§1.182) */
 #if !defined __cplusplus || defined __STDC_FORMAT_MACROS
 
 /* Printing signed fixed-width types, decimal */

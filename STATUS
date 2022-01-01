@@ -31,51 +31,49 @@ TODO:       Function/symbol/macro is not implemented/defined
 BDEPS(...): Function/symbol/macro needs ... to build
 LDEPS(...): Function/symbol/macro needs ... to link
 TEST:       Function/symbol/macro needs to be tested
-DONE:       Function/symbol/macro is defined, builds, links, and is tested
+-:          Function/symbol/macro is defined, builds, links, and is tested
 
 7.2 <assert.h>
-!   7.2.1 assert: LDEPS(fprintf,stderr)
+    7.2.1      assert                        LDEPS(fprintf,stderr)
 
 7.3 <complex.h> => OpenLibm
 
 7.4 <ctype.h>
-    7.4.1 is*: DONE
-    7.4.2 to*: DONE
+    7.4.1      is*                           -
+    7.4.2      to*                           -
 
 7.5 <errno.h>
-    7.5.2 EDOM EILSEQ ERANGE: DONE
+    7.5.2      EDOM, EILSEQ, ERANGE          -
 
 7.6 <fenv.h> => OpenLibm
 
 7.7 <float.h> => GCC
 
 7.8 <inttypes.h>
-!   7.8.1   PRI* macros: LDEPS(*printf)
-!   7.8.1   SCN* macros: LDEPS(*scanf)
-    7.8.2.1 imaxabs: DONE
-    7.8.2.2 imaxdiv: DONE
-    7.8.2.3 strtoimax strtoumax: DONE
-!   7.8.2.4 wcstoimax wcstoumax: TODO
+    7.8.1      PRI* macros                   -
+    7.8.1      SCN* macros                   -
+    7.8.2.1    imaxabs                       -
+    7.8.2.2    imaxdiv                       -
+    7.8.2.3    strtoimax, strtoumax          -
+    7.8.2.4    wcstoimax, wcstoumax          TODO
 
 7.9 <iso646.h> => GCC
 
 7.10 <limits.h> => GCC
 
 7.11 <locale.h>
-!    7.11.1 setlocale: TEST
-!    7.11.2 localeconv: TEST
+     7.11.1    setlocale                     TEST
+     7.11.2    localeconv                    TEST
 
 7.12 <math.h> => OpenLibm
 
 7.13 <setjmp.h>
-     7.13.1 setjmp: DONE
-     7.13.2 longjmp: DONE
+     7.13.1    setjmp                        -
+     7.13.2    longjmp                       -
 
 7.14 <signal.h>
-     7.14      sig_atomic_t SIG_DFL SIG_ERR SIG_IGN: DONE
-     7.14      SIGABRT SIGFPE SIGILL SIGINT SIGSEGV SIGTERM: DONE
-     7.14.1.1  signal: DONE
-     7.14.1.2  raise: DONE
+     7.14.1.1  signal                        -
+     7.14.1.2  raise                         -
 
 7.15 <stdarg.h> => GCC
 
@@ -86,93 +84,114 @@ DONE:       Function/symbol/macro is defined, builds, links, and is tested
 7.18 <stdint.h> => GCC
 
 7.19 <stdio.h>
-     7.19.1  Introduction: TEST
-             TODO: Handle wide-oriented streams? (see notes)
-!    7.19.4  Operations on files: TODO
-!    7.19.5  File access functions: TODO
-!    7.19.6  Formatted input/output functions: TODO
-!    7.19.7  Character input/output functions: TODO
-!    7.19.8  Direct input/output functions: TODO
-!    7.19.9  File positioning functions: TODO
-!    7.19.10 Error-handling functions: TODO
+     7.19.1    Introduction                  TEST
+               No wide-oriented streams (see notes)
+     7.19.4.1  remove                        TEST
+     7.19.4.2  rename                        TODO
+     7.19.4.3  tmpfile                       TODO
+     7.19.4.4  tmpnam                        TODO
+     7.19.5.1  fclose                        TODO
+     7.19.5.2  fflush                        TODO
+     7.19.5.3  fopen                         TODO
+     7.19.5.4  freopen                       TODO
+     7.19.5.5  setbuf                        TODO
+     7.19.5.6  setvbuf                       TODO
+     7.19.6.1  fprintf                       LDEPS(fwrite)
+     7.19.6.2  fscanf                        TODO
+     7.19.6.3  printf                        LDEPS(fwrite, stdout)
+     7.19.6.4  scanf                         TODO
+     7.19.6.5  snprintf                      -
+     7.19.6.6  sprintf                       -
+     7.19.6.7  sscanf                        TODO
+     7.19.6.8  vfprintf                      LDEPS(fwrite)
+     7.19.6.9  vfscanf                       TODO
+     7.19.6.10 vprintf                       LDEPS(fwrite, stdout)
+     7.19.6.11 vscanf                        TODO
+     7.19.6.12 vsnprintf                     -
+     7.19.6.13 vsprintf                      -
+     7.19.6.14 vsscanf                       TODO
+     (EXT)     asprintf                      -
+     (EXT)     vasprintf                     -
+     (EXT)     dprintf                       TEST
+     (EXT)     vdprintf                      TEST
+     7.19.7    Character input/output        TODO
+     7.19.8    Direct input/output           TODO
+     7.19.9    File positioning              TODO
+     7.19.10   Error-handling                TODO
 
 7.20 <stdlib.h>
-     7.20      RAND_MAX: DONE
-!    7.20      MB_CUR_MAX: TODO
-     7.20.1.1  atof: DONE
-     7.20.1.2  atoi, atol, atoll: DONE
-     7.20.1.3  strtod, strtof, strtold: DONE
-     7.20.1.4  strtol, strtoul, strtoll, strtoull: DONE
-     7.20.2.1  rand: DONE
-     7.20.2.2  srand: DONE
-     7.20.3.1  calloc: DONE
-     7.20.3.2  free: DONE       (at least gint)
-     7.20.3.3  malloc: DONE     (at least gint)
-     7.20.3.4  realloc: DONE    (at least gint)
-     7.20.4.1  abort: DONE
-!    7.20.4.2  atexit: TODO
-     7.20.4.3  exit: DONE       (missing stream flushing/closing/etc)
-     7.20.4.4  _Exit: DONE      (gint only)
-!    7.20.4.5  getenv: TODO
-!    7.20.4.6  system: TODO
-!    7.20.5.1  bsearch: TODO
-!    7.20.5.2  qsort: TEST
-     7.20.6.1  abs, labs, llabs: DONE
-     7.20.6.2  div, ldiv, lldiv: DONE
-!    7.20.7  Multibyte/wide character conversion functions: TODO
-!    7.20.8  Multibyte/wide string conversion functions: TODO
+     7.20      MB_CUR_MAX                    TODO
+     7.20.1.1  atof                          -
+     7.20.1.2  atoi, atol, atoll             -
+     7.20.1.3  strtod, strtof, strtold       -
+     7.20.1.4  strtol, strtoul               -
+     7.20.1.4  strtoll, strtoull             -
+     7.20.2.1  rand                          -
+     7.20.2.2  srand                         -
+     7.20.3.1  calloc                        -
+     7.20.3.2  free                          - (gint)
+     7.20.3.3  malloc                        - (gint)
+     7.20.3.4  realloc                       - (gint)
+     7.20.4.1  abort                         - (stream flushing/closing/etc?)
+     7.20.4.2  atexit                        TODO
+     7.20.4.3  exit                          - (stream flushing/closing/etc?)
+     7.20.4.4  _Exit                         - (gint)
+     7.20.4.5  getenv                        TODO
+     7.20.4.6  system                        TODO
+     7.20.5.1  bsearch                       TODO
+     7.20.5.2  qsort                         TEST
+     7.20.6.1  abs, labs, llabs              -
+     7.20.6.2  div, ldiv, lldiv              -
+     7.20.7    Multibyte/wide char conv      TODO
+     7.20.8    Multibyte/wide string conv    TODO
 
 7.21 <string.h>
-     7.21.2.1  memcpy: DONE
-     7.21.2.2  memmove: DONE    (Unoptimized: byte-by-byte)
-     7.21.2.3  strcpy: DONE
-     7.21.2.4  strncpy: DONE
-     7.21.3.1  strcat: DONE
-     7.21.3.2  strncat: DONE
-     7.21.4.1  memcmp: DONE
-     7.21.4.2  strcmp: DONE
-     7.21.4.3  strcoll: DONE
-     7.21.4.4  strncmp: DONE
-     7.21.4.5  strxfrm: DONE
-     7.21.5.1  memchr: DONE
-     7.21.5.2  strchr: DONE
-     7.21.5.3  strcspn: DONE
-     7.21.5.4  strpbrk: DONE
-     7.21.5.5  strrchr: DONE
-     7.21.5.6  strspn: DONE
-     7.21.5.7  strstr: DONE
-     7.21.5.8  strtok: DONE
-     7.21.6.1  memset: DONE
-     7.21.6.2  strerror: DONE
-     7.21.6.3  strlen: DONE
-     Extensions:
-     - strnlen: DONE
-     - strchrnul: DONE
-     - strcasestr: DONE
-     - strcasecmp: DONE
-     - strncasecmp: DONE
-     - strdup: DONE
-     - strndup: DONE
+     7.21.2.1  memcpy                        -
+     7.21.2.2  memmove                       - (Unoptimized: byte-by-byte)
+     7.21.2.3  strcpy                        -
+     7.21.2.4  strncpy                       -
+     7.21.3.1  strcat                        -
+     7.21.3.2  strncat                       -
+     7.21.4.1  memcmp                        -
+     7.21.4.2  strcmp                        -
+     7.21.4.3  strcoll                       -
+     7.21.4.4  strncmp                       -
+     7.21.4.5  strxfrm                       -
+     7.21.5.1  memchr                        -
+     7.21.5.2  strchr                        -
+     7.21.5.3  strcspn                       -
+     7.21.5.4  strpbrk                       -
+     7.21.5.5  strrchr                       -
+     7.21.5.6  strspn                        -
+     7.21.5.7  strstr                        -
+     7.21.5.8  strtok                        -
+     7.21.6.1  memset                        -
+     7.21.6.2  strerror                      -
+     7.21.6.3  strlen                        -
+     (EXT)     strnlen                       -
+     (EXT)     strchrnul                     -
+     (EXT)     strcasestr                    -
+     (EXT)     strcasecmp                    -
+     (EXT)     strncasecmp                   -
+     (EXT)     strdup                        -
+     (EXT)     strndup                       -
 
 7.22 <tgmath.h> => GCC
 
 7.23 <time.h>
-     7.23.1    Components of time: DONE
-     7.23.2.1  clock: DONE
-     7.23.2.2  difftime: DONE
-     7.23.2.3  mktime: DONE     (DST flag ignored)
-     7.23.2.4  time: DONE
-     7.23.3.1  asctime: DONE
-     7.23.3.2  ctime: DONE
-     7.23.3.3  gmtime: DONE
-     7.23.3.4  localtime: DONE  (No timezones; same as gmtime)
-     7.23.3.5  strftime: DONE   (No %g/%G/%U/%V/%W; timezones %z/%Z empty)
+     7.23.2.1  clock                         -
+     7.23.2.2  difftime                      -
+     7.23.2.3  mktime                        - (DST flag ignored)
+     7.23.2.4  time                          -
+     7.23.3.1  asctime                       -
+     7.23.3.2  ctime                         -
+     7.23.3.3  gmtime                        -
+     7.23.3.4  localtime                     - (No timezones; same as gmtime)
+     7.23.3.5  strftime                      - (No %g, %G, %U, %V, %W, %z, %Z)
 
-7.24 <wchar.h>
-     TODO (not a priority)
+7.24 <wchar.h>                               TODO (not a priority)
 
-7.25 <wctype.h>
-     TODO (not a priority)
+7.25 <wctype.h>                              TODO (not a priority)
 
 # Supporting locales
 
@@ -188,7 +207,7 @@ What if we wanted to support more locales?
 
 # Supporting text and binary files (newline translation)
 
-Because of 7.19.2%1,223 we don't need to support newline translation.
+Because of 7.19.2§1.223 we don't need to support newline translation.
 
 # Support wide-oriented streams
 

@@ -120,6 +120,8 @@ set(SOURCES
   # stdio
   src/libc/stdio/asprintf.c
   src/libc/stdio/dprintf.c
+  src/libc/stdio/fflush.c
+  src/libc/stdio/fileutil.c
   src/libc/stdio/fprintf.c
   src/libc/stdio/printf.c
   src/libc/stdio/printf/format_fixed.c
@@ -129,6 +131,9 @@ set(SOURCES
   src/libc/stdio/printf/util.c
   src/libc/stdio/putc.c
   src/libc/stdio/puts.c
+  src/libc/stdio/remove.c
+  src/libc/stdio/setbuf.c
+  src/libc/stdio/setvbuf.c
   src/libc/stdio/snprintf.c
   src/libc/stdio/sprintf.c
   src/libc/stdio/vasprintf.c

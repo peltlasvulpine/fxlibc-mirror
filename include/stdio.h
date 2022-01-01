@@ -20,8 +20,7 @@ typedef size_t fpos_t;
 #define _IONBF 2
 
 /* Some buffer size for file buffering. */
-/* TODO: We might want a larger BUFSIZ than 256 on fx-CG 50. */
-#define BUFSIZ 256
+#define BUFSIZ 512
 
 /* End-of-file marker. */
 #define EOF ((int)(-1))
@@ -54,6 +53,28 @@ extern FILE *stderr;
 #define stdin stdin
 #define stdout stdout
 #define stderr stderr
+
+/*
+** Operations on files.
+*/
+
+/* Remove a file from the filesystem.
+   In gint, the file must not be open (open files' names are not tracked). */
+extern int remove(char const *__filename);
+
+/*
+** File access functions.
+*/
+
+/* Flush any written data in the FILE's internal buffer. */
+extern int fflush(FILE *__fp);
+
+/* Use __buf as a buffer (of size BUFSIZ) for access to __fp. */
+extern void setbuf(FILE * __restrict__ __fp, char * __restrict__ __buf);
+
+/* Changer the buffering mode and buffer address for __fp. */
+extern int setvbuf(FILE * __restrict__ __fp, char * __restrict__ __buf,
+	int __mode, size_t __size);
 
 /*
 ** Formatted input/output functions.
