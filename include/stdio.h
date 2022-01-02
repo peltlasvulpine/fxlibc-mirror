@@ -66,8 +66,25 @@ extern int remove(char const *__filename);
 ** File access functions.
 */
 
+/* Flush the stream and disassociate it from the underlying file. */
+extern int fclose(FILE *__fp);
+
 /* Flush any written data in the FILE's internal buffer. */
 extern int fflush(FILE *__fp);
+
+/* Open a file and associate a stream with it. */
+extern FILE *fopen(
+	char const * __restrict__ __filename,
+	char const * __restrict__ __mode);
+
+/* Open a file descriptor and associate a stream with it. */
+extern FILE *fdopen(int __fd, char const *__mode);
+
+/* Reopen a stream with another file, or change its mode. */
+extern FILE *freopen(
+	char const * __restrict__ __filename,
+	char const * __restrict__ __mode,
+	FILE * __restrict__ __fp);
 
 /* Use __buf as a buffer (of size BUFSIZ) for access to __fp. */
 extern void setbuf(FILE * __restrict__ __fp, char * __restrict__ __buf);

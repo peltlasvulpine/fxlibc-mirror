@@ -84,18 +84,21 @@ TEST:       Function/symbol/macro needs to be tested
 7.18 <stdint.h> => GCC
 
 7.19 <stdio.h>
-     7.19.1    Introduction                  TEST
-               No wide-oriented streams (see notes)
+     7.19.1    Introduction                  TEST (no wide-oriented streams *)
+
      7.19.4.1  remove                        TEST
      7.19.4.2  rename                        TODO
      7.19.4.3  tmpfile                       TODO
      7.19.4.4  tmpnam                        TODO
-     7.19.5.1  fclose                        TODO
-     7.19.5.2  fflush                        TODO
-     7.19.5.3  fopen                         TODO
+
+     7.19.5.1  fclose                        TEST
+     7.19.5.2  fflush                        TEST
+     7.19.5.3  fopen                         TEST
+     (EXT)     fdopen                        TEST
      7.19.5.4  freopen                       TODO
-     7.19.5.5  setbuf                        TODO
-     7.19.5.6  setvbuf                       TODO
+     7.19.5.5  setbuf                        TEST
+     7.19.5.6  setvbuf                       TEST
+
      7.19.6.1  fprintf                       LDEPS(fwrite)
      7.19.6.2  fscanf                        TODO
      7.19.6.3  printf                        LDEPS(fwrite, stdout)
@@ -114,10 +117,32 @@ TEST:       Function/symbol/macro needs to be tested
      (EXT)     vasprintf                     -
      (EXT)     dprintf                       TEST
      (EXT)     vdprintf                      TEST
-     7.19.7    Character input/output        TODO
-     7.19.8    Direct input/output           TODO
-     7.19.9    File positioning              TODO
-     7.19.10   Error-handling                TODO
+
+     7.19.7.1  fgetc                         TODO
+     7.19.7.2  fgets                         TODO
+     7.19.7.3  fputc                         TODO
+     7.19.7.4  fputs                         TODO
+     7.19.7.5  getc                          TODO
+     7.19.7.6  getchar                       TODO
+     7.19.7.7  gets                          TODO
+     7.19.7.8  putc                          TODO
+     7.19.7.9  putchar                       TODO
+     7.19.7.10 puts                          TODO
+     7.19.7.11 ungetc                        TODO
+
+     7.19.8.1  fread                         TODO
+     7.19.8.2  fwrite                        TODO
+
+     7.19.9.1  fgetpos                       TODO
+     7.19.9.2  fseek                         TODO
+     7.19.9.3  fsetpos                       TODO
+     7.19.9.4  ftell                         TODO
+     7.19.9.5  rewind                        TODO
+
+     7.19.10.1 clearerr                      TODO
+     7.19.10.2 feof                          TODO
+     7.19.10.3 ferror                        TODO
+     7.19.10.4 perror                        TODO
 
 7.20 <stdlib.h>
      7.20      MB_CUR_MAX                    TODO

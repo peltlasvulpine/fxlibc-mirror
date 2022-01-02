@@ -120,9 +120,13 @@ set(SOURCES
   # stdio
   src/libc/stdio/asprintf.c
   src/libc/stdio/dprintf.c
+  src/libc/stdio/fclose.c
+  src/libc/stdio/fdopen.c
   src/libc/stdio/fflush.c
   src/libc/stdio/fileutil.c
+  src/libc/stdio/fopen.c
   src/libc/stdio/fprintf.c
+  src/libc/stdio/freopen.c
   src/libc/stdio/printf.c
   src/libc/stdio/printf/format_fixed.c
   src/libc/stdio/printf/format_fp.c

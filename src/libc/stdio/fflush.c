@@ -13,21 +13,21 @@ int fflush(FILE *fp)
 	if(!fp->buf)
 		return 0;
 
-	int rc = 0;
-
 	/* In reading mode, reset the file offset */
 	if(fp->bufmode == __FILE_BUF_READ && fp->bufpos < fp->bufread) {
 		fp->fdpos = fp->fdpos - fp->bufread + fp->bufpos;
 		lseek(fp->fd, fp->fdpos, SEEK_SET);
 		fp->bufpos = 0;
 		fp->bufread = 0;
+		return 0;
 	}
 
 	/* In writing mode, write pending data */
-	else if(fp->bufmode == __FILE_BUF_WRITE && fp->bufpos > 0) {
-		rc = __fp_write(fp, fp->buf, fp->bufpos);
+	if(fp->bufmode == __FILE_BUF_WRITE && fp->bufpos > 0) {
+		ssize_t written = __fp_write(fp, fp->buf, fp->bufpos);
 		fp->bufpos = 0;
+		return (written == (ssize_t)fp->bufpos ? 0 : EOF);
 	}
 
-	return rc;
+	return 0;
 }

@@ -39,7 +39,20 @@
 
   In writing mode, the region [0..bufpos) contains data received through API
   but not yet written to the file descriptor. ftell() reports fdpos + bufpos.
-  The rest of the buffer is undefined. */
+  The rest of the buffer is undefined.
+
+  Many fields in the FILE structure are abstracted away by API calls in layers:
+
+  1. [fd], [fdpos] and [error] are updated by the primitive functions of
+     fileutil.c which essentially wrap kernel I/O (plus clearerr() obviously).
+  2. [buf], [bufsize], [bufmode] and [bufowned] are handled by setbuf(),
+     setvbuf() and fclose().
+  3. [bufpos], [bufread] and [bufdir] are set by primitive read/write functions
+     like fgets() or fwrite(), and cleared by fflush().
+  4. [readable], [writable], [append] and [text] are set by fopen() and
+     freopen(), and used as read-only by the primitive functions of 3.
+
+  TODO: EOF indicator */
 typedef struct {
 	/* File descriptor */
 	int fd;
