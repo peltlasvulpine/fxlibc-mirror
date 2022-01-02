@@ -11,7 +11,7 @@ extern "C" {
 /* Type of FILE handlers. */
 #include <bits/types/FILE.h>
 
-/* Type of positions within files. */
+/* Type of positions within files. We don't have wide-oriented streams. */
 typedef size_t fpos_t;
 
 /* Buffering modes. */
@@ -173,6 +173,38 @@ extern int asprintf(char ** __restrict__ __str,
 /* Allocating vsprintf(). */
 extern int vasprintf(char ** __restrict__ __str,
 	char const * __restrict__ __format, va_list __args);
+
+/*
+** File positioning functions;
+*/
+
+/* Get current position (same as ftell() unless wide-oriented). */
+extern int fgetpos(FILE * __restrict__ __fp, fpos_t * __restrict__ __pos);
+
+/* Set the current position. */
+extern int fseek(FILE *__fp, long __offset, int __whence);
+
+/* Restore the position to a value returned by fgetpos(). */
+extern int fsetpos(FILE *__fp, fpos_t const *__pos);
+
+/* Get the current position. */
+extern long ftell(FILE *__fp);
+
+/* Sets the file position to the start of the stream. */
+extern void rewind(FILE *__fp);
+
+/*
+** Error-handling functions.
+*/
+
+/* Clear EOF and error flags in the stream. */
+extern void clearerr(FILE *__fp);
+
+/* Test the EOF flag. */
+extern int feof(FILE *__fp);
+
+/* Test the error flag. */
+extern int ferror(FILE *__fp);
 
 #ifdef __cplusplus
 }

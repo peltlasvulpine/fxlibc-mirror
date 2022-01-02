@@ -73,7 +73,7 @@ typedef struct {
 	uint8_t bufowned  :1;
 	/* __FILE_BUF_READ if the buffer is in reading mode
 	   __FILE_BUF_WRITE if it's in writing mode
-	   This mode can only be changed when bufpos=0, ie. just after fflush(). */
+	   This mode can only be changed immediately after fflush(). */
 	uint8_t bufdir    :1;
 
 	/* Opening flags */

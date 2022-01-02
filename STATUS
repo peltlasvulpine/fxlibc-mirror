@@ -95,7 +95,7 @@ TEST:       Function/symbol/macro needs to be tested
      7.19.5.2  fflush                        TEST
      7.19.5.3  fopen                         TEST
      (EXT)     fdopen                        TEST
-     7.19.5.4  freopen                       TODO
+     7.19.5.4  freopen                       TEST
      7.19.5.5  setbuf                        TEST
      7.19.5.6  setvbuf                       TEST
 
@@ -133,15 +133,15 @@ TEST:       Function/symbol/macro needs to be tested
      7.19.8.1  fread                         TODO
      7.19.8.2  fwrite                        TODO
 
-     7.19.9.1  fgetpos                       TODO
-     7.19.9.2  fseek                         TODO
-     7.19.9.3  fsetpos                       TODO
-     7.19.9.4  ftell                         TODO
-     7.19.9.5  rewind                        TODO
+     7.19.9.1  fgetpos                       TEST
+     7.19.9.2  fseek                         TEST
+     7.19.9.3  fsetpos                       TEST
+     7.19.9.4  ftell                         TEST
+     7.19.9.5  rewind                        TEST
 
-     7.19.10.1 clearerr                      TODO
-     7.19.10.2 feof                          TODO
-     7.19.10.3 ferror                        TODO
+     7.19.10.1 clearerr                      -
+     7.19.10.2 feof                          -
+     7.19.10.3 ferror                        -
      7.19.10.4 perror                        TODO
 
 7.20 <stdlib.h>

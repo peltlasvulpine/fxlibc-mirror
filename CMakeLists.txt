@@ -119,14 +119,21 @@ set(SOURCES
   src/libc/signal/raise.c
   # stdio
   src/libc/stdio/asprintf.c
+  src/libc/stdio/clearerr.c
   src/libc/stdio/dprintf.c
   src/libc/stdio/fclose.c
   src/libc/stdio/fdopen.c
+  src/libc/stdio/ferror.c
+  src/libc/stdio/feof.c
   src/libc/stdio/fflush.c
+  src/libc/stdio/fgetpos.c
   src/libc/stdio/fileutil.c
   src/libc/stdio/fopen.c
   src/libc/stdio/fprintf.c
   src/libc/stdio/freopen.c
+  src/libc/stdio/fseek.c
+  src/libc/stdio/fsetpos.c
+  src/libc/stdio/ftell.c
   src/libc/stdio/printf.c
   src/libc/stdio/printf/format_fixed.c
   src/libc/stdio/printf/format_fp.c
@@ -136,6 +143,7 @@ set(SOURCES
   src/libc/stdio/putc.c
   src/libc/stdio/puts.c
   src/libc/stdio/remove.c
+  src/libc/stdio/rewind.c
   src/libc/stdio/setbuf.c
   src/libc/stdio/setvbuf.c
   src/libc/stdio/snprintf.c
