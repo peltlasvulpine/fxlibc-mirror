@@ -1,11 +1,7 @@
 #include <stdio.h>
-#include <unistd.h>
+#undef putc
 
-int putchar(int c)
+int putc(int c, FILE *fp)
 {
-	char n;
-
-	n = (char)c;
-	write(STDOUT_FILENO, &n, 1);
-	return (n);
+	return fputc(c, fp);
 }

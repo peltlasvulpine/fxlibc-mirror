@@ -122,16 +122,16 @@ TEST:       Function/symbol/macro needs to be tested
      7.19.7.2  fgets                         TODO
      7.19.7.3  fputc                         TODO
      7.19.7.4  fputs                         TODO
-     7.19.7.5  getc                          TODO
-     7.19.7.6  getchar                       TODO
-     7.19.7.7  gets                          TODO
-     7.19.7.8  putc                          TODO
-     7.19.7.9  putchar                       TODO
-     7.19.7.10 puts                          TODO
+     7.19.7.5  getc                          LDEPS(fgetc)
+     7.19.7.6  getchar                       LDEPS(fgetc)
+     7.19.7.7  gets                          LDEPS(fgets)
+     7.19.7.8  putc                          LDPES(fputc)
+     7.19.7.9  putchar                       LDEPS(fputc)
+     7.19.7.10 puts                          LDEPS(fputs)
      7.19.7.11 ungetc                        TODO
 
-     7.19.8.1  fread                         TODO
-     7.19.8.2  fwrite                        TODO
+     7.19.8.1  fread                         TEST
+     7.19.8.2  fwrite                        TEST
 
      7.19.9.1  fgetpos                       TEST
      7.19.9.2  fseek                         TEST

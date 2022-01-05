@@ -1,18 +1,11 @@
 #include <stdio.h>
-#include <string.h>
-#include <unistd.h>
 
-/*
-** puts() writes the string s and a trailing newline to stdout.
-** FIXME: check last write error !
-*/
-int puts(const char *s)
+int puts(char const *s)
 {
-	size_t size;
-	size_t n;
-
-	size = strlen(s);
-	n = write(STDOUT_FILENO, s, size);
-	write(STDOUT_FILENO, "\n", 1);
-	return (-(n == size));
+	int rc = 0;
+	if(fputs(s, stdout) != 0)
+		rc = -1;
+	if(fputc('\n', stdout) == EOF)
+		rc = -1;
+	return rc;
 }

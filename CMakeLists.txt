@@ -130,10 +130,15 @@ set(SOURCES
   src/libc/stdio/fileutil.c
   src/libc/stdio/fopen.c
   src/libc/stdio/fprintf.c
+  src/libc/stdio/fread.c
   src/libc/stdio/freopen.c
   src/libc/stdio/fseek.c
   src/libc/stdio/fsetpos.c
   src/libc/stdio/ftell.c
+  src/libc/stdio/fwrite.c
+  src/libc/stdio/getc.c
+  src/libc/stdio/getchar.c
+  src/libc/stdio/gets.c
   src/libc/stdio/printf.c
   src/libc/stdio/printf/format_fixed.c
   src/libc/stdio/printf/format_fp.c
@@ -141,6 +146,7 @@ set(SOURCES
   src/libc/stdio/printf/print.c
   src/libc/stdio/printf/util.c
   src/libc/stdio/putc.c
+  src/libc/stdio/putchar.c
   src/libc/stdio/puts.c
   src/libc/stdio/remove.c
   src/libc/stdio/rewind.c

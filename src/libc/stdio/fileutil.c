@@ -1,6 +1,7 @@
 #include "fileutil.h"
 #include <unistd.h>
 #include <stdlib.h>
+#include <string.h>
 #include <errno.h>
 
 int __fp_open(FILE *fp, int fd, bool use_buffering)
@@ -28,6 +29,23 @@ void __fp_close(FILE *fp, bool free_fp)
 		free(fp);
 }
 
+void __fp_buffer_mode_read(FILE *fp)
+{
+	if(fp->buf && fp->bufdir == __FILE_BUF_WRITE && fp->bufpos > 0) {
+		fflush(fp);
+		fp->bufdir = __FILE_BUF_READ;
+	}
+}
+
+void __fp_buffer_mode_write(FILE *fp)
+{
+	if(fp->buf && fp->bufdir == __FILE_BUF_READ
+		&& fp->bufpos < fp->bufread) {
+		fflush(fp);
+		fp->bufdir = __FILE_BUF_WRITE;
+	}
+}
+
 ssize_t __fp_read(FILE *fp, void *data, size_t size)
 {
 	size_t read_ = 0;
@@ -39,8 +57,10 @@ ssize_t __fp_read(FILE *fp, void *data, size_t size)
 			fp->error = 1;
 			return EOF;
 		}
-		if(rc == 0)
+		if(rc == 0) {
+			fp->eof = 1;
 			break;
+		}
 
 		fp->fdpos += rc;
 	}

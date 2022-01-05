@@ -175,7 +175,60 @@ extern int vasprintf(char ** __restrict__ __str,
 	char const * __restrict__ __format, va_list __args);
 
 /*
-** File positioning functions;
+** Character input/output functions.
+*/
+
+/* Read a character from a stream. */
+extern int fgetc(FILE *__fp);
+
+/* Read at most n characters from a stream, stopping after a newline. */
+extern char *fgets(char * __restrict__ __s, int __n,
+	FILE * __restrict__ __fp);
+
+/* Write a character to a stream. */
+extern int fputc(int __c, FILE *__fp);
+
+/* Write a string to a stream (excluding the NUL nyte). */
+extern int fputs(char const * __restrict__ s, FILE * __restrict__ fp);
+
+extern int getc(FILE *__fp);
+#define getc fgetc
+
+/* Get a character from stdin */
+extern int getchar(void);
+#define getchar() fgetc(stdin)
+
+/* (DEPRECATED; use fgets() instead) Read a string from stdin. */
+extern char *gets(char *__s);
+
+extern int putc(int __c, FILE *__fp);
+#define putc fputc
+
+/* Write a character to stdout */
+extern int putchar(int __c);
+#define putchar(__c) fputc(__c, stdout)
+
+/* Write a string to stdout, followed by a newline */
+extern int puts(char const *__s);
+
+/* Un-read a character back to the stream; only one ungetc() is guaranteed, and
+   the character is lost after reading, writing or flushing. */
+extern int ungetc(int __c, FILE *__fp);
+
+/*
+** Direct input/output functions.
+*/
+
+/* Read an array of items from a stream. */
+extern size_t fread(void * __restrict__ __ptr, size_t __size, size_t __nmemb,
+	FILE * __restrict__ __fp);
+
+/* Write an array of items to a stream. */
+extern size_t fwrite(void const * __restrict__ __ptr, size_t __size,
+	size_t __nmemb, FILE * __restrict__ __fp);
+
+/*
+** File positioning functions.
 */
 
 /* Get current position (same as ftell() unless wide-oriented). */
