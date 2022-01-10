@@ -190,6 +190,7 @@ set(SOURCES
   src/libc/string/memcmp.c
   src/libc/string/memcpy.c
   src/libc/string/memmove.c
+  src/libc/string/memrchr.c
   src/libc/string/memset.c
   src/libc/string/strcasecmp.c
   src/libc/string/strcasestr.c

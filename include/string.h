@@ -54,6 +54,9 @@ extern size_t strxfrm(char * __restrict__ __dest,
 /* Search __c within the first __n characters of __s. */
 extern void *memchr(void const *__s, int __c, size_t __n);
 
+/* Search the last occurrence of __c withing the first __n bytes of __s. */
+extern void *memrchr(void const *__s, int __c, size_t __n);
+
 /* Find the first occurrence of __c within __s. */
 extern char *strchr(char const *__s, int __c);
 

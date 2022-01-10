@@ -200,6 +200,7 @@ TEST:       Function/symbol/macro needs to be tested
      (EXT)     strncasecmp                   -
      (EXT)     strdup                        -
      (EXT)     strndup                       -
+     (EXT)     memrchr                       -
 
 7.22 <tgmath.h> => GCC
 
