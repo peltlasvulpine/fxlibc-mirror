@@ -7,6 +7,7 @@ FILE *fopen(char const * restrict filename, char const * restrict mode)
 {
 	FILE *fp = calloc(1, sizeof *fp);
 	if(!fp) goto err;
+	fp->fd = -1;
 
 	int flags = __fp_parse_mode(mode, fp);
 	if(flags < 0) goto err;
@@ -18,8 +19,6 @@ FILE *fopen(char const * restrict filename, char const * restrict mode)
 	return fp;
 
 err:
-	if(fp && fp->bufowned)
-		free(fp->buf);
-	free(fp);
+	__fp_close(fp, true);
 	return NULL;
 }

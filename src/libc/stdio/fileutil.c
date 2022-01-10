@@ -21,8 +21,13 @@ int __fp_open(FILE *fp, int fd, bool use_buffering)
 
 void __fp_close(FILE *fp, bool free_fp)
 {
-	fflush(fp);
-	close(fp->fd);
+	if(!fp)
+		return;
+
+	if(fp->fd >= 0) {
+		fflush(fp);
+		close(fp->fd);
+	}
 	if(fp->bufowned)
 		free(fp->buf);
 	if(free_fp)
@@ -31,19 +36,18 @@ void __fp_close(FILE *fp, bool free_fp)
 
 void __fp_buffer_mode_read(FILE *fp)
 {
-	if(fp->buf && fp->bufdir == __FILE_BUF_WRITE && fp->bufpos > 0) {
+	if(fp->bufmode != _IONBF && fp->bufdir == __FILE_BUF_WRITE &&
+	   fp->bufpos > 0)
 		fflush(fp);
-		fp->bufdir = __FILE_BUF_READ;
-	}
+	fp->bufdir = __FILE_BUF_READ;
 }
 
 void __fp_buffer_mode_write(FILE *fp)
 {
-	if(fp->buf && fp->bufdir == __FILE_BUF_READ
-		&& fp->bufpos < fp->bufread) {
+	if(fp->bufmode != _IONBF && fp->bufdir == __FILE_BUF_READ &&
+	   fp->bufpos < fp->bufread)
 		fflush(fp);
-		fp->bufdir = __FILE_BUF_WRITE;
-	}
+	fp->bufdir = __FILE_BUF_WRITE;
 }
 
 ssize_t __fp_read(FILE *fp, void *data, size_t size)
@@ -63,6 +67,7 @@ ssize_t __fp_read(FILE *fp, void *data, size_t size)
 		}
 
 		fp->fdpos += rc;
+		read_ += rc;
 	}
 
 	return read_;
@@ -83,6 +88,7 @@ ssize_t __fp_write(FILE *fp, void const *data, size_t size)
 			break;
 
 		fp->fdpos += rc;
+		written += rc;
 	}
 
 	return written;

@@ -25,8 +25,9 @@ int fflush(FILE *fp)
 	/* In writing mode, write pending data */
 	if(fp->bufdir == __FILE_BUF_WRITE && fp->bufpos > 0) {
 		ssize_t written = __fp_write(fp, fp->buf, fp->bufpos);
+		int rc = (written == (ssize_t)fp->bufpos ? 0 : EOF);
 		fp->bufpos = 0;
-		return (written == (ssize_t)fp->bufpos ? 0 : EOF);
+		return rc;
 	}
 
 	return 0;

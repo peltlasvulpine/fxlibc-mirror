@@ -9,6 +9,7 @@ FILE *freopen(char const * restrict filename, char const * restrict mode,
 {
 	__fp_close(fp, false);
 	memset(fp, 0, sizeof *fp);
+	fp->fd = -1;
 
 	int flags = __fp_parse_mode(mode, fp);
 	if(flags < 0) goto err;
@@ -20,8 +21,6 @@ FILE *freopen(char const * restrict filename, char const * restrict mode,
 	return fp;
 
 err:
-	if(fp && fp->bufowned)
-		free(fp->buf);
-	free(fp);
+	__fp_close(fp, true);
 	return NULL;
 }

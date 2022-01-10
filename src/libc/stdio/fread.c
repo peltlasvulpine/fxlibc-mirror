@@ -19,7 +19,8 @@ size_t fread(void *data, size_t membsize, size_t nmemb, FILE *fp)
 
 	size_t size_read = 0;
 	while(size_read < size) {
-		/* Take what's available in the buffer (may be 0) */
+		/* Take what's available in the buffer (may be 0, but only
+		   during the first iteration) */
 		size_t size_frag = fp->bufread - fp->bufpos;
 		if(size_frag > size - size_read)
 			size_frag = size - size_read;
