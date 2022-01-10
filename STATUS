@@ -91,13 +91,13 @@ TEST:       Function/symbol/macro needs to be tested
      7.19.4.3  tmpfile                       TODO
      7.19.4.4  tmpnam                        TODO
 
-     7.19.5.1  fclose                        TEST
-     7.19.5.2  fflush                        TEST
-     7.19.5.3  fopen                         TEST
+     7.19.5.1  fclose                        -
+     7.19.5.2  fflush                        -
+     7.19.5.3  fopen                         TEST ("a" and "+" modes remain)
      (EXT)     fdopen                        TEST
      7.19.5.4  freopen                       TEST
-     7.19.5.5  setbuf                        TEST
-     7.19.5.6  setvbuf                       TEST
+     7.19.5.5  setbuf                        -
+     7.19.5.6  setvbuf                       -
 
      7.19.6.1  fprintf                       LDEPS(fwrite)
      7.19.6.2  fscanf                        TODO
@@ -130,14 +130,14 @@ TEST:       Function/symbol/macro needs to be tested
      7.19.7.10 puts                          LDEPS(fputs)
      7.19.7.11 ungetc                        TODO
 
-     7.19.8.1  fread                         TEST
-     7.19.8.2  fwrite                        TEST
+     7.19.8.1  fread                         TEST ("a" and "+" modes remain)
+     7.19.8.2  fwrite                        TEST ("a" and "+" modes remain)
 
-     7.19.9.1  fgetpos                       TEST
-     7.19.9.2  fseek                         TEST
-     7.19.9.3  fsetpos                       TEST
-     7.19.9.4  ftell                         TEST
-     7.19.9.5  rewind                        TEST
+     7.19.9.1  fgetpos                       -
+     7.19.9.2  fseek                         -
+     7.19.9.3  fsetpos                       -
+     7.19.9.4  ftell                         -
+     7.19.9.5  rewind                        -
 
      7.19.10.1 clearerr                      -
      7.19.10.2 feof                          -

@@ -4,6 +4,11 @@
 
 size_t fread(void *data, size_t membsize, size_t nmemb, FILE *fp)
 {
+	if(!fp->readable) {
+		fp->error = 1;
+		return 0;
+	}
+
 	size_t size;
 	if(__builtin_umul_overflow(membsize, nmemb, &size)) {
 		fp->error = 1;

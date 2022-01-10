@@ -77,6 +77,12 @@ ssize_t __fp_write(FILE *fp, void const *data, size_t size)
 {
 	size_t written = 0;
 
+	if(fp->append) {
+		int rc = fseek(fp, 0, SEEK_END);
+		if(rc < 0)
+			return EOF;
+	}
+
 	while(written < size) {
 		ssize_t rc = write(fp->fd, data + written, size - written);
 
