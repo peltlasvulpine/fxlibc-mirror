@@ -5,30 +5,38 @@
 
 int fflush(FILE *fp)
 {
-	// TODO: fflush(NULL) should flush "all" files (do we track them?)
+	/* TODO: fflush(NULL) should flush "all" files (do we track them?) */
 	if(!fp) {
 		errno = EINVAL;
 		return EOF;
 	}
+
 	if(!fp->buf)
 		return 0;
 
+	int rc = 0;
+
 	/* In reading mode, reset the file offset */
-	if(fp->bufdir == __FILE_BUF_READ && fp->bufpos < fp->bufread) {
+	if(__fp_hasbuf_read(fp)) {
 		fp->fdpos = fp->fdpos - fp->bufread + fp->bufpos;
 		lseek(fp->fd, fp->fdpos, SEEK_SET);
-		fp->bufpos = 0;
-		fp->bufread = 0;
-		return 0;
 	}
 
 	/* In writing mode, write pending data */
-	if(fp->bufdir == __FILE_BUF_WRITE && fp->bufpos > 0) {
+	else if(__fp_hasbuf_write(fp)) {
 		ssize_t written = __fp_write(fp, fp->buf, fp->bufpos);
-		int rc = (written == (ssize_t)fp->bufpos ? 0 : EOF);
-		fp->bufpos = 0;
-		return rc;
+		rc = (written == (ssize_t)fp->bufpos ? 0 : EOF);
+
+		/* TODO: fflush(): Keep data that couldn't be written */
 	}
 
-	return 0;
+	fp->bufpos = 0;
+	fp->bufread = 0;
+	fp->bufungetc = 0;
+
+	/* Clear buffering for unbuffered streams that used ungetc() */
+	if(fp->bufmode == _IONBF)
+		__fp_remove_buffer(fp);
+
+	return rc;
 }

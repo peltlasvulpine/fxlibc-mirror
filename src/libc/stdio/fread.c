@@ -9,43 +9,44 @@ size_t fread(void *data, size_t membsize, size_t nmemb, FILE *fp)
 		return 0;
 	}
 
-	size_t size;
-	if(__builtin_umul_overflow(membsize, nmemb, &size)) {
+	size_t request_size;
+	if(__builtin_umul_overflow(membsize, nmemb, &request_size)) {
 		fp->error = 1;
 		return 0;
 	}
 
-	if(!fp->buf) {
-		ssize_t rc = __fp_read(fp, data, size);
-		return (rc == EOF) ? 0 : rc;
-	}
+	/* If the stream if unbuffered, we might have no buffer for the reads.
+	   If it's buffered, we always have one. It's also possible that fp is
+	   unbuffered (_IONBF) but has a buffer temporarily because ungetc()
+	   has been used, in which case we have to transition from buffered
+	   reads into direct reads midway. We use __fp_buffered_read() to
+	   handle this. */
 
+	size_t read_size = 0;
 	__fp_buffer_mode_read(fp);
 
-	size_t size_read = 0;
-	while(size_read < size) {
-		/* Take what's available in the buffer (may be 0, but only
-		   during the first iteration) */
-		size_t size_frag = fp->bufread - fp->bufpos;
-		if(size_frag > size - size_read)
-			size_frag = size - size_read;
-		memcpy(data + size_read, fp->buf + fp->bufpos, size_frag);
-		size_read += size_frag;
-		fp->bufpos += size_frag;
+	while(read_size < request_size) {
+		int remaining = request_size - read_size;
+		int chunk = __fp_buffered_read(fp, data+read_size, remaining);
 
-		if(fp->bufpos >= fp->bufread) {
-			fp->bufread = 0;
-			fp->bufpos = 0;
+		/* Stream is not/no longer buffered, finish unbuffered */
+		if(chunk < 0) {
+			ssize_t rc = __fp_read(fp, data+read_size, remaining);
+			return read_size + (rc == EOF ? 0 : rc);
 		}
-		if(size_read >= size)
+
+		read_size += chunk;
+		if(read_size >= request_size)
 			break;
 
-		/* Get more data */
-		ssize_t rc = __fp_read(fp, fp->buf, fp->bufsize);
-		if(rc <= 0) /* EOF or error */
-			break;
-		fp->bufread = rc;
+		/* Get more data from the file descriptor into the buffer */
+		if(fp->buf) {
+			ssize_t rc = __fp_read(fp, fp->buf, fp->bufsize);
+			if(rc <= 0) /* EOF or error */
+				break;
+			fp->bufread = rc;
+		}
 	}
 
-	return size_read;
+	return read_size;
 }

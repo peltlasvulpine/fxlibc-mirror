@@ -41,6 +41,12 @@
   but not yet written to the file descriptor. ftell() reports fdpos + bufpos.
   The rest of the buffer is undefined.
 
+  The ungetc() function pushes back characters into the buffer; if the FILE is
+  unbuffered, then it's made buffered temporarily to hold the characters and
+  cleared at the next fflush() or read. The buffer is put in reading mode. For
+  this reason, reading functions should test [fp->buf] to check whether there
+  is a buffer instead of [fp->bufmode != _IONBF].
+
   Many fields in the FILE structure are abstracted away by API calls in layers:
 
   1. [fd], [fdpos] and [error] are updated by the primitive functions of
@@ -67,6 +73,8 @@ typedef struct {
 	size_t bufpos;
 	size_t bufread;
 	size_t bufsize;
+	/* Number of ungetc()'d characters at the start of buffer data */
+	int bufungetc;
 	/* Buffering mode; one of _IOFBF, _IOLBF, or _IONBF */
 	uint8_t bufmode   :2;
 	/* We own the buffer and it needs to be freed */

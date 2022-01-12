@@ -1,4 +1,5 @@
 #include "fileutil.h"
+#include <gint/defs/util.h>
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
@@ -34,20 +35,74 @@ void __fp_close(FILE *fp, bool free_fp)
 		free(fp);
 }
 
+void __fp_remove_buffer(FILE *fp)
+{
+	if(fp->bufowned)
+		free(fp->buf);
+
+	fp->buf = NULL;
+	fp->bufowned = false;
+	fp->bufsize = 0;
+}
+
+bool __fp_set_buffer(FILE *fp, void *buf, size_t size)
+{
+	bool owned = false;
+
+	if(!buf) {
+		owned = true;
+		buf = malloc(size);
+		if(!buf)
+			return false;
+	}
+
+	fp->buf = buf;
+	fp->bufowned = owned;
+	fp->bufsize = size;
+	return true;
+}
+
 void __fp_buffer_mode_read(FILE *fp)
 {
-	if(fp->bufmode != _IONBF && fp->bufdir == __FILE_BUF_WRITE &&
-	   fp->bufpos > 0)
+	if(__fp_hasbuf_write(fp)) {
 		fflush(fp);
-	fp->bufdir = __FILE_BUF_READ;
+	}
+	if(fp->buf)
+		fp->bufdir = __FILE_BUF_READ;
 }
 
 void __fp_buffer_mode_write(FILE *fp)
 {
-	if(fp->bufmode != _IONBF && fp->bufdir == __FILE_BUF_READ &&
-	   fp->bufpos < fp->bufread)
+	if(__fp_hasbuf_read(fp))
 		fflush(fp);
-	fp->bufdir = __FILE_BUF_WRITE;
+	if(fp->buf)
+		fp->bufdir = __FILE_BUF_WRITE;
+}
+
+ssize_t __fp_buffered_read(FILE *fp, void *data, size_t request_size)
+{
+	if(!fp->buf || __fp_hasbuf_write(fp))
+		return -1;
+
+	int read_size = min((int)request_size, fp->bufread - fp->bufpos);
+	if(read_size <= 0)
+		return 0;
+
+	memcpy(data, fp->buf + fp->bufpos, read_size);
+	fp->bufpos += read_size;
+	fp->bufungetc = max(fp->bufungetc - read_size, 0);
+
+	/* Rewind the buffer if we read it fully */
+	if(fp->bufpos >= fp->bufread) {
+		fp->bufread = 0;
+		fp->bufpos = 0;
+
+		/* Clear temporary ungetc() buffers of _IONBF streams */
+		if(fp->bufmode == _IONBF)
+			__fp_remove_buffer(fp);
+	}
+
+	return read_size;
 }
 
 ssize_t __fp_read(FILE *fp, void *data, size_t size)
@@ -76,12 +131,6 @@ ssize_t __fp_read(FILE *fp, void *data, size_t size)
 ssize_t __fp_write(FILE *fp, void const *data, size_t size)
 {
 	size_t written = 0;
-
-	if(fp->append) {
-		int rc = fseek(fp, 0, SEEK_END);
-		if(rc < 0)
-			return EOF;
-	}
 
 	while(written < size) {
 		ssize_t rc = write(fp->fd, data + written, size - written);

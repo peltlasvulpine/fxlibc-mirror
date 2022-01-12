@@ -85,6 +85,7 @@ TEST:       Function/symbol/macro needs to be tested
 
 7.19 <stdio.h>
      7.19.1    Introduction                  TEST (no wide-oriented streams *)
+     7.19.1    stdin, stdout, stderr         TODO
 
      7.19.4.1  remove                        TEST
      7.19.4.2  rename                        TODO
@@ -93,22 +94,22 @@ TEST:       Function/symbol/macro needs to be tested
 
      7.19.5.1  fclose                        -
      7.19.5.2  fflush                        -
-     7.19.5.3  fopen                         TEST ("a" and "+" modes remain)
+     7.19.5.3  fopen                         -
      (EXT)     fdopen                        TEST
-     7.19.5.4  freopen                       TEST
+     7.19.5.4  freopen                       TEST (mode changes untested)
      7.19.5.5  setbuf                        -
      7.19.5.6  setvbuf                       -
 
-     7.19.6.1  fprintf                       LDEPS(fwrite)
+     7.19.6.1  fprintf                       TEST
      7.19.6.2  fscanf                        TODO
-     7.19.6.3  printf                        LDEPS(fwrite, stdout)
+     7.19.6.3  printf                        LDEPS(stdout)
      7.19.6.4  scanf                         TODO
      7.19.6.5  snprintf                      -
      7.19.6.6  sprintf                       -
      7.19.6.7  sscanf                        TODO
-     7.19.6.8  vfprintf                      LDEPS(fwrite)
+     7.19.6.8  vfprintf                      TEST
      7.19.6.9  vfscanf                       TODO
-     7.19.6.10 vprintf                       LDEPS(fwrite, stdout)
+     7.19.6.10 vprintf                       LDEPS(stdout)
      7.19.6.11 vscanf                        TODO
      7.19.6.12 vsnprintf                     -
      7.19.6.13 vsprintf                      -
@@ -128,10 +129,10 @@ TEST:       Function/symbol/macro needs to be tested
      7.19.7.8  putc                          LDPES(fputc)
      7.19.7.9  putchar                       LDEPS(fputc)
      7.19.7.10 puts                          LDEPS(fputs)
-     7.19.7.11 ungetc                        TODO
+     7.19.7.11 ungetc                        -
 
-     7.19.8.1  fread                         TEST ("a" and "+" modes remain)
-     7.19.8.2  fwrite                        TEST ("a" and "+" modes remain)
+     7.19.8.1  fread                         -
+     7.19.8.2  fwrite                        -
 
      7.19.9.1  fgetpos                       -
      7.19.9.2  fseek                         -
@@ -200,7 +201,7 @@ TEST:       Function/symbol/macro needs to be tested
      (EXT)     strncasecmp                   -
      (EXT)     strdup                        -
      (EXT)     strndup                       -
-     (EXT)     memrchr                       -
+     (EXT)     memrchr                       - (Unoptimized: byte-by-byte)
 
 7.22 <tgmath.h> => GCC
 

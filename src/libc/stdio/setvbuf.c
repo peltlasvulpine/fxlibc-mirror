@@ -1,36 +1,23 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include "fileutil.h"
 
 int setvbuf(FILE * restrict fp, char * restrict buf, int mode, size_t size)
 {
-	if(fp->bufmode != _IONBF) {
+	if(fp->bufmode != _IONBF || fp->buf) {
 		fflush(fp);
-		if(fp->bufowned)
-			free(fp->buf);
 	}
 
-	fp->buf = NULL;
-	fp->bufowned = false;
+	__fp_remove_buffer(fp);
 	fp->bufmode = _IONBF;
-	fp->bufsize = 0;
 
 	if(mode == _IONBF)
 		return 0;
 
-	if(buf) {
-		fp->buf = buf;
-		fp->bufsize = size;
-		fp->bufmode = mode;
-	}
-	else {
-		fp->buf = malloc(size);
-		if(!fp->buf)
-			return -1;
-		fp->bufsize = size;
-		fp->bufowned = true;
-		fp->bufmode = mode;
-	}
+	if(!__fp_set_buffer(fp, buf, size))
+		return -1;
 
+	fp->bufmode = mode;
 	return 0;
 }

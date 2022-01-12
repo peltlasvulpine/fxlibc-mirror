@@ -15,6 +15,11 @@ size_t fwrite(void const *data, size_t membsize, size_t nmemb, FILE *fp)
 		return 0;
 	}
 
+	if(fp->append && fseek(fp, 0, SEEK_END) == EOF) {
+		fp->error = 1;
+		return 0;
+	}
+
 	if(!fp->buf) {
 		ssize_t rc = __fp_write(fp, data, size);
 		return (rc == EOF) ? 0 : rc;

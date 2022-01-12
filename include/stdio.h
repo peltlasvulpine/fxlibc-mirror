@@ -259,6 +259,9 @@ extern int feof(FILE *__fp);
 /* Test the error flag. */
 extern int ferror(FILE *__fp);
 
+/* Print a message followed by strerror(errno) to stdout. */
+extern void perror(char const *__s);
+
 #ifdef __cplusplus
 }
 #endif

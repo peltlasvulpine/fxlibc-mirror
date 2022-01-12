@@ -154,6 +154,7 @@ set(SOURCES
   src/libc/stdio/setvbuf.c
   src/libc/stdio/snprintf.c
   src/libc/stdio/sprintf.c
+  src/libc/stdio/ungetc.c
   src/libc/stdio/vasprintf.c
   src/libc/stdio/vdprintf.c
   src/libc/stdio/vfprintf.c
