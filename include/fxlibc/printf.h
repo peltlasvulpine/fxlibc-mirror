@@ -11,7 +11,7 @@ extern "C" {
 ** parse options, lay out strings, and generate output.
 */
 
-#include <bits/types/FILE.h>
+#include <stdio.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdarg.h>
