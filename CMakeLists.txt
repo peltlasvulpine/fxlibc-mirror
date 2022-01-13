@@ -130,6 +130,8 @@ set(SOURCES
   src/libc/stdio/fileutil.c
   src/libc/stdio/fopen.c
   src/libc/stdio/fprintf.c
+  src/libc/stdio/fputc.c
+  src/libc/stdio/fputs.c
   src/libc/stdio/fread.c
   src/libc/stdio/freopen.c
   src/libc/stdio/fseek.c

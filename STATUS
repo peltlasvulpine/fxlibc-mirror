@@ -95,8 +95,8 @@ TEST:       Function/symbol/macro needs to be tested
      7.19.5.1  fclose                        -
      7.19.5.2  fflush                        -
      7.19.5.3  fopen                         -
-     (EXT)     fdopen                        TEST
-     7.19.5.4  freopen                       TEST (mode changes untested)
+     (EXT)     fdopen                        -
+     7.19.5.4  freopen                       -
      7.19.5.5  setbuf                        -
      7.19.5.6  setvbuf                       -
 
@@ -121,14 +121,14 @@ TEST:       Function/symbol/macro needs to be tested
 
      7.19.7.1  fgetc                         TODO
      7.19.7.2  fgets                         TODO
-     7.19.7.3  fputc                         TODO
-     7.19.7.4  fputs                         TODO
+     7.19.7.3  fputc                         TEST
+     7.19.7.4  fputs                         TEST
      7.19.7.5  getc                          LDEPS(fgetc)
      7.19.7.6  getchar                       LDEPS(fgetc)
      7.19.7.7  gets                          LDEPS(fgets)
-     7.19.7.8  putc                          LDPES(fputc)
-     7.19.7.9  putchar                       LDEPS(fputc)
-     7.19.7.10 puts                          LDEPS(fputs)
+     7.19.7.8  putc                          TEST
+     7.19.7.9  putchar                       TEST
+     7.19.7.10 puts                          TEST
      7.19.7.11 ungetc                        -
 
      7.19.8.1  fread                         -

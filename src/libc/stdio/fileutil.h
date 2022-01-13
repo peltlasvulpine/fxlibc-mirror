@@ -35,6 +35,10 @@ void __fp_buffer_mode_read(FILE *fp);
 /* Set writing mode on the buffer. */
 void __fp_buffer_mode_write(FILE *fp);
 
+/* fread() with an extra option to stop at a certain character (usually '\n');
+   set -1 to disable. */
+ssize_t __fp_fread2(FILE *fp, void *data, size_t request_size, int stop_char);
+
 /* Reads data from the buffer. Always reads as much as possible, up to size.
    Returns amount of data read; if >= 0 but < size, the buffer should be
    refilled. Returns -1 to indicate that unbuffered access should be used.
