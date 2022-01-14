@@ -107,7 +107,7 @@ void __printf_flush(struct __printf_output *out)
 	/* File pointer: output with fwrite */
 	else if(out->fp)
 	{
-		// fwrite(out->buffer, out->ptr - out->buffer, 1, out->fp);
+		fwrite(out->buffer, 1, out->ptr - out->buffer, out->fp);
 	}
 	/* File pointer: output with write */
 	else if(out->fd)
