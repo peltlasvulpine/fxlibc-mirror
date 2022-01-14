@@ -15,8 +15,10 @@ int fputc(int c_int, FILE *fp)
 		return 0;
 	}
 
-	if(!fp->buf)
-		return __fp_write(fp, &c, 1);
+	if(!fp->buf) {
+		ssize_t rc = __fp_write(fp, &c, 1);
+		return (rc == 1) ? c : EOF;
+	}
 
 	__fp_buffer_mode_write(fp);
 

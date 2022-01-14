@@ -1,5 +1,4 @@
 #include "fileutil.h"
-#include <gint/defs/util.h>
 #include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
@@ -98,16 +97,37 @@ ssize_t __fp_fread2(FILE *fp, void *data, size_t request_size, int stop_char)
 
 	while(read_size < request_size) {
 		int remaining = request_size - read_size;
-		int chunk = __fp_buffered_read(fp, data+read_size, remaining);
+		int chunk = __fp_buffered_read(fp, data+read_size, remaining,
+			stop_char);
 
 		/* Stream is not/no longer buffered, finish unbuffered */
-		if(chunk < 0) {
+		if(chunk < 0 && stop_char >= 0) {
+			unsigned char c;
+
+			/* When there is a stop char, we can only read one
+			   byte at a time, which is reaaaally slow */
+			for(int i = 0; i < remaining; i++) {
+				ssize_t rc = __fp_read(fp, &c, 1);
+				if(rc != 1)
+					break;
+				((char *)data)[read_size++] = c;
+				if(c == stop_char)
+					break;
+			}
+			return read_size;
+		}
+		else if(chunk < 0) {
 			ssize_t rc = __fp_read(fp, data+read_size, remaining);
 			return read_size + (rc == EOF ? 0 : rc);
 		}
 
 		read_size += chunk;
 		if(read_size >= request_size)
+			break;
+
+		/* If a stop char has been read, stop */
+		if(stop_char >= 0 && read_size > 0 &&
+		   ((char *)data)[read_size-1] == stop_char)
 			break;
 
 		/* Get more data from the file descriptor into the buffer */
@@ -122,18 +142,29 @@ ssize_t __fp_fread2(FILE *fp, void *data, size_t request_size, int stop_char)
 	return read_size;
 }
 
-ssize_t __fp_buffered_read(FILE *fp, void *data, size_t request_size)
+ssize_t __fp_buffered_read(FILE *fp, void *data, size_t request_size,
+	int stop_char)
 {
 	if(!fp->buf || __fp_hasbuf_write(fp))
 		return -1;
 
-	int read_size = min((int)request_size, fp->bufread - fp->bufpos);
+	int read_size = request_size;
+	if(read_size > (int)(fp->bufread - fp->bufpos))
+		read_size = fp->bufread - fp->bufpos;
 	if(read_size <= 0)
 		return 0;
 
+	if(stop_char >= 0) {
+		char *end = memchr(fp->buf+fp->bufpos, stop_char, read_size);
+		if(end != NULL)
+			read_size = end - (fp->buf + fp->bufpos) + 1;
+	}
+
 	memcpy(data, fp->buf + fp->bufpos, read_size);
 	fp->bufpos += read_size;
-	fp->bufungetc = max(fp->bufungetc - read_size, 0);
+	fp->bufungetc = fp->bufungetc - read_size;
+	if(fp->bufungetc < 0)
+		fp->bufungetc = 0;
 
 	/* Rewind the buffer if we read it fully */
 	if(fp->bufpos >= fp->bufread) {

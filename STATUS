@@ -119,16 +119,16 @@ TEST:       Function/symbol/macro needs to be tested
      (EXT)     dprintf                       TEST
      (EXT)     vdprintf                      TEST
 
-     7.19.7.1  fgetc                         TODO
-     7.19.7.2  fgets                         TODO
-     7.19.7.3  fputc                         TEST
-     7.19.7.4  fputs                         TEST
-     7.19.7.5  getc                          LDEPS(fgetc)
-     7.19.7.6  getchar                       LDEPS(fgetc)
-     7.19.7.7  gets                          LDEPS(fgets)
-     7.19.7.8  putc                          TEST
-     7.19.7.9  putchar                       TEST
-     7.19.7.10 puts                          TEST
+     7.19.7.1  fgetc                         -
+     7.19.7.2  fgets                         -
+     7.19.7.3  fputc                         -
+     7.19.7.4  fputs                         -
+     7.19.7.5  getc                          -
+     7.19.7.6  getchar                       LDEPS(stdin)
+     7.19.7.7  gets                          LDEPS(stdin)
+     7.19.7.8  putc                          -
+     7.19.7.9  putchar                       LDEPS(stdout)
+     7.19.7.10 puts                          LDEPS(stdout)
      7.19.7.11 ungetc                        -
 
      7.19.8.1  fread                         -

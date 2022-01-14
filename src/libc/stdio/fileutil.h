@@ -43,7 +43,7 @@ ssize_t __fp_fread2(FILE *fp, void *data, size_t request_size, int stop_char);
    Returns amount of data read; if >= 0 but < size, the buffer should be
    refilled. Returns -1 to indicate that unbuffered access should be used.
    Allows reading from temporary ungetc() buffers and cleans them. */
-ssize_t __fp_buffered_read(FILE *fp, void *data, size_t size);
+ssize_t __fp_buffered_read(FILE *fp, void *data, size_t size, int stop_char);
 
 /* Reads data from a file descriptor; updates the fdpos and sets the error
    indicator. Returns 0 on success, EOF on error. */

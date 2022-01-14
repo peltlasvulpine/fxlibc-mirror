@@ -126,7 +126,9 @@ set(SOURCES
   src/libc/stdio/ferror.c
   src/libc/stdio/feof.c
   src/libc/stdio/fflush.c
+  src/libc/stdio/fgetc.c
   src/libc/stdio/fgetpos.c
+  src/libc/stdio/fgets.c
   src/libc/stdio/fileutil.c
   src/libc/stdio/fopen.c
   src/libc/stdio/fprintf.c
