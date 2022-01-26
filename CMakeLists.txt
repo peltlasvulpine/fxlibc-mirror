@@ -20,16 +20,7 @@ if(FXLIBC_TARGET STREQUAL vhex-sh)
   list(APPEND TARGET_FOLDERS vhex-generic sh-generic)
   set(FXLIBC_ARCH sh)
   add_definitions(-D__SUPPORT_VHEX_KERNEL)
-  # set(FXLIBC_SHARED ON)
-endif()
-
-if(FXLIBC_TARGET STREQUAL vhex-x86)
-  list(APPEND TARGET_FOLDERS vhex-generic x86-generic)
-  set(FXLIBC_ARCH x86)
-  add_definitions(-D__SUPPORT_VHEX_KERNEL)
-  # set(FXLIBC_SHARED ON)
-  # TODO: Maybe add -nostdinc (but that removes compiler-provided headers like
-  # <stddef.h>), or use another compiler than the system one?
+  set(CMAKE_INSTALL_PREFIX "${FXSDK_COMPILER_INSTALL}" CACHE PATH "..." FORCE)
 endif()
 
 if(FXLIBC_TARGET STREQUAL casiowin-fx)
@@ -74,6 +65,10 @@ endif()
 # libc.{a,so} libfxlibc.{a,so}
 
 add_compile_options(-Wall -Wextra -std=c11 -ffreestanding -Os)
+if(FXLIBC_PIC)
+  add_compile_options(-fpic)
+endif()
+
 if(FXLIBC_ARCH STREQUAL sh)
   add_compile_options(
     "$<$<COMPILE_LANGUAGE:C>:-m3;-mb>"
