@@ -130,6 +130,8 @@ TEST:       Function/symbol/macro needs to be tested
      7.19.7.9  putchar                       -
      7.19.7.10 puts                          -
      7.19.7.11 ungetc                        -
+     (EXT)     getline                       -
+     (EXT)     getdelim                      -
 
      7.19.8.1  fread                         -
      7.19.8.2  fwrite                        -
