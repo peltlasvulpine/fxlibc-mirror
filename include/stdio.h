@@ -289,6 +289,12 @@ extern int getchar(void);
 /* (DEPRECATED; use fgets() instead) Read a string from stdin. */
 extern char *gets(char *__s);
 
+/*get a line from stream*/
+extern ssize_t getline(char **restrict __lineptr, size_t *restrict __n, FILE *restrict __fp);
+
+/*like getline but with 'delim' instead of \n*/
+extern ssize_t getdelim(char **restrict __lineptr, size_t *restrict __n, int __delim, FILE *restrict __fp);
+
 extern int putc(int __c, FILE *__fp);
 #define putc fputc
 

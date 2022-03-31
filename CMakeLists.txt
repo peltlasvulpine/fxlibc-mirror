@@ -138,6 +138,8 @@ set(SOURCES
   src/libc/stdio/getc.c
   src/libc/stdio/getchar.c
   src/libc/stdio/gets.c
+  src/libc/stdio/getline.c
+  src/libc/stdio/getdelim.c
   src/libc/stdio/perror.c
   src/libc/stdio/printf.c
   src/libc/stdio/printf/format_fixed.c
