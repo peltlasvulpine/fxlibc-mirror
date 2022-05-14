@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(FxLibc VERSION 1.4.0 LANGUAGES C ASM)
+project(FxLibc VERSION 1.4.1 LANGUAGES C ASM)
 
 set(CMAKE_INSTALL_MESSAGE LAZY)
 
@@ -242,10 +242,9 @@ if(vhex-sh IN_LIST TARGET_FOLDERS)
   list(APPEND SOURCES
     src/libc/signal/target/vhex-sh/kill.S
     src/libc/signal/target/vhex-sh/signal.S
-    src/libc/stdlib/target/vhex-sh/_Exit.S
-    src/libc/stdlib/target/vhex-sh/free.S
-    src/libc/stdlib/target/vhex-sh/malloc.S
-    src/libc/stdlib/target/vhex-sh/realloc.S
+    src/libc/stdlib/target/vhex-sh/free.c
+    src/libc/stdlib/target/vhex-sh/malloc.c
+    src/libc/stdlib/target/vhex-sh/realloc.c
     src/posix/fcntl/target/vhex-sh/open.S
     src/posix/sys/wait/target/vhex-sh/wait.S
     src/posix/sys/wait/target/vhex-sh/waitpid.S
