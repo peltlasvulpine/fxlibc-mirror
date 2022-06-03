@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <errno.h>
 
 /*
 ** The reallocarray() function changes the size of the memory block pointed to
@@ -9,11 +10,14 @@
 ** where the multiplication would overflow. If such an overflow occurs,
 ** reallocarray() returns NULL, sets errno to ENOMEM, and leaves the original
 ** block of memory unchanged.
-**
-** FIXME: check safe !!!!
-** FIXME: Check underflow !!
 */
 void *reallocarray(void *ptr, size_t nmemb, size_t size)
 {
-	return (realloc(ptr, nmemb * size));
+	unsigned int total_size;
+
+	if(__builtin_umul_overflow(nmemb, size, &total_size)) {
+		errno = ENOMEM;
+		return NULL;
+	}
+	return (realloc(ptr, total_size));
 }

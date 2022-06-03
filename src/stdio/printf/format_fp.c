@@ -1,6 +1,6 @@
 #include <stddef.h>
 #include <fxlibc/printf.h>
-#include "../../../../3rdparty/grisu2b_59_56/grisu2.h"
+#include "../../../3rdparty/grisu2b_59_56/grisu2.h"
 
 #define min(x, y) ({ \
 	__auto_type _x = (x); \
