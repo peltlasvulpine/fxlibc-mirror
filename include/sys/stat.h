@@ -72,8 +72,8 @@ struct stat {
 #define st_ctime st_ctim.tv_sec
 
 /* Obtain information about an entry in the filesystem. */
-extern int stat(char const * restrict __pathname,
-    struct stat * restrict __statbuf);
+extern int stat(char const * __restrict__ __pathname,
+    struct stat * __restrict__ __statbuf);
 
 #ifdef __cplusplus
 }
