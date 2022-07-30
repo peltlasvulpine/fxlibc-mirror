@@ -17,7 +17,7 @@ set(LIBDIR "lib")
 set(INCDIR "include")
 
 if(FXLIBC_TARGET STREQUAL vhex-sh)
-  list(APPEND TARGET_FOLDERS vhex-generic sh-generic)
+  list(APPEND TARGET_FOLDERS vhex sh-generic)
   set(FXLIBC_ARCH sh)
   add_definitions(-D__SUPPORT_VHEX_KERNEL)
   set(CMAKE_INSTALL_PREFIX "${FXSDK_COMPILER_INSTALL}" CACHE PATH "..." FORCE)
