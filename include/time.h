@@ -61,8 +61,8 @@ extern struct tm *localtime(const time_t *time);
 /* Formats __time according to the specified format; similar to snprintf().
    TODO: %g, %G, %V (week-based year), and %U, %W (week number) are not
          supported and substituted by "??". %z and %Z output nothing. */
-size_t strftime(char * restrict __s, size_t __maxsize,
-	const char * restrict __format, const struct tm * restrict __time);
+size_t strftime(char * __restrict__ __s, size_t __maxsize,
+	const char * __restrict__ __format, const struct tm * __restrict__ __time);
 
 #ifdef __cplusplus
 }
