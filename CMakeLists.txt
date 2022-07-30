@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.15)
-project(FxLibc VERSION 1.4.1 LANGUAGES C ASM)
+project(FxLibc VERSION 1.4.3 LANGUAGES C ASM)
 
 set(CMAKE_INSTALL_MESSAGE LAZY)
 
@@ -257,18 +257,6 @@ add_library(fxlibc ${SOURCES})
 target_include_directories(fxlibc PRIVATE include/)
 if(sh-generic IN_LIST TARGET_FOLDERS)
   target_include_directories(fxlibc PRIVATE "${FXSDK_COMPILER_INSTALL}/include/openlibm")
-endif()
-
-if(FXLIBC_SHARED)
-  target_compile_options(fxlibc PRIVATE -fPIC)
-
-  if("${FXLIBC_ARCH}" STREQUAL "sh")
-    # Original command: "ar qc <TARGET> <OBJECTS>; ranlib <TARGET>"
-    set(CMAKE_C_CREATE_STATIC_LIBRARY
-      "sh-elf-ld -shared <OBJECTS> -o <TARGET>")
-  else()
-    message(SEND_ERROR "TODO: Shared vhex on non-SuperH not available yet")
-  endif()
 endif()
 
 foreach(FOLDER IN LISTS TARGET_FOLDERS)

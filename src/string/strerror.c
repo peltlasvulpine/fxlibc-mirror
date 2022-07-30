@@ -20,6 +20,11 @@ static char *errno_strings [] = {
 	[EISDIR]      = "Is a directory",
 	[ENOTDIR]     = "Not a directory",
 	[ENOTEMPTY]   = "Directory not empty",
+	[EINTR]       = "Interrupted system call",
+	[EAGAIN]      = "Resource temporarily unavailable",
+	[EIO]         = "Input/output error",
+	[ENOMEDIUM]   = "No medium found",
+	[EMEDIUMTYPE] = "Wrong medium type",
 };
 
 char *strerror(int e)

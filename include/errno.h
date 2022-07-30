@@ -28,6 +28,10 @@ extern int errno;
 #define ENOTEMPTY    17   /* Directory is not empty. */
 #define EINTR        18   /* Interrupted system call. */
 #define EAGAIN       19   /* Resource temporarily unavailable. */
+#define EIO          20   /* Input/Output error */
+#define ENODEV       21   /* No such device */
+#define ENOMEDIUM    22   /* No medium found */
+#define EMEDIUMTYPE  23   /* Wrong medium type */
 
 #ifdef __cplusplus
 }
