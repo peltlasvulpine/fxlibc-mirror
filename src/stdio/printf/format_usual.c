@@ -19,7 +19,27 @@ void __printf_format_c(
 	__printf_compute_geometry(opt, &g);
 
 	__printf_outn(out, ' ', g.left_spaces);
-	__printf_out(out, c);
+
+	/* When using %lc, output as UTF-8 */
+	if(opt->size != 4 || c <= 0x7f) {
+		__printf_out(out, c);
+	}
+	else if(c <= 0x7ff) {
+		__printf_out(out, 0xc0 | (c >> 6));
+		__printf_out(out, 0x80 | (c & 0x3f));
+	}
+	else if(c <= 0xffff) {
+		__printf_out(out, 0xe0 | (c >> 12));
+		__printf_out(out, 0x80 | ((c >> 6) & 0x3f));
+		__printf_out(out, 0x80 | (c & 0x3f));
+	}
+	else {
+		__printf_out(out, 0xf0 | (c >> 18));
+		__printf_out(out, 0x80 | ((c >> 12) & 0x3f));
+		__printf_out(out, 0x80 | ((c >> 6) & 0x3f));
+		__printf_out(out, 0x80 | (c & 0x3f));
+	}
+
 	__printf_outn(out, ' ', g.right_spaces);
 }
 

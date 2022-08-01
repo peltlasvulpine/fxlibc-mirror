@@ -125,8 +125,8 @@ void __printf_flush(struct __printf_output *out)
 /* Parse format strings. */
 static struct __printf_format parse_fmt(char const * restrict *options_ptr)
 {
-	/* No options enabled by default, set the size to int */
-	struct __printf_format opt = { .size = sizeof(int), .precision = -1 };
+	/* No options enabled by default; default size is set at the end */
+	struct __printf_format opt = { .size = 0, .precision = -1 };
 
 	/* This function acts as a deterministic finite automaton */
 	enum {
@@ -251,6 +251,10 @@ int __printf(
 
 		opt = parse_fmt(&format);
 		opt.spec = *format++;
+
+		/* Set default size to 1 for %c, 4 otherwise */
+		if(opt.size == 0)
+			opt.size = (opt.spec == 'c') ? 1 : 4;
 
 		int id;
 		if(isupper(opt.spec))

@@ -85,12 +85,8 @@ struct __printf_format {
 	int16_t precision;
 
 	/*
-	** Size specifier for integers (%o, %x, %i, %d, %u), may be one of:
-	** (0)  char       (8-bit)
-	** (1)  short      (16-bit)
-	** (2)  int        (32-bit)
-	** (3)  long       (32-bit)
-	** (4)  long long  (64-bit)
+	** Size specifier for integers (%o, %x, %i, %d, %u), is equal to the
+	** sizeof() of the targeted type. Also used for %lc.
 	*/
 	uint8_t size;
 
