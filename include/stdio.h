@@ -150,6 +150,12 @@ extern FILE *stderr;
    In gint, the file must not be open (open files' names are not tracked). */
 extern int remove(char const *__filename);
 
+extern int rename(char const *__old, char const *__new);
+
+extern FILE *tmpfile(void);
+
+extern char *tmpnam(char *__s);
+
 /*
 ** File access functions.
 */
@@ -180,6 +186,8 @@ extern void setbuf(FILE * __restrict__ __fp, char * __restrict__ __buf);
 /* Changer the buffering mode and buffer address for __fp. */
 extern int setvbuf(FILE * __restrict__ __fp, char * __restrict__ __buf,
 	int __mode, size_t __size);
+
+extern int fileno(FILE *__fp);
 
 /*
 ** Formatted input/output functions.
@@ -260,6 +268,30 @@ extern int asprintf(char ** __restrict__ __str,
 
 /* Allocating vsprintf(). */
 extern int vasprintf(char ** __restrict__ __str,
+	char const * __restrict__ __format, va_list __args);
+
+/* Formatted scan from file. */
+extern int fscanf(FILE * __restrict__ __fp,
+	char const * __restrict__ __format, ...);
+
+/* Formatted scan from stdin. */
+extern int scanf(
+	char const * __restrict__ __format, ...);
+
+/* Formatted scan from string. */
+extern int sscanf(const char * __restrict__ __s,
+	char const * __restrict__ __format, ...);
+
+/* Formatted scan from file (variable argument list). */
+extern int vfscanf(FILE * __restrict__ __fp,
+	char const * __restrict__ __format, va_list __args);
+
+/* Formatted scan from stdin (variable argument list). */
+extern int vscanf(
+	char const * __restrict__ __format, va_list __args);
+
+/* Formatted scan from string (variable argument list). */
+extern int vsscanf(char const * __restrict__ __s,
 	char const * __restrict__ __format, va_list __args);
 
 /*

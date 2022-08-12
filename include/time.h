@@ -31,6 +31,12 @@ struct tm {
 	int tm_isdst;   /* Daylight Saving Time flag */
 };
 
+/* Full time specification with second/nanosecond precision. */
+struct timespec {
+   time_t tv_sec;
+   long tv_nsec;
+};
+
 /* Returns CPU time used by the program (in number of CLOCKS_PER_SEC). */
 extern clock_t clock(void);
 

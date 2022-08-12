@@ -41,6 +41,10 @@ extern int mkdir(const char *__path, mode_t __mode);
 /* Remove an empty directory. */
 extern int rmdir(const char *__path);
 
+extern char *getcwd(char *__buf, size_t __size);
+
+extern int chdir(char const *__path);
+
 
 /* Kernel-style functions supported only by Vhex. */
 

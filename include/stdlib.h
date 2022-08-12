@@ -38,6 +38,8 @@ extern void free(void *__ptr);
 __attribute__((noreturn))
 extern void abort(void);
 
+extern int atexit(void (*__func)(void));
+
 /* Exit; calls handlers, flushes and closes streams and temporary files. */
 __attribute__((noreturn))
 extern void exit(int __status);
@@ -45,6 +47,10 @@ extern void exit(int __status);
 /* Exit immediately, bypassing exit handlers or signal handlers. */
 __attribute__((noreturn))
 extern void _Exit(int __status);
+
+extern char *getenv(char const *__name);
+
+extern int system(char const *__string);
 
 /* Integer arithmetic functions. */
 
@@ -142,15 +148,20 @@ extern long double strtold(
 #define RAND_MAX 0x7fffffff
 
 /* Seed the PRNG. */
-extern void srand(unsigned int seed);
+extern void srand(unsigned int __seed);
 
 /* Generate a pseudo-random number between 0 and RAND_MAX. */
 extern int rand(void);
 
 /* Searching and sorting utilities. */
 
-void qsort(void *base, size_t nmemb, size_t size,
-	int (*compare)(void const *left, void const *right));
+extern void *bsearch(void const *__key,
+	void const *__base, size_t __nmemb, size_t __size,
+	int (*__compare)(void const *, void const *));
+
+extern void qsort(
+	void *__base, size_t __nmemb, size_t __size,
+	int (*__compare)(void const *, void const *));
 
 #ifdef __cplusplus
 }
