@@ -4,12 +4,7 @@ project(FxLibc VERSION 1.4.3 LANGUAGES C ASM)
 set(CMAKE_INSTALL_MESSAGE LAZY)
 
 # Options
-
 # * -DFXLIBC_TARGET=<vhex-sh, vhex-x86, casiowin-fx, casiowin-cg, gint>
-# * -DFXLIBC_SHARED=1
-
-option(SHARED "Build a shared library")
-option(STANDARD_NAMESPACE "Use libc.a and put headers in global include folder")
 
 set(TARGET_FOLDERS ${FXLIBC_TARGET})
 # Install paths
