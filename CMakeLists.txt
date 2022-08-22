@@ -145,6 +145,8 @@ set(SOURCES
   src/stdio/snprintf.c
   src/stdio/sprintf.c
   src/stdio/streams.c
+  src/stdio/tmpfile.c
+  src/stdio/tmpnam.c
   src/stdio/ungetc.c
   src/stdio/vasprintf.c
   src/stdio/vdprintf.c
@@ -162,6 +164,7 @@ set(SOURCES
   src/stdlib/calloc.c
   src/stdlib/div.c
   src/stdlib/exit.c
+  src/stdlib/getenv.c
   src/stdlib/labs.c
   src/stdlib/ldiv.c
   src/stdlib/llabs.c
@@ -177,6 +180,7 @@ set(SOURCES
   src/stdlib/strtoll.c
   src/stdlib/strtoul.c
   src/stdlib/strtoull.c
+  src/stdlib/system.c
   # string
   src/string/memchr.c
   src/string/memcmp.c
