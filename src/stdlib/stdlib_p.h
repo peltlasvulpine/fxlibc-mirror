@@ -3,6 +3,7 @@
 
 #include <stdlib.h>
 #include <stdbool.h>
+#include "../stdio/stdio_p.h"
 
 /*
 ** Parse an integer from a string. This is the base function for strtol,
@@ -23,8 +24,7 @@
 ** expensive.
 */
 int __strto_int(
-	char const * restrict __ptr,
-	char ** restrict __endptr,
+	struct __scanf_input *__input,
 	int __base,
 	long *__outl,
 	long long *__outll,
@@ -39,10 +39,9 @@ int __strto_int(
 ** and outl is set.
 */
 int __strto_fp(
-   char const * restrict __ptr,
-   char ** restrict __endptr,
-   double *__out,
-   float *__outf,
-   long double *__outl);
+	struct __scanf_input *__input,
+	double *__out,
+	float *__outf,
+	long double *__outl);
 
 #endif /*__STDLIB_P_H__*/
