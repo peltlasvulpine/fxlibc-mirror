@@ -112,6 +112,7 @@ set(SOURCES
   src/stdio/fgetc.c
   src/stdio/fgetpos.c
   src/stdio/fgets.c
+  src/stdio/fileno.c
   src/stdio/fileutil.c
   src/stdio/fopen.c
   src/stdio/fprintf.c

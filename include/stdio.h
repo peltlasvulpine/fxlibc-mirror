@@ -187,6 +187,7 @@ extern void setbuf(FILE * __restrict__ __fp, char * __restrict__ __buf);
 extern int setvbuf(FILE * __restrict__ __fp, char * __restrict__ __buf,
 	int __mode, size_t __size);
 
+/* Return the file descriptor associated with __fp. */
 extern int fileno(FILE *__fp);
 
 /*

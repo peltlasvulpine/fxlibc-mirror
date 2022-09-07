@@ -99,6 +99,7 @@ TEST:       Function/symbol/macro needs to be tested
      7.19.5.4  freopen                       -
      7.19.5.5  setbuf                        -
      7.19.5.6  setvbuf                       -
+     (EXT)     fileno                        -
 
      7.19.6.1  fprintf                       -
      7.19.6.2  fscanf                        TODO
