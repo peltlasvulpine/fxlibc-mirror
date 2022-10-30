@@ -225,6 +225,9 @@ TEST:       Function/symbol/macro needs to be tested
 
 7.25 <wctype.h>                              TODO (not a priority)
 
+(EXT) <alloca.h>
+     (EXT)     alloca                        -
+
 # Supporting locales
 
 What if we wanted to support more locales?
