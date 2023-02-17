@@ -1,4 +1,4 @@
-#include "stdlib_p.h"
+#include <fxlibc/stdlib_p.h>
 #include <errno.h>
 
 long int strtol(char const * restrict ptr, char ** restrict endptr, int base)

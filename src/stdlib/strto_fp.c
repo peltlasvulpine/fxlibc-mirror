@@ -1,4 +1,4 @@
-#include "stdlib_p.h"
+#include <fxlibc/stdlib_p.h>
 #include <stdlib.h>
 #include <stdbool.h>
 
@@ -126,6 +126,8 @@ static bool expect(struct __scanf_input *input, char const *sequence)
 int __strto_fp(struct __scanf_input *input, double *out, float *outf,
 	long double *outl)
 {
+	input->currentlength = 0;
+
 	/* Skip initial whitespace */
 	while(isspace(__scanf_peek(input))) __scanf_in(input);
 

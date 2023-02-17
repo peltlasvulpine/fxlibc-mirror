@@ -1,4 +1,4 @@
-#include "stdlib_p.h"
+#include <fxlibc/stdlib_p.h>
 #include <errno.h>
 
 double strtod(char const * restrict ptr, char ** restrict endptr)

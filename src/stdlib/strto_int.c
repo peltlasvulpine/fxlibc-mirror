@@ -1,12 +1,16 @@
-#include "stdlib_p.h"
+#include <fxlibc/stdlib_p.h>
 #include <stdlib.h>
 #include <ctype.h>
 #include <errno.h>
 #include <limits.h>
+#include <stdbool.h>
 
 int __strto_int(struct __scanf_input *input, int base, long *outl,
 	long long *outll, bool use_unsigned)
 {
+	input->currentlength = 0;
+
+
 	/* Skip initial whitespace */
 	while(isspace(__scanf_peek(input))) __scanf_in(input);
 

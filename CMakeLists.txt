@@ -124,6 +124,7 @@ set(SOURCES
   src/stdio/fputs.c
   src/stdio/fread.c
   src/stdio/freopen.c
+  src/stdio/fscanf.c
   src/stdio/fseek.c
   src/stdio/fsetpos.c
   src/stdio/ftell.c
@@ -145,19 +146,24 @@ set(SOURCES
   src/stdio/puts.c
   src/stdio/remove.c
   src/stdio/rewind.c
+  src/stdio/scanf.c
   src/stdio/scanf/scan.c
   src/stdio/setbuf.c
   src/stdio/setvbuf.c
   src/stdio/snprintf.c
   src/stdio/sprintf.c
+  src/stdio/sscanf.c
   src/stdio/streams.c
   src/stdio/ungetc.c
   src/stdio/vasprintf.c
   src/stdio/vdprintf.c
   src/stdio/vfprintf.c
+  src/stdio/vfscanf.c
   src/stdio/vprintf.c
+  src/stdio/vscanf.c
   src/stdio/vsnprintf.c
   src/stdio/vsprintf.c
+  src/stdio/vsscanf.c
   # stdlib
   src/stdlib/abort.c
   src/stdlib/abs.c
