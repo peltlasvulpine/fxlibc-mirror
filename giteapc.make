@@ -1,4 +1,4 @@
-# giteapc: version=1 depends=Lephenixnoir/sh-elf-gcc,Lephenixnoir/OpenLibm
+# giteapc: version=1 depends=Heath123/sh-elf-gcc,Heath123/OpenLibm
 
 -include giteapc-config.make
 
