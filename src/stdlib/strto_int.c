@@ -1,9 +1,8 @@
-#include <fxlibc/stdlib_p.h>
+#include "stdlib_p.h"
 #include <stdlib.h>
 #include <ctype.h>
 #include <errno.h>
 #include <limits.h>
-#include <stdbool.h>
 
 int __strto_int(struct __scanf_input *input, int base, long *outl,
 	long long *outll, bool use_unsigned)

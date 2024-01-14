@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include <fxlibc/scanf.h>
+#include "stdio_p.h"
 
 int vscanf(char const * restrict fmt, va_list args)
 {

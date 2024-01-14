@@ -1,11 +1,5 @@
-#ifndef __SCANF_H__
-# define __SCANF_H__
-
-
-#ifdef __cplusplus
-extern "C" {
-#endif
-
+#ifndef __STDIO_P_H__
+# define __STDIO_P_H__
 
 #include <stdio.h>
 #include <stdbool.h>
@@ -69,11 +63,4 @@ static inline int __scanf_peek(struct __scanf_input *__in)
 /* Close the input by unsending the buffer once finished. */
 void __scanf_end(struct __scanf_input *__in);
 
-
-
-#ifdef __cplusplus
-}
-#endif
-
-
-#endif /* __SCANF_H__ */
+#endif /* __STDIO_P_H__ */

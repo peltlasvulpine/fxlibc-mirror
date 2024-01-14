@@ -1,7 +1,7 @@
+#include "../stdio_p.h"
+#include "../../stdlib/stdlib_p.h"
 #include <stdio.h>
 #include <ctype.h>
-#include <fxlibc/scanf.h>
-#include <fxlibc/stdlib_p.h>
 #include <stdbool.h>
 
 void __scanf_start(struct __scanf_input *in)

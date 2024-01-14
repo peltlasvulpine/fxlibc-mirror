@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include <fxlibc/scanf.h>
+#include "stdio_p.h"
 
 int fscanf(FILE * restrict fp, char const * restrict fmt, ...)
 {

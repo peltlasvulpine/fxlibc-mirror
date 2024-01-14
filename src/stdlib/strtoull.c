@@ -1,4 +1,4 @@
-#include <fxlibc/stdlib_p.h>
+#include "stdlib_p.h"
 #include <errno.h>
 
 unsigned long long int strtoull(char const * restrict ptr,
