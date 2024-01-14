@@ -231,10 +231,6 @@ int __scanf(
 	/* Number of successful assignments */
 	int validrets = 0;
 
-	__scanf_start( in );
-
-	// TODO: No __scanf_end() in any of the "return validrets"!!
-
 	for(int pos = 0; format[pos]; pos++) {
 		if(format[pos] == ' ') {
 			__skip_spaces(in);
@@ -366,6 +362,5 @@ int __scanf(
 		}
 	}
 
-	__scanf_end( in );
 	return validrets;
 }

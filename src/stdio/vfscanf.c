@@ -7,5 +7,8 @@ int vfscanf(FILE * restrict fp, char const * restrict fmt, va_list args)
 		.fp = fp,
 	};
 
-	return __scanf(&in, fmt, &args);
+	__scanf_start(&in);
+	int rc = __scanf(&in, fmt, &args);
+	__scanf_end(&in);
+	return rc;
 }
