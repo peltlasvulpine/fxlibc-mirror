@@ -102,19 +102,19 @@ TEST:       Function/symbol/macro needs to be tested
      (EXT)     fileno                        -
 
      7.19.6.1  fprintf                       -
-     7.19.6.2  fscanf                        TODO
+     7.19.6.2  fscanf                        TEST
      7.19.6.3  printf                        -
-     7.19.6.4  scanf                         TODO
+     7.19.6.4  scanf                         TEST
      7.19.6.5  snprintf                      -
      7.19.6.6  sprintf                       -
-     7.19.6.7  sscanf                        TODO
+     7.19.6.7  sscanf                        TEST
      7.19.6.8  vfprintf                      -
-     7.19.6.9  vfscanf                       TODO
+     7.19.6.9  vfscanf                       TEST
      7.19.6.10 vprintf                       -
-     7.19.6.11 vscanf                        TODO
+     7.19.6.11 vscanf                        TEST
      7.19.6.12 vsnprintf                     -
      7.19.6.13 vsprintf                      -
-     7.19.6.14 vsscanf                       TODO
+     7.19.6.14 vsscanf                       TEST
      (EXT)     asprintf                      -
      (EXT)     vasprintf                     -
      (EXT)     dprintf                       -
