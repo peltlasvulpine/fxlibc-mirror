@@ -5,20 +5,19 @@
 #include <limits.h>
 
 int __strto_int(struct __scanf_input *input, int base, long *outl,
-	long long *outll, bool use_unsigned)
+	long long *outll, bool use_unsigned, int N)
 {
-	input->currentlength = 0;
-
-
 	/* Skip initial whitespace */
 	while(isspace(__scanf_peek(input))) __scanf_in(input);
+
+	if(N <= 0)
+		return EOF;
 
 	/* Accept a sign character */
 	bool negative = false;
 	int sign = __scanf_peek(input);
-	if(sign == EOF) return EOF;
 	if(sign == '-') negative = true;
-	if(sign == '-' || sign == '+') __scanf_in(input);
+	if(sign == '-' || sign == '+') __scanf_in_limit(input, &N);
 
 	/* Use unsigned variables as only these have defined overflow */
 	unsigned long xl = 0;
@@ -29,10 +28,10 @@ int __strto_int(struct __scanf_input *input, int base, long *outl,
 
 	/* Read prefixes and determine base */
 	if(__scanf_peek(input) == '0') {
-		__scanf_in(input);
+		__scanf_in_limit(input, &N);
 		if((base == 0 || base == 16) &&
 		   tolower(__scanf_peek(input)) == 'x') {
-			__scanf_in(input);
+			__scanf_in_limit(input, &N);
 			base = 16;
 		}
 		/* If we don't consume the x then count the 0 as a digit */
@@ -40,13 +39,13 @@ int __strto_int(struct __scanf_input *input, int base, long *outl,
 		if(base == 0)
 			base = 8;
 	}
-	else if(__scanf_peek(input) == EOF)
+	if(!valid && (N <= 0 || __scanf_peek(input) == EOF))
 		return EOF;
 	if(base == 0)
 		base = 10;
 
 	/* Read digits */
-	while(1) {
+	while(N > 0) {
 		int v = -1;
 		int c = __scanf_peek(input);
 		if(isdigit(c)) v = c - '0';
@@ -71,7 +70,7 @@ int __strto_int(struct __scanf_input *input, int base, long *outl,
 				errno_value = ERANGE;
 		}
 
-		__scanf_in(input);
+		__scanf_in_limit(input, &N);
 	}
 
 	/* Handle sign and range */

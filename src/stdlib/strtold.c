@@ -7,9 +7,9 @@ long double strtold(char const * restrict ptr, char ** restrict endptr)
 	if(endptr)
 		*endptr = (char *)ptr;
 
-	struct __scanf_input in = { .str = ptr, .fp = NULL, .readmaxlength = -1 };
+	struct __scanf_input in = { .str = ptr, .fp = NULL };
 	__scanf_start(&in);
-	int err = __strto_fp(&in, NULL, NULL, &ld);
+	int err = __strto_fp(&in, NULL, NULL, &ld, INT_MAX);
 	__scanf_end(&in);
 
 	if(err != 0)

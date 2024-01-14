@@ -8,9 +8,9 @@ long long int strtoll(char const * restrict ptr, char ** restrict endptr,
 	if(endptr)
 		*endptr = (char *)ptr;
 
-	struct __scanf_input in = { .str = ptr, .fp = NULL, .readmaxlength = -1 };
+	struct __scanf_input in = { .str = ptr, .fp = NULL };
 	__scanf_start(&in);
-	int err = __strto_int(&in, base, NULL, &n, false);
+	int err = __strto_int(&in, base, NULL, &n, false, INT_MAX);
 	__scanf_end(&in);
 
 	if(err != 0)

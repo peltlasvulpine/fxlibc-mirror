@@ -38,8 +38,8 @@
 ** -> In hexadecimal notation, we read as many bits as the mantissa of a long
 **    double, then later multiply by a power of 2. There are no approximations.
 */
-static bool parse_digits(struct __scanf_input *input,
-	SIGNIFICAND_TYPE *digits, long *exponent, bool hexadecimal)
+static int parse_digits(struct __scanf_input *input,
+	SIGNIFICAND_TYPE *digits, long *exponent, bool hexadecimal, int *N)
 {
 	bool dot_found = false;
 	int digits_found=0, c=0;
@@ -53,12 +53,14 @@ static bool parse_digits(struct __scanf_input *input,
 	int dot_character = '.';
 	int exp_character = (hexadecimal ? 'p' : 'e');
 
-	for(int i = 0; true; i++) {
+	for(int i = 0; *N >= 0; i++) {
 		c = __scanf_peek(input);
+		if(i == 0 && c == EOF)
+			return EOF;
 		if(!(isdigit(c) ||
 		    (hexadecimal && isxdigit(c)) ||
 		    (c == dot_character && !dot_found))) break;
-		__scanf_in(input);
+		__scanf_in_limit(input, N);
 
 		if(c == dot_character) {
 			dot_found = true;
@@ -102,9 +104,10 @@ static bool parse_digits(struct __scanf_input *input,
 		   set correctly */
 		struct __scanf_input backup = *input;
 
-		__scanf_in(input);
+		__scanf_in_limit(input, N);
 		long e = 0;
-		if(__strto_int(input, 10, &e, NULL, false) == 0)
+		// TODO: strto_fp: Pass limit to __strto_int
+		if(__strto_int(input, 10, &e, NULL, false, *N) == 0)
 			*exponent += e;
 		else
 			*input = backup;
@@ -124,18 +127,21 @@ static bool expect(struct __scanf_input *input, char const *sequence)
 }
 
 int __strto_fp(struct __scanf_input *input, double *out, float *outf,
-	long double *outl)
+	long double *outl, int N)
 {
-	input->currentlength = 0;
-
 	/* Skip initial whitespace */
 	while(isspace(__scanf_peek(input))) __scanf_in(input);
+
+	// TODO: strto_fp() doesn't support size limits well, affecting %5f etc.
+
+	if(N <= 0)
+		return EOF;
 
 	/* Read optional sign */
 	bool negative = false;
 	int sign = __scanf_peek(input);
 	if(sign == '-') negative = true;
-	if(sign == '-' || sign == '+') __scanf_in(input);
+	if(sign == '-' || sign == '+') __scanf_in_limit(input, &N);
 
 	int errno_value = 0;
 	bool valid = false;
@@ -156,8 +162,10 @@ int __strto_fp(struct __scanf_input *input, double *out, float *outf,
 
 		if(__scanf_peek(input) == '(') {
 			while(i < 31) {
-				int c = __scanf_in(input);
+				int c = __scanf_in_limit(input, &N);
 				if(c == ')') break;
+				if(c == EOF || N <= 0)
+					return EOF;
 				arg[i++] = c;
 			}
 			arg[i] = 0;
@@ -179,6 +187,9 @@ int __strto_fp(struct __scanf_input *input, double *out, float *outf,
 		if(outl) *outl = __builtin_infl();
 		valid = true;
 	}
+	else if(__scanf_peek(input) == EOF) {
+		return EOF;
+	}
 	else {
 		SIGNIFICAND_TYPE digits = 0;
 		long e = 0;
@@ -187,9 +198,9 @@ int __strto_fp(struct __scanf_input *input, double *out, float *outf,
 		   not 0x isn't a problem. */
 		bool hexa = false;
 		if(__scanf_peek(input) == '0') {
-			__scanf_in(input);
+			__scanf_in_limit(input, &N);
 			if(tolower(__scanf_peek(input)) == 'x') {
-				__scanf_in(input);
+				__scanf_in_limit(input, &N);
 				hexa = true;
 			}
 			/* Count the 0 as a digit */
@@ -197,13 +208,19 @@ int __strto_fp(struct __scanf_input *input, double *out, float *outf,
 		}
 
 		if(hexa) {
-			valid |= parse_digits(input, &digits, &e, true);
+			int rc = parse_digits(input, &digits, &e, true, &N);
+			if(!valid && rc == EOF)
+				return EOF;
+			valid |= rc;
 			if(out)  *out  = (double)digits * exp2(e);
 			if(outf) *outf = (float)digits * exp2f(e);
 			if(outl) *outl = (long double)digits * exp2l(e);
 		}
 		else {
-			valid |= parse_digits(input, &digits, &e, false);
+			int rc = parse_digits(input, &digits, &e, false, &N);
+			if(!valid && rc == EOF)
+				return EOF;
+			valid |= rc;
 			if(out)  *out  = (double)digits * pow(10, e);
 			if(outf) *outf = (float)digits * powf(10, e);
 			if(outl) *outl = (long double)digits * powl(10, e);

@@ -7,15 +7,9 @@ long int strtol(char const * restrict ptr, char ** restrict endptr, int base)
 	if(endptr)
 		*endptr = (char *)ptr;
 
-	struct __scanf_input in = {
-		.str = ptr,
-		.fp = NULL,
-		.readmaxlength = -1,
-		.currentlength = 0,
-		.readsofar = 0,
-	};
+	struct __scanf_input in = { .str = ptr, .fp = NULL };
 	__scanf_start(&in);
-	int err = __strto_int(&in, base, &n, NULL, false);
+	int err = __strto_int(&in, base, &n, NULL, false, INT_MAX);
 	__scanf_end(&in);
 
 	if(err != 0)

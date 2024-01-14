@@ -269,12 +269,11 @@ int __scanf(
 		// we will have to manage a given format
 		else if( format[pos] == '%' ) {
 		
-			in->readmaxlength = -1;
+			in->readmaxlength = INT_MAX;
 			// main loop
 			loopagain:	
 			
 			pos++;
-			in->currentlength = 0;
 
 			switch( format[pos] ) {
 				// we need to decrypt the corresponding scanf set of character
@@ -286,7 +285,7 @@ int __scanf(
 					// we need to assign the read char to the corresponding pointer 
 					if (!skip) {
 						char *c = (char *) va_arg( *args, char* );
-						if (in->readmaxlength==(unsigned int)-1) {
+						if (in->readmaxlength==INT_MAX) {
 							for(;;) {
 								temp = __scanf_peek( in );
 								if (temp==EOF) return EOF;
@@ -332,7 +331,7 @@ int __scanf(
 
 					else
 					{
-						if (in->readmaxlength==(unsigned int)-1) {
+						if (in->readmaxlength==INT_MAX) {
 							for(;;)	{
 								temp = __scanf_peek( in );
 								if (temp==EOF) return EOF;
@@ -433,16 +432,7 @@ int __scanf(
 					break;
 				}
 
-				case '0':
-				case '1':
-				case '2':
-				case '3':
-				case '4':
-				case '5':
-				case '6':
-				case '7':
-				case '8':
-				case '9': {
+				case '0' ... '9': {
 					user_length = user_length * 10 + (int) ( format[pos] - '0' );
 					in->readmaxlength = user_length;
 					goto loopagain;
@@ -462,7 +452,8 @@ int __scanf(
 					bool use_unsigned = (f == 'o' || f == 'x' || f == 'X');
 
 					long long int temp;
-					err = __strto_int(in, base, NULL, &temp, use_unsigned);
+					err = __strto_int(in, base, NULL, &temp, use_unsigned,
+						in->readmaxlength);
 					if (err == EOF && validrets == 0) return EOF;
 					if (err != 0) return validrets;
 					if (skip) __scanf_store_i( temp, MODSKIP, args );
@@ -482,7 +473,8 @@ int __scanf(
 					// read a double from the current input stream
 					// and store in the corresponding arg as a char by reference
 					long double temp;
-					err = __strto_fp( in, NULL, NULL, &temp );
+					err = __strto_fp( in, NULL, NULL, &temp,
+						in->readmaxlength);
 					if (err == EOF && validrets == 0) return EOF;
 					if (err != 0) return validrets;
 					if (skip) __scanf_store_d( temp, MODSKIP, args );
@@ -495,9 +487,11 @@ int __scanf(
 					long int temp;
 					if (!skip) {
 						void *p = (void *) va_arg( *args, void** );			// get the adress of the target pointer (void**)
-						err = __strto_int( in, 0, p, NULL, true );
+						err = __strto_int( in, 0, p, NULL, true,
+							in->readmaxlength);
 					}
-					else err = __strto_int( in, 0, &temp, NULL, true );
+					else err = __strto_int( in, 0, &temp, NULL, true,
+						in->readmaxlength);
 					if (err == 0) validrets++;
 					else return validrets;
 					skip = false;
@@ -508,7 +502,7 @@ int __scanf(
 					int temp;
 					if (!skip) {
 						char *c = (char *) va_arg( *args, char* );
-						if (in->readmaxlength==(unsigned int)-1) {
+						if (in->readmaxlength==INT_MAX) {
 							temp = __scanf_peek( in );
 							if (temp==EOF) return EOF;
 							else *c = __scanf_in( in );
@@ -522,7 +516,7 @@ int __scanf(
 						}
 					}
 					else {
-						if (in->readmaxlength==(unsigned int)-1) {
+						if (in->readmaxlength==INT_MAX) {
 							temp = __scanf_peek( in );
 							if (temp==EOF) return EOF;
 							else {
@@ -552,7 +546,7 @@ int __scanf(
 					__purge_space( in );
 					if (!skip)	{
 						char *c = (char *) va_arg( *args, char* );
-						if (in->readmaxlength==(unsigned int)-1) {
+						if (in->readmaxlength==INT_MAX) {
 							loopstring:
 							temp = __scanf_peek( in );
 							if (temp==EOF && curstrlength==0) return validrets;
@@ -582,7 +576,7 @@ int __scanf(
 						}
 					}
 					else {
-						if (in->readmaxlength==(unsigned int)-1) {
+						if (in->readmaxlength==INT_MAX) {
 							loopstringskip:
 							temp = __scanf_peek( in );
 							if (temp==EOF && curstrlength==0) return validrets;
