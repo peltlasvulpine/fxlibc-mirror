@@ -13,7 +13,7 @@ float strtof(char const * restrict ptr, char ** restrict endptr)
 	__scanf_end(&in);
 
 	if(err != 0)
-		errno = err;
+		errno = (err == EOF) ? EINVAL : err;
 	if(err != EINVAL && endptr)
 		*endptr = (char *)in.str;
 	return f;

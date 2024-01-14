@@ -14,7 +14,7 @@ unsigned long long int strtoull(char const * restrict ptr,
 	__scanf_end(&in);
 
 	if(err != 0)
-		errno = err;
+		errno = (err == EOF) ? EINVAL : err;
 	if(err != EINVAL && endptr)
 		*endptr = (char *)in.str;
 	return n;

@@ -16,6 +16,7 @@ int __strto_int(struct __scanf_input *input, int base, long *outl,
 	/* Accept a sign character */
 	bool negative = false;
 	int sign = __scanf_peek(input);
+	if(sign == EOF) return EOF;
 	if(sign == '-') negative = true;
 	if(sign == '-' || sign == '+') __scanf_in(input);
 
@@ -39,6 +40,8 @@ int __strto_int(struct __scanf_input *input, int base, long *outl,
 		if(base == 0)
 			base = 8;
 	}
+	else if(__scanf_peek(input) == EOF)
+		return EOF;
 	if(base == 0)
 		base = 10;
 

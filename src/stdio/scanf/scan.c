@@ -449,65 +449,26 @@ int __scanf(
 					break;
 				}
 
-				case 'd': {
-					// read a long int (in base 10 - decimal) from the current input stream
-					// and store in the corresponding arg as a char by reference
-					long long int temp;
-					err = __strto_int( in, 10, NULL, &temp, false );	// base is 10 as for strtol
-					if (err != 0)	return validrets;
-					if (skip) __scanf_store_i( temp, MODSKIP, args );
-					else __scanf_store_i( temp, MOD, args );
-					validrets++;
-					break;	
-				}
-
-				case 'i': {
-					// read a signed int (base to be defined at read) from the current input stream
-					// and store in the corresponding arg as a char by reference
-					long long int temp;
-					err = __strto_int( in, 0, NULL, &temp, false );	// base is 0 as for strtol
-					if (err != 0)	return validrets;
-					if (skip) __scanf_store_i( temp, MODSKIP, args );
-					else __scanf_store_i( temp, MOD, args );
-					validrets++;
-					break;	
-				}
-
-				case 'u': {
-					// read a unsigned int (in base 10 - decimal) from the current input stream
-					// and store in the corresponding arg as a char by reference
-					long long int temp;
-					err = __strto_int( in, 10, NULL, &temp, false );	// base is 10 as for strtol - use_unsigned must be false (validated with glibc6.2 behaviour)
-					if (err != 0)	return validrets;
-					if (skip) __scanf_store_i( temp, MODSKIP, args );
-					else __scanf_store_i( temp, MOD, args );
-					validrets++;
-					break;	
-				}
-
-				case 'o': {
-					// read a unsigned int (in base 8 - octal) from the current input stream
-					// and store in the corresponding arg as a char by reference
-					long long int temp;
-					err = __strto_int( in, 8, NULL, &temp, true );	// base is 8 as for strtol
-					if (err != 0)	return validrets;
-					if (skip) __scanf_store_i( temp, MODSKIP, args );
-					else __scanf_store_i( temp, MOD, args );
-					validrets++;
-					break;	
-				}
-
+				case 'd':
+				case 'i':
+				case 'o':
+				case 'u':
 				case 'x':
 				case 'X': {
-					// read a unsigned int (in base 16 - hexadecimal) from the current input stream
-					// and store in the corresponding arg as a char by reference
+					int f = format[pos];
+					int base = (f == 'd' || f == 'u') ? 10 :
+					           (f == 'o') ? 8:
+					           (f == 'x' || f == 'X') ? 16 : 0;
+					bool use_unsigned = (f == 'o' || f == 'x' || f == 'X');
+
 					long long int temp;
-					err = __strto_int( in, 16, NULL, &temp, true );	// base is 16 as for strtol
-					if (err != 0)	return validrets;
+					err = __strto_int(in, base, NULL, &temp, use_unsigned);
+					if (err == EOF && validrets == 0) return EOF;
+					if (err != 0) return validrets;
 					if (skip) __scanf_store_i( temp, MODSKIP, args );
 					else __scanf_store_i( temp, MOD, args );
 					validrets++;
-					break;	
+					break;
 				}
 
 				case 'a':
@@ -522,7 +483,8 @@ int __scanf(
 					// and store in the corresponding arg as a char by reference
 					long double temp;
 					err = __strto_fp( in, NULL, NULL, &temp );
-					if (err != 0)	return validrets;
+					if (err == EOF && validrets == 0) return EOF;
+					if (err != 0) return validrets;
 					if (skip) __scanf_store_d( temp, MODSKIP, args );
 					else __scanf_store_d( temp, MOD, args );
 					validrets++;
