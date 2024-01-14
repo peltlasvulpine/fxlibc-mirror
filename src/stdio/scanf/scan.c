@@ -6,12 +6,11 @@
 
 void __scanf_start(struct __scanf_input *in)
 {
-
     if(in->fp)
         in->buffer = fgetc(in->fp);
     else {
         in->buffer = (*in->str ? *in->str : EOF);
-        in->str += (in->buffer != 0);
+        in->str += (in->buffer != EOF);
     }
 }
 
@@ -286,7 +285,7 @@ int __scanf(
 					// we need to assign the read char to the corresponding pointer 
 					if (!skip) {
 						char *c = (char *) va_arg( *args, char* );
-						if (in->readmaxlength==-1) {
+						if (in->readmaxlength==(unsigned int)-1) {
 							for(;;) {
 								temp = __scanf_peek( in );
 								if (temp==EOF) return EOF;
@@ -305,7 +304,7 @@ int __scanf(
 							}
 						}
 						else {
-							for(int u=0; u<in->readmaxlength; u++) {
+							for(unsigned int u=0; u<in->readmaxlength; u++) {
 								temp = __scanf_peek( in );
 								if (temp==EOF) return EOF;
 								else if (__is_allowed( temp ))	{
@@ -332,7 +331,7 @@ int __scanf(
 
 					else
 					{
-						if (in->readmaxlength==-1) {
+						if (in->readmaxlength==(unsigned int)-1) {
 							for(;;)	{
 								temp = __scanf_peek( in );
 								if (temp==EOF) return EOF;
@@ -345,7 +344,7 @@ int __scanf(
 							}
 						}
 						else {
-							for(int u=0; u<in->readmaxlength; u++) {
+							for(unsigned int u=0; u<in->readmaxlength; u++) {
 								temp = __scanf_peek( in );
 								if (temp==EOF) return EOF;
 								else if (__is_allowed( temp )) __scanf_in( in );
@@ -546,13 +545,13 @@ int __scanf(
 					char temp;
 					if (!skip) {
 						char *c = (char *) va_arg( *args, char* );
-						if (in->readmaxlength==-1) {
+						if (in->readmaxlength==(unsigned int)-1) {
 							temp = __scanf_peek( in );
 							if (temp==EOF) return EOF;
 							else *c = __scanf_in( in );
 						}
 						else {
-							for( int u = 0; u < in->readmaxlength; u++ ) {
+							for( unsigned int u = 0; u < in->readmaxlength; u++ ) {
 								temp = __scanf_peek( in );
 								if (temp==EOF) return EOF;
 								else *c++ = __scanf_in( in );
@@ -560,7 +559,7 @@ int __scanf(
 						}
 					}
 					else {
-						if (in->readmaxlength==-1) {
+						if (in->readmaxlength==(unsigned int)-1) {
 							temp = __scanf_peek( in );
 							if (temp==EOF) return EOF;
 							else {
@@ -569,7 +568,7 @@ int __scanf(
 							} 
 						}
 						else {
-							for( int u = 0; u < in->readmaxlength; u++ ) {
+							for( unsigned int u = 0; u < in->readmaxlength; u++ ) {
 								temp = __scanf_peek( in );
 								if (temp==EOF) return EOF;
 								else __scanf_in( in );
@@ -590,7 +589,7 @@ int __scanf(
 					__purge_space( in );
 					if (!skip)	{
 						char *c = (char *) va_arg( *args, char* );
-						if (in->readmaxlength==-1) {
+						if (in->readmaxlength==(unsigned int)-1) {
 							loopstring:
 							temp = __scanf_peek( in );
 							if (temp==EOF && curstrlength==0) return validrets;
@@ -605,7 +604,7 @@ int __scanf(
 							}
 						}
 						else {
-							for( int u = 0; u < in->readmaxlength; u++ ) {
+							for( unsigned int u = 0; u < in->readmaxlength; u++ ) {
 								temp = __scanf_peek( in );					
 								if (temp==EOF && curstrlength==0) return validrets;
 								if (isspace(temp) || ( (temp==EOF && curstrlength!=0) )) {
@@ -620,7 +619,7 @@ int __scanf(
 						}
 					}
 					else {
-						if (in->readmaxlength==-1) {
+						if (in->readmaxlength==(unsigned int)-1) {
 							loopstringskip:
 							temp = __scanf_peek( in );
 							if (temp==EOF && curstrlength==0) return validrets;
@@ -632,7 +631,7 @@ int __scanf(
 							}
 						}
 						else {
-							for( int u = 0; u < in->readmaxlength; u++ ) {
+							for( unsigned int u = 0; u < in->readmaxlength; u++ ) {
 								temp = __scanf_peek( in );							
 								if (temp==EOF && curstrlength==0) return validrets;
 								if (isspace(temp) || ( (temp==EOF && curstrlength!=0) )) goto loopstringendskip;

@@ -19,7 +19,7 @@ struct __scanf_input {
 	FILE *fp;
 
 	// max char to read from the input stream as per user length modifier
-	int readmaxlength;
+	unsigned int readmaxlength;
 	int currentlength;
 
 	// total number of char read so far in the current call of a XYscanf() function (to return a %n when required)
@@ -55,9 +55,8 @@ static inline int __scanf_in(struct __scanf_input *__in)
 /* Peek the next byte without advancing. */
 static inline int __scanf_peek(struct __scanf_input *__in)
 {
-	if (__in->readmaxlength==-1 || __in->currentlength<__in->readmaxlength )
-		return __in->buffer;
-	else return 0;
+	return ((unsigned)__in->currentlength < __in->readmaxlength)
+		? __in->buffer : EOF;
 }
 
 /* Close the input by unsending the buffer once finished. */

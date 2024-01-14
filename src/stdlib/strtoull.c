@@ -8,7 +8,7 @@ unsigned long long int strtoull(char const * restrict ptr,
 	if(endptr)
 		*endptr = (char *)ptr;
 
-	struct __scanf_input in = { .str = ptr, .fp = NULL };
+	struct __scanf_input in = { .str = ptr, .fp = NULL, .readmaxlength = -1 };
 	__scanf_start(&in);
 	int err = __strto_int(&in, base, NULL, (long long *)&n, true);
 	__scanf_end(&in);
