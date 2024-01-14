@@ -18,15 +18,12 @@ struct __scanf_input {
 	char const * __restrict__ str;
 	FILE *fp;
 
-	// max char to read from the input stream as per user length modifier
-	unsigned int readmaxlength;
-
-	// total number of char read so far in the current call of a XYscanf() function (to return a %n when required)
-	int readsofar;
-
+	/* Single-character lookahead buffer */
 	int buffer;
-};
 
+	/* Total numbers of bytes read in a scall to *scanf() */
+	int bytes_read;
+};
 
 /* Generic formatted scaning. */
 extern int __scanf(
@@ -46,7 +43,7 @@ static inline int __scanf_in(struct __scanf_input *__in)
 {
 	int c = __in->buffer;
 	__in->buffer = __scanf_fetch(__in);
-	__in->readsofar++;
+	__in->bytes_read++;
 	return c;
 }
 
