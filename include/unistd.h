@@ -45,6 +45,10 @@ extern char *getcwd(char *__buf, size_t __size);
 
 extern int chdir(char const *__path);
 
+/* Exit immediately, bypassing exit handlers or signal handlers. */
+__attribute__((noreturn))
+extern void _exit(int __status);
+
 
 /* Kernel-style functions supported only by Vhex. */
 

@@ -1,0 +1,4 @@
+#include <unistd.h>
+
+/* Exit immediately, bypassing exit handlers or signal handlers. */
+void _exit(int status) __attribute__((alias("_Exit")));
