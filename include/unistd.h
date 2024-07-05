@@ -45,14 +45,16 @@ extern char *getcwd(char *__buf, size_t __size);
 
 extern int chdir(char const *__path);
 
+extern int isatty(int __fd);
+
+extern int dup(int __fd);
+
 /* Exit immediately, bypassing exit handlers or signal handlers. */
 __attribute__((noreturn))
 extern void _exit(int __status);
 
 
 /* Kernel-style functions supported only by Vhex. */
-
-#ifdef __SUPPORT_VHEX_KERNEL
 
 //---
 // Process part
@@ -85,8 +87,6 @@ extern int setpgid(pid_t __pid, pid_t __pgid);
 
 /* Get the value of the system variable NAME. */
 extern long int sysconf(int __name);
-
-#endif /*__SUPPORT_VHEX_KERNEL*/
 
 #ifdef __cplusplus
 }

@@ -29,6 +29,12 @@ extern int creat(char const *__path, mode_t __mode);
 /* Open file and return a file descriptor, -1 on error. */
 extern int open(char const *__path, int __flags, ... /* mode_t __mode */);
 
+#define F_DUPFD        0
+#define F_GETFD        1
+#define F_SETFD        2
+
+extern int fcntl(int fd, int op, ...);
+
 #ifdef __cplusplus
 }
 #endif

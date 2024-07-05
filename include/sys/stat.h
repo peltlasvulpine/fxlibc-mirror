@@ -77,6 +77,8 @@ extern int stat(char const * __restrict__ __pathname,
 
 extern int chmod(char const *__pathname, mode_t mode);
 
+extern int fstat(int __fd, struct stat *__buf);
+
 #ifdef __cplusplus
 }
 #endif
