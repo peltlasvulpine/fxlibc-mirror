@@ -269,13 +269,15 @@ endif()
 
 if(gint IN_LIST TARGET_FOLDERS)
   list(APPEND SOURCES
-    # stdlib
-    src/stdlib/target/gint/free.c
-    src/stdlib/target/gint/malloc.c
-    src/stdlib/target/gint/realloc.c
-    # time
-    src/time/target/gint/clock.c
-    src/time/target/gint/time.c)
+    # stdlib HAL
+    src/stdlib/fxlibc_hal_malloc.c
+    src/stdlib/free.c
+    src/stdlib/malloc.c
+    src/stdlib/realloc.c
+    # time HAL
+    src/time/fxlibc_hal_time.c
+    src/time/clock.c
+    src/time/time.c)
 endif()
 
 
