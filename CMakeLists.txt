@@ -60,7 +60,7 @@ if(FXLIBC_PIC)
   add_compile_options(-fpic)
 endif()
 if(FXLIBC_LTO)
-  add_compile_options(-flto)
+  add_compile_options(-flto -ffat-lto-objects)
   # Generate the archive with gcc-ar instead of ar as it will load the LTO
   # plugin which is required to generate a usable archive.
   set(CMAKE_C_ARCHIVE_CREATE "${CMAKE_C_COMPILER_AR} qcs <TARGET> <OBJECTS>")
@@ -157,6 +157,7 @@ set(SOURCES
   src/stdio/rewind.c
   src/stdio/scanf.c
   src/stdio/scanf/scan.c
+  src/stdio/scanf/scan_base.c
   src/stdio/setbuf.c
   src/stdio/setvbuf.c
   src/stdio/snprintf.c

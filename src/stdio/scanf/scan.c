@@ -27,39 +27,6 @@
    - TODO: Maximum field width for floating-point is mostly untested and likely
      has bugs when the field ends in the middle of the number. */
 
-void __scanf_start(struct __scanf_input *in)
-{
-    if(in->fp)
-        in->buffer = fgetc(in->fp);
-    else {
-        in->buffer = (*in->str ? *in->str : EOF);
-        in->str += (in->buffer != EOF);
-    }
-}
-
-int __scanf_fetch(struct __scanf_input *in)
-{
-	if(in->fp)
-		return fgetc(in->fp);
-
-	int c = *in->str;
-	if(c == 0)
-		return EOF;
-	in->str++;
-	return c;
-}
-
-void __scanf_end(struct __scanf_input *in)
-{
-	if(in->buffer == EOF)
-		return;
-
-	if(in->fp)
-		ungetc(in->buffer, in->fp);
-	else
-		in->str--;
-}
-
 static void __skip_spaces(struct __scanf_input *in)
 {
 	while(isspace(__scanf_peek(in)))
