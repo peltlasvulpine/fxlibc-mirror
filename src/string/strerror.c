@@ -23,6 +23,7 @@ static char *errno_strings [] = {
 	[EINTR]       = "Interrupted system call",
 	[EAGAIN]      = "Resource temporarily unavailable",
 	[EIO]         = "Input/output error",
+	[ENODEV]      = "No such device",
 	[ENOMEDIUM]   = "No medium found",
 	[EMEDIUMTYPE] = "Wrong medium type",
 };

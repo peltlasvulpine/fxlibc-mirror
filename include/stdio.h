@@ -183,7 +183,7 @@ extern FILE *freopen(
 /* Use __buf as a buffer (of size BUFSIZ) for access to __fp. */
 extern void setbuf(FILE * __restrict__ __fp, char * __restrict__ __buf);
 
-/* Changer the buffering mode and buffer address for __fp. */
+/* Change the buffering mode and buffer address for __fp. */
 extern int setvbuf(FILE * __restrict__ __fp, char * __restrict__ __buf,
 	int __mode, size_t __size);
 
