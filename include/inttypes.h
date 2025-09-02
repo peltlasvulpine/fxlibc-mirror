@@ -8,8 +8,8 @@ extern "C" {
 #include <stdint.h>
 #include <stdlib.h>
 
-/* Hide by default in C++ (7.8.1§1.182) */
-#if !defined __cplusplus || defined __STDC_FORMAT_MACROS
+/* C99 says to not expose these in C++ unless __STDC_FORMAT_MACROS is defined
+   (7.8.1§1.182). No one does this and C11 removed this recommendation. */
 
 /* Printing signed fixed-width types, decimal */
 
@@ -233,8 +233,6 @@ extern "C" {
 #define SCNuPTR        "u"
 #define SCNxPTR        "x"
 #define SCNXPTR        "X"
-
-#endif /* !defined __cplusplus || defined __STDC_FORMAT_MACROS */
 
 /* Return type of imaxdiv. */
 typedef lldiv_t imaxdiv_t;
