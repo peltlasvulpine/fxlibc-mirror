@@ -11,5 +11,5 @@ size_t fread(void *data, size_t membsize, size_t nmemb, FILE *fp)
 	}
 
 	ssize_t read_size = __fp_fread2(fp, data, request_size, -1);
-	return (read_size < 0) ? 0 : read_size;
+	return (read_size < 0) ? 0 : read_size / membsize;
 }

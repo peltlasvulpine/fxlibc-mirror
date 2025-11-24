@@ -57,5 +57,5 @@ size_t fwrite(void const *data, size_t membsize, size_t nmemb, FILE *fp)
 		}
 	}
 
-	return size_written;
+	return (size_written/membsize);
 }
