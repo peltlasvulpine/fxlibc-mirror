@@ -1,4 +1,5 @@
 #include <fxlibc/printf.h>
+#include <gint/defs/util.h>
 
 /* Fixed-point decimal formatter (extension: %D)
     (0)   Pad with zeros, rather than spaces, on the left
@@ -24,8 +25,12 @@ void __printf_format_D(
 
 	/* Get the digit string */
 	char digits[32];
+	int pure;
 
-	g.content = __printf_digits10(digits, n) + 1;
+	/* Go up to at least one integer place (so for instance on %.2D, we want at
+	   least 3 digits). And an extra + 1 for the dot. */
+	pure = __printf_digits10(digits, n);
+	g.content = max(pure, opt->precision + 1) + 1;
 	__printf_compute_geometry(opt, &g);
 
 	/* Print the result */
@@ -33,10 +38,11 @@ void __printf_format_D(
 	if(g.sign) __printf_out(out, g.sign);
 	__printf_outn(out, '0', g.zeros);
 
+	/* Go from g.content - 1 to 0; but also skip one for the dot */
 	for(int i = g.content - 2; i >= 0; i--)
 	{
 		if(i == opt->precision - 1) __printf_out(out, '.');
-		__printf_out(out, digits[i]);
+		__printf_out(out, (i < pure) ? digits[i] : '0');
 	}
 
 	__printf_outn(out, ' ', g.right_spaces);
