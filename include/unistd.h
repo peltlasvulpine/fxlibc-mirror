@@ -29,6 +29,9 @@ extern ssize_t pwrite(int __fd, const void *__buf, size_t __n, off_t __offset);
 /* Seek at an offset from SEEK_SET/SEEK_CUR/SEEK_END; returns new position. */
 extern off_t lseek(int __fd, off_t __offset, int __whence);
 
+/* Commit a file descriptor's writes to storage; returns 0 or -1. */
+extern int fsync(int __fd);
+
 /* Close a file descriptor. */
 extern int close(int __fd);
 
