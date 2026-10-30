@@ -13,11 +13,12 @@ _memset:
 	mov	#64, r0
 	cmp/ge	r6, r0
 	bt.s	_naive_memset
-	mov	r5, r0
+	extu.b	r5, r0
 
 	mov	#3, r2
 
-	/* Make a 4-byte filler */
+	/* Make a 4-byte filler from (unsigned char)c */
+	mov	r0, r5
 	shll8	r5
 	or	r5, r0
 	mov	r0, r5
